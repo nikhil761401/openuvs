@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenUVS — Reproducible Evaluation for Unsupervised Video Summarization</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-alt: #11141b;
+    --card: #161a23;
+    --border: #262c3a;
+    --text: #e8eaf0;
+    --text-dim: #9aa3b5;
+    --accent: #5fb0ff;
+    --accent-2: #7ee0b8;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    padding: 96px 0 64px;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(900px 400px at 15% -10%, rgba(95,176,255,0.12), transparent 60%),
+      radial-gradient(700px 400px at 90% 0%, rgba(126,224,184,0.10), transparent 60%);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    border: 1px solid var(--border);
+    background: var(--bg-alt);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 42px;
+    line-height: 1.15;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    font-size: 19px;
+    color: var(--text-dim);
+    max-width: 640px;
+    margin: 0 0 32px;
+  }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+  .btn-primary { background: var(--accent); color: #06121f; border-color: var(--accent); }
+  .btn-primary:hover { background: #7cc0ff; text-decoration: none; }
+  .btn-ghost { background: transparent; color: var(--text); }
+  .btn-ghost:hover { background: var(--bg-alt); text-decoration: none; }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-2);
+    font-family: var(--mono);
+    margin: 0 0 8px;
+  }
+  h3 { font-size: 26px; margin: 0 0 20px; letter-spacing: -0.01em; }
+  p.section-sub { color: var(--text-dim); max-width: 680px; margin: 0 0 32px; }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .card h4 { margin: 0 0 8px; font-size: 15.5px; }
+  .card p { margin: 0; color: var(--text-dim); font-size: 14.5px; }
+
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+  }
+  .step:first-child { border-top: none; }
+  .step-num {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    color: var(--accent-2);
+    font-size: 15px;
+  }
+  .step h4 { margin: 2px 0 8px; font-size: 17px; }
+  .step p { margin: 0 0 12px; color: var(--text-dim); font-size: 15px; max-width: 640px; }
+  pre {
+    background: #0e1016;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #d6dbe6;
+    margin: 0;
+  }
+  code { font-family: var(--mono); }
+  .inline-code {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13.5px;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat .num {
+    font-family: var(--mono);
+    font-size: 26px;
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+  .stat .label { color: var(--text-dim); font-size: 13px; margin-top: 6px; }
+
+  .schema-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .schema { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .schema .name { font-family: var(--mono); color: var(--accent); font-size: 14.5px; margin-bottom: 6px; }
+  .schema .fmt { color: var(--text-dim); font-size: 13.5px; }
+
+  .link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .link-card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .link-card:hover { border-color: var(--accent); text-decoration: none; }
+  .link-card .t { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .link-card .d { color: var(--text-dim); font-size: 13.5px; }
+
+  footer { padding: 40px 0 64px; color: var(--text-dim); font-size: 13.5px; }
+  footer a { color: var(--text-dim); }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 32px; }
+    .problem-grid, .stat-row, .schema-row, .link-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Open-source · MIT licensed</span>
+    <h1>A frozen, reproducible evaluation protocol<br>for unsupervised video summarization.</h1>
+    <p class="lede">
+      OpenUVS exists so that a new method's reported numbers mean the same thing
+      as everyone else's. Bring your own model's predictions, run one command,
+      and get standardized, hash-verified S / F / H / PoR / PoH metrics —
+      computed by a single auditable implementation, not whatever each paper's
+      own evaluation script happened to do.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#quickstart">Get started →</a>
+      <a class="btn btn-ghost" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs">View on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <h2>Why this exists</h2>
+    <h3>Video-summarization evaluation isn't actually comparable across papers</h3>
+    <p class="section-sub">
+      Two papers can both report "F1 = 0.52 on SumMe" and mean different things by it:
+      different train/test splits, a different convention for averaging against multiple
+      human annotators (max vs. average), a random-baseline comparison computed with a
+      different, unreported seed — or none at all. OpenUVS freezes every one of these
+      choices into one implementation, so a number it reports can be checked, reproduced,
+      and compared against another result it reports — not against a number from an
+      unrelated, undocumented script.
+    </p>
+    <div class="problem-grid">
+      <div class="card">
+        <h4>Frozen protocol, not a framework to configure</h4>
+        <p>Dataset splits, the per-dataset aggregation convention (SumMe: max: TVSum: avg), and the random-baseline trial count are fixed and versioned — not parameters you tune to get a better-looking number.</p>
+      </div>
+      <div class="card">
+        <h4>Every result is self-verifying</h4>
+        <p>Each evaluation records the SHA-256 of the exact dataset file and prediction file it scored, plus the exact random-baseline seed used — so a result can be checked against its own inputs, not just trusted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quickstart">
+  <div class="wrap">
+    <h2>For a researcher with their own model</h2>
+    <h3>From predictions to a standardized report, in four steps</h3>
+    <p class="section-sub">
+      This is the path OpenUVS is built for: you already have a trained
+      summarization model and its per-video importance scores. Here's what
+      happens when you bring them here.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>Install the package</h4>
+          <p>No PyPI release yet — install straight from the repository.</p>
+          <pre><code>pip install git+https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs.git</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>Put your predictions in a supported shape</h4>
+          <p>
+            Three prediction schemas are currently supported out of the box.
+            If your model's raw output doesn't match one of these, the
+            <code class="inline-code">prediction_import</code> module's spec documents exactly what's
+            expected — adapting your output to it is normally a few lines.
+          </p>
+          <div class="schema-row">
+            <div class="schema"><div class="name">DSNet</div><div class="fmt">.npz, raw per-frame scores</div></div>
+            <div class="schema"><div class="name">CA-SUM</div><div class="fmt">.npy, per-frame importance</div></div>
+            <div class="schema"><div class="name">VASNet-XAI-SUM</div><div class="fmt">.npy, per-frame importance</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>Run one command</h4>
+          <p>Score one video against the standard SumMe/TVSum reference data:</p>
+          <pre><code>openuvs score \
+  --h5 eccv16_dataset_summe_google_pool5.h5 \
+  --prediction your_model_video_22_pred.npz \
+  --method-schema DSNet \
+  --video-id video_22 \
+  --dataset SumMe \
+  --partition-family DSNet \
+  --split-index 0 \
+  --algorithm1-seed 31270001 \
+  --output result.json</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h4>Get a report you — and anyone reading your paper — can check</h4>
+          <p>
+            <code class="inline-code">result.json</code> carries your method's F1 (<b>S</b>), the
+            random-baseline F1 (<b>F</b>), the human-agreement upper bound (<b>H</b>),
+            and your performance relative to each (<b>PoR</b>, <b>PoH</b>) — alongside the
+            SHA-256 of every input file it used. That file is the standardized report;
+            there's no separate dashboard or generator to run.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="validation">
+  <div class="wrap">
+    <h2>Validated, not just tested</h2>
+    <h3>The packaged CLI reproduces our own research pipeline exactly</h3>
+    <p class="section-sub">
+      Before release, every combination our own experiments produced was re-scored
+      through this exact CLI and checked against our independently-computed results.
+    </p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">225 / 225</div><div class="label">videos scored, 0 errors</div></div>
+      <div class="stat"><div class="num">30 / 30</div><div class="label">method × dataset × split combinations</div></div>
+      <div class="stat"><div class="num">~1×10⁻¹⁶</div><div class="label">max deviation from oracle (machine epsilon)</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">prediction schemas supported</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <h2>Dig deeper</h2>
+    <h3>Documentation</h3>
+    <div class="link-grid">
+      <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/README.md">
+        <div class="t">README &amp; full Quickstart</div>
+        <div class="d">Install options, the complete CLI reference, and a real worked example.</div>
+      </a>
+      <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/ARCHITECTURE.md">
+        <div class="t">Architecture</div>
+        <div class="d">How the modules fit together — dataset registry, metric engine, CLI.</div>
+      </a>
+      <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/KNOWN_LIMITATIONS.md">
+        <div class="t">Known limitations</div>
+        <div class="d">Documented, disclosed boundaries — what this release does not claim.</div>
+      </a>
+      <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/PHASE4_VALIDATION_REPORT.md">
+        <div class="t">Validation report</div>
+        <div class="d">The full evidence behind the numbers in the section above.</div>
+      </a>
+      <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/TEST_PLAN.md">
+        <div class="t">Test plan</div>
+        <div class="d">What's covered by the automated test suite, and how.</div>
+      </a>
+      <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/LICENSE">
+        <div class="t">License</div>
+        <div class="d">MIT — free to use, modify, and redistribute.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      OpenUVS is research software released alongside an unsupervised video
+      summarization manuscript currently under review. A citation entry will
+      be added here once the paper is published.
+    </p>
+    <p>© 2026 Nikhil. Released under the MIT License.</p>
+  </div>
+</footer>
+
+</body>
+</html>
