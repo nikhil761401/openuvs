@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenUVS — Reproducible Evaluation for Unsupervised Video Summarization</title>
+<title>OpenUVS: Reproducible Evaluation for Unsupervised Video Summarization</title>
 <style>
   :root {
     --bg: #0b0d12;
@@ -200,7 +200,7 @@
     <p class="lede">
       OpenUVS exists so that a new method's reported numbers mean the same thing
       as everyone else's. Bring your own model's predictions, run one command,
-      and get standardized, hash-verified S / F / H / PoR / PoH metrics —
+      and get standardized, hash-verified S / F / H / PoR / PoH metrics,
       computed by a single auditable implementation, not whatever each paper's
       own evaluation script happened to do.
     </p>
@@ -219,19 +219,19 @@
       Two papers can both report "F1 = 0.52 on SumMe" and mean different things by it:
       different train/test splits, a different convention for averaging against multiple
       human annotators (max vs. average), a random-baseline comparison computed with a
-      different, unreported seed — or none at all. OpenUVS freezes every one of these
+      different, unreported seed, or none at all. OpenUVS freezes every one of these
       choices into one implementation, so a number it reports can be checked, reproduced,
-      and compared against another result it reports — not against a number from an
+      and compared against another result it reports, not against a number from an
       unrelated, undocumented script.
     </p>
     <div class="problem-grid">
       <div class="card">
         <h4>Frozen protocol, not a framework to configure</h4>
-        <p>Dataset splits, the per-dataset aggregation convention (SumMe: max: TVSum: avg), and the random-baseline trial count are fixed and versioned — not parameters you tune to get a better-looking number.</p>
+        <p>Dataset splits, the per-dataset aggregation convention (SumMe: max: TVSum: avg), and the random-baseline trial count are fixed and versioned, not parameters you tune to get a better-looking number.</p>
       </div>
       <div class="card">
         <h4>Every result is self-verifying</h4>
-        <p>Each evaluation records the SHA-256 of the exact dataset file and prediction file it scored, plus the exact random-baseline seed used — so a result can be checked against its own inputs, not just trusted.</p>
+        <p>Each evaluation records the SHA-256 of the exact dataset file and prediction file it scored, plus the exact random-baseline seed used, so a result can be checked against its own inputs, not just trusted.</p>
       </div>
     </div>
   </div>
@@ -252,7 +252,7 @@
         <div class="step-num">1</div>
         <div>
           <h4>Install the package</h4>
-          <p>No PyPI release yet — install straight from the repository.</p>
+          <p>No PyPI release yet; install straight from the repository.</p>
           <pre><code>pip install git+https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs.git</code></pre>
         </div>
       </div>
@@ -265,7 +265,7 @@
             Three prediction schemas are currently supported out of the box.
             If your model's raw output doesn't match one of these, the
             <code class="inline-code">prediction_import</code> module's spec documents exactly what's
-            expected — adapting your output to it is normally a few lines.
+            expected, and adapting your output to it is normally a few lines.
           </p>
           <div class="schema-row">
             <div class="schema"><div class="name">DSNet</div><div class="fmt">.npz, raw per-frame scores</div></div>
@@ -296,11 +296,11 @@
       <div class="step">
         <div class="step-num">4</div>
         <div>
-          <h4>Get a report you — and anyone reading your paper — can check</h4>
+          <h4>Get a report you, and anyone reading your paper, can check</h4>
           <p>
             <code class="inline-code">result.json</code> carries your method's F1 (<b>S</b>), the
             random-baseline F1 (<b>F</b>), the human-agreement upper bound (<b>H</b>),
-            and your performance relative to each (<b>PoR</b>, <b>PoH</b>) — alongside the
+            and your performance relative to each (<b>PoR</b>, <b>PoH</b>), alongside the
             SHA-256 of every input file it used. That file is the standardized report;
             there's no separate dashboard or generator to run.
           </p>
@@ -338,11 +338,11 @@
       </a>
       <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/ARCHITECTURE.md">
         <div class="t">Architecture</div>
-        <div class="d">How the modules fit together — dataset registry, metric engine, CLI.</div>
+        <div class="d">How the modules fit together: dataset registry, metric engine, CLI.</div>
       </a>
       <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/KNOWN_LIMITATIONS.md">
         <div class="t">Known limitations</div>
-        <div class="d">Documented, disclosed boundaries — what this release does not claim.</div>
+        <div class="d">Documented, disclosed boundaries: what this release does not claim.</div>
       </a>
       <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/PHASE4_VALIDATION_REPORT.md">
         <div class="t">Validation report</div>
@@ -354,7 +354,7 @@
       </a>
       <a class="link-card" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/openuvs/blob/main/LICENSE">
         <div class="t">License</div>
-        <div class="d">MIT — free to use, modify, and redistribute.</div>
+        <div class="d">MIT: free to use, modify, and redistribute.</div>
       </a>
     </div>
   </div>
