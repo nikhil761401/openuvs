@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openuvs"
+dynamic = ["version"]
+description = "Evaluation framework and reproducibility tooling for unsupervised video summarization (dataset registry, prediction import, metric engine, provenance audit)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "h5py",
+]
+
+[project.optional-dependencies]
+test = ["h5py"]
+
+[project.scripts]
+openuvs = "openuvs.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "openuvs.__version__"}
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["openuvs*"]
