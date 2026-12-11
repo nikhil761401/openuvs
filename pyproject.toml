@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["h5py"]
+test = []
 
 [project.scripts]
 openuvs = "openuvs.cli:main"

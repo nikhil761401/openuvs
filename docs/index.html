@@ -28,6 +28,29 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  .topnav {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-alt);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .navwrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .topnav .brand { font-weight: 700; color: var(--text); }
+  .topnav .navlinks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .topnav .navlinks a { color: var(--text-dim); font-size: 0.92rem; }
+  .topnav .navlinks a:hover { color: var(--accent); text-decoration: none; }
+  @media (max-width: 640px) {
+    .navwrap { flex-direction: column; align-items: flex-start; }
+  }
 
   header.hero {
     padding: 96px 0 64px;
@@ -193,10 +216,25 @@
 </head>
 <body>
 
+<nav class="topnav">
+  <div class="wrap navwrap">
+    <span class="brand">OpenUVS</span>
+    <span class="navlinks">
+      <a href="#problem">Why</a>
+      <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/evaluation-protocol.md">Evaluation Protocol</a>
+      <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/supported-methods.md">Supported Methods</a>
+      <a href="#links">Documentation</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#links">Examples</a>
+      <a href="https://github.com/nikhil761401/openuvs">GitHub</a>
+    </span>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Open-source · MIT licensed</span>
-    <h1>A frozen, reproducible evaluation protocol<br>for unsupervised video summarization.</h1>
+    <span class="eyebrow">Open-source · MIT (core code; third-party review in progress)</span>
+    <h1>A documented, reproducible evaluation protocol<br>for unsupervised video summarization.</h1>
     <p class="lede">
       OpenUVS exists so that a new method's reported numbers mean the same thing
       as everyone else's. Bring your own model's predictions, run one command,
@@ -226,8 +264,8 @@
     </p>
     <div class="problem-grid">
       <div class="card">
-        <h4>Frozen protocol, not a framework to configure</h4>
-        <p>Dataset splits, the per-dataset aggregation convention (SumMe: max: TVSum: avg), and the random-baseline trial count are fixed and versioned, not parameters you tune to get a better-looking number.</p>
+        <h4>Documented defaults, explicit overrides</h4>
+        <p>The per-dataset aggregation convention (SumMe: max, TVSum: avg) and the random-baseline trial count have documented, versioned defaults. You can override them with explicit CLI flags, but every evaluation records exactly which settings were used &mdash; so a deviation from the defaults is always visible, never silent.</p>
       </div>
       <div class="card">
         <h4>Every result is self-verifying</h4>
@@ -313,10 +351,18 @@
 <section id="validation">
   <div class="wrap">
     <h2>Validated, not just tested</h2>
-    <h3>The packaged CLI reproduces our own research pipeline exactly</h3>
+    <h3>Reproduced against our own research pipeline, to floating-point precision</h3>
     <p class="section-sub">
-      Before release, every combination our own experiments produced was re-scored
-      through this exact CLI and checked against our independently-computed results.
+      In a controlled validation, every method &times; dataset &times; split combination
+      our own experiments produced was re-scored through this exact CLI and checked
+      against our independently-computed results: 25 SumMe videos + 50 TVSum videos,
+      each scored once per method across 3 methods &mdash; 225 video evaluations in total,
+      spanning all 30 method &times; dataset &times; split combinations. This establishes
+      implementation-level numerical agreement within that tested scope; it is not an
+      independent proof of the underlying evaluation formulas, and the validation run
+      itself executed in a bridged Linux environment rather than this project&rsquo;s
+      native macOS environment &mdash; see the validation report below for the full
+      methodology and this distinction.
     </p>
     <div class="stat-row">
       <div class="stat"><div class="num">225 / 225</div><div class="label">videos scored, 0 errors</div></div>
@@ -344,17 +390,29 @@
         <div class="t">Known limitations</div>
         <div class="d">Documented, disclosed boundaries: what this release does not claim.</div>
       </a>
-      <a class="link-card" href="https://github.com/nikhil761401/openuvs/blob/main/PHASE4_VALIDATION_REPORT.md">
+      <a class="link-card" href="https://github.com/nikhil761401/openuvs/blob/main/reports/phase4/PHASE4_VALIDATION_REPORT.md">
         <div class="t">Validation report</div>
         <div class="d">The full evidence behind the numbers in the section above.</div>
       </a>
-      <a class="link-card" href="https://github.com/nikhil761401/openuvs/blob/main/TEST_PLAN.md">
+      <a class="link-card" href="https://github.com/nikhil761401/openuvs/blob/main/internal_archive/specs/TEST_PLAN.md">
         <div class="t">Test plan</div>
         <div class="d">What's covered by the automated test suite, and how.</div>
       </a>
       <a class="link-card" href="https://github.com/nikhil761401/openuvs/blob/main/LICENSE">
         <div class="t">License</div>
-        <div class="d">MIT: free to use, modify, and redistribute.</div>
+        <div class="d">MIT (core code). Third-party-derived logic and dataset rights review is still in progress &mdash; see THIRD_PARTY_NOTICES.md.</div>
+      </a>
+      <a class="link-card" href="https://github.com/nikhil761401/openuvs/tree/main/docs">
+        <div class="t">Documentation</div>
+        <div class="d">Getting started, evaluation protocol, input formats, supported methods, interpreting results, extending OpenUVS, reproducibility, FAQ.</div>
+      </a>
+      <a class="link-card" href="https://github.com/nikhil761401/openuvs/tree/main/examples">
+        <div class="t">Examples</div>
+        <div class="d">A real, verified example command and its output &mdash; not a fabricated sample.</div>
+      </a>
+      <a class="link-card" href="https://github.com/nikhil761401/openuvs/blob/main/THIRD_PARTY_NOTICES.md">
+        <div class="t">Third-party notices</div>
+        <div class="d">Disclosed, in-progress review of ported evaluation logic and dataset redistribution rights.</div>
       </a>
     </div>
   </div>

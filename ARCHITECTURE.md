@@ -1,3 +1,18 @@
+# Architecture — OpenUVS
+
+> **Current-state summary (v0.5.0, 2026-12-11).** All modules described in
+> the root `README.md`'s "What OpenUVS does" section are implemented:
+> Dataset Registry, Prediction Import, Human-Reference Aggregation,
+> Random-Baseline generation, Metric Engine, Protocol Configuration,
+> Sensitivity Analysis, Reproducibility Auditor, and the `video_evaluation`
+> / `score` CLI orchestration. The directory layout below also predates
+> this release's reorganization — historical reports now live under
+> `internal_archive/`, Phase 4 evidence under `reports/phase4/`, and dev
+> scripts under `scripts/`; see the root README's "Directory map" for the
+> current layout. The rest of this document is the stage-by-stage
+> architectural record as each module was added, kept for historical
+> accuracy — it is not a description of only "Stage 1".
+
 # Architecture — OpenUVS Implementation Stage 1
 
 ## Directory tree (implemented + design, Stage 1 state)

@@ -31,3 +31,18 @@ htmlcov/
 _tmp_snapshot.tgz
 *.tmp
 .venv*/
+
+# Researcher workspace: local datasets, checkpoints, and your own
+# prediction/evaluation outputs placed alongside a clone of OpenUVS.
+# (Nothing of this shape is bundled in or tracked by this repository.)
+*.h5
+*.hdf5
+*.pth
+*.pt
+*.ckpt
+data/
+datasets/
+checkpoints/
+predictions/
+my_predictions/
+evaluation_results/

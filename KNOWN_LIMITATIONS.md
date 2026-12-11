@@ -1,3 +1,18 @@
+# Known Limitations
+
+> **Current-state summary (v0.5.0, 2026-12-11).** This document is a
+> running log, added to at every development stage since Stage 1; most
+> items below are historical and have since been resolved by a later
+> stage (each resolution is noted inline where it occurred). For the
+> headline, currently-open limitations, see the root `README.md`'s
+> "Known limitations" section. The most significant still-open items are:
+> public licensing of third-party-derived logic (`THIRD_PARTY_NOTICES.md`),
+> dataset redistribution rights (not yet independently verified), and the
+> historical Stage 8D normalized-score oracle gap (Item 10 below, still
+> open). The rest of this document is kept in full for historical
+> accuracy — read the inline resolution notes, not just an item's
+> original heading, to know whether it's still open.
+
 # Known Limitations — Stage 1
 
 Distinguishing, as required: directly implemented functionality,

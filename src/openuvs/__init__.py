@@ -1,21 +1,25 @@
-"""OpenUVS Lab - Implementation Stage 1 (+ Stage 1.1, Stage 2, Module 4).
+"""OpenUVS - An evaluation and reproducibility toolkit for Unsupervised
+Video Summarization (UVS).
 
-Modules implemented to date: dataset registry (Module 1), prediction
-import (Module 2), reproducibility auditor (Module 6), metric engine
-(Module 4 - blueprint M4 scope only: PoR/PoH computation, per-video
-and split-level result records, from already-computed upstream
-S/F/H - see src/openuvs/metric_engine.py's module docstring for the
-exact boundary). Design-only status for the remaining modules
-(protocol-compatibility classifier, sensitivity analysis, report
-generator) is unchanged - see
-outputs/stage8g_resolution/OPENUVS_MVP_REQUIREMENT_FREEZE.md.
-Human-reference aggregation (blueprint M5) and random-baseline
-generation (blueprint M6) remain separate, unimplemented dependencies
-of Module 4, never silently absorbed into it.
+Current public release (v0.5.0). Implemented components: Dataset Registry
+(registration, validation, persistence), Prediction Import (DSNet, CA-SUM,
+VASNet-XAI-SUM schemas), Human-Reference Aggregation, Random-Baseline
+generation, Metric Engine (S/F/H/PoR/PoH), Protocol Configuration
+(fingerprinting and compatibility classification), Sensitivity Analysis
+(nested-bootstrap PoR uncertainty, aggregation-convention sweeps),
+Reproducibility Auditor (5-dimension provenance audit), and the
+`video_evaluation`/`score` CLI orchestration that ties the above together
+for one video at a time.
 
-This package depends only on the Python standard library, plus numpy
-(already used by prediction_import.py and metric_engine.py) and h5py
-(prediction_import.py only, imported lazily).
+Not implemented: a persisted multi-video run registry (`score` takes
+direct file paths), and a separate report-generation system beyond
+`score --output PATH`'s own JSON result. See README.md and
+KNOWN_LIMITATIONS.md for the current, complete scope and limitations;
+see IMPLEMENTATION_CHANGELOG.md for the module-by-module development
+history that produced this state.
+
+This package depends on the Python standard library plus numpy and h5py
+(both required runtime dependencies; h5py is imported lazily where used).
 """
 
-__version__ = "0.4.0+module4"
+__version__ = "0.5.0"

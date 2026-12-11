@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. A manuscript describing the underlying research is currently under peer review; this entry will be updated with the paper citation once available."
+title: "OpenUVS: An Evaluation and Reproducibility Toolkit for Unsupervised Video Summarization"
+type: software
+version: 0.5.0
+date-released: 2026-12-11
+authors:
+  - given-names: Nikhil
+license: MIT
+repository-code: "https://github.com/nikhil761401/openuvs"
+url: "https://nikhil761401.github.io/openuvs/"
