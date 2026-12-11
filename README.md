@@ -1,9 +1,13 @@
+
 # OpenUVS
 
 **An evaluation and reproducibility toolkit for Unsupervised Video Summarization (UVS).**
 
+[![Website](https://img.shields.io/badge/Website-OpenUVS-blue?style=flat&logo=githubpages)](https://nikhil761401.github.io/openuvs/)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](#installation)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+**Official Website:** https://nikhil761401.github.io/openuvs/
 
 Current release: **v0.5.0**. Last updated: 2026-12-11.
 
