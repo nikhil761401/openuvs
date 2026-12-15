@@ -6,12 +6,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Input Formats | OpenUVS Documentation"><meta property="og:description" content="The file layouts OpenUVS reads."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/guide/input-formats.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className+=' js'</script>
-<link rel="stylesheet" href="../assets/style.css?v=1.0.0"></head><body>
+<link rel="stylesheet" href="../assets/style.css?v=1.1.0"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="bar"><a class="brand" href="../index.html"><img src="../assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
 <ul class="links" id="links">
-<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="../how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="../why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="../protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="../metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="../methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="../reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="../examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="../how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="../why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="../protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="../metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="../methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="../reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="../examples.html">Examples<small>A real result, start to finish</small></a></li><li><a href="../ecosystem.html">Ecosystem<small>Models, protocols and experiments</small></a></li></ul></li>
 <li><a href="../documentation.html" aria-current="page">Documentation</a></li>
 <li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
 <li class="cta"><a class="cta-nav" href="getting-started.html">Get started</a></li></ul></div></header>
@@ -53,9 +53,9 @@ the missing key, if not.</p>
 </tr>
 </tbody>
 </table></div>
-<p>See <a href="https://github.com/nikhil761401/openuvs/tree/main/examples/templates/prediction_format" rel="noopener"><code>../templates/prediction_format/</code></a>
+<p>See <a href="https://github.com/nikhil761401/openuvs/tree/main/Phase%202%20%28Video%20Evaluation%20and%20CLI%20Scoring%29/examples/templates/prediction_format" rel="noopener"><code>../templates/prediction_format/</code></a>
 for a minimal, copy-pasteable example of writing each format, and
-<a href="https://github.com/nikhil761401/openuvs/blob/main/project/internal_archive/specs/PREDICTION_IMPORT_SPEC.md" rel="noopener"><code>../internal_archive/specs/PREDICTION_IMPORT_SPEC.md</code></a>
+<a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%201%20%28Core%20Toolkit%20and%20Packaging%29/internal_archive/specs/PREDICTION_IMPORT_SPEC.md" rel="noopener"><code>../internal_archive/specs/PREDICTION_IMPORT_SPEC.md</code></a>
 for the complete, authoritative specification (including how the
 per-frame array is normalized against the HDF5 reference data's segment
 boundaries).</p>
@@ -64,7 +64,7 @@ boundaries).</p>
 match <code>--video-id</code>, or a prediction array whose length is incompatible
 with the paired HDF5 file's frame count, all produce a specific, named
 error and a non-zero exit code, never a silently wrong score. See
-<a href="faq.html"><code>faq.md</code></a> for the exact error messages and what they mean.</p><p class="srcnote">This page is rendered from <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/input-formats.md" rel="noopener"><code>docs/input-formats.md</code></a> in the repository (version 1.0.0). If the two ever differ, the repository file is the reference.</p><div class="pn"><a href="getting-started.html">&lsaquo; Getting started</a><a href="evaluation-protocol.html">Evaluation protocol &rsaquo;</a></div></article></div></section></main>
+<a href="faq.html"><code>faq.md</code></a> for the exact error messages and what they mean.</p><p class="srcnote">This page is rendered from <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/input-formats.md" rel="noopener"><code>docs/input-formats.md</code></a> in the repository (version 1.1.0). If the two ever differ, the repository file is the reference.</p><div class="pn"><a href="getting-started.html">&lsaquo; Getting started</a><a href="evaluation-protocol.html">Evaluation protocol &rsaquo;</a></div></article></div></section></main>
 <footer class="site"><div class="wrap"><div class="top"><a href="../documentation.html">Documentation</a><a href="../examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="../limitations.html">Known limitations</a><a href="../licensing.html">Licensing and provenance</a></div>
-<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="../licensing.html">Licensing and provenance</a>.</p>
-<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=1.0.0"></script></body></html>
+<p>OpenUVS version 1.1.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="../licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=1.1.0"></script></body></html>

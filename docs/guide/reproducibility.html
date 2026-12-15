@@ -6,12 +6,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Reproducibility | OpenUVS Documentation"><meta property="og:description" content="What is recorded with each score, and the auditor."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/guide/reproducibility.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className+=' js'</script>
-<link rel="stylesheet" href="../assets/style.css?v=1.0.0"></head><body>
+<link rel="stylesheet" href="../assets/style.css?v=1.1.0"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="bar"><a class="brand" href="../index.html"><img src="../assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
 <ul class="links" id="links">
-<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="../how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="../why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="../protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="../metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="../methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="../reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="../examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="../how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="../why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="../protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="../metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="../methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="../reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="../examples.html">Examples<small>A real result, start to finish</small></a></li><li><a href="../ecosystem.html">Ecosystem<small>Models, protocols and experiments</small></a></li></ul></li>
 <li><a href="../documentation.html" aria-current="page">Documentation</a></li>
 <li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
 <li class="cta"><a class="cta-nav" href="getting-started.html">Get started</a></li></ul></div></header>
@@ -45,16 +45,22 @@ as <code>PASS</code>, <code>FAIL</code>, or <code>INDETERMINATE</code>. Dimensio
 fixed to <code>INDETERMINATE</code> by design</strong>; a <code>PASS</code> on dimensions 1-3 is not,
 and is never claimed to be, proof that an experiment is scientifically
 reproducible or valid. See
-<a href="https://github.com/nikhil761401/openuvs/blob/main/project/internal_archive/specs/REPRODUCIBILITY_AUDITOR_SPEC.md" rel="noopener"><code>project/internal_archive/specs/REPRODUCIBILITY_AUDITOR_SPEC.md</code></a>
+<a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%201%20%28Core%20Toolkit%20and%20Packaging%29/internal_archive/specs/REPRODUCIBILITY_AUDITOR_SPEC.md" rel="noopener"><code>Phase 1 (Core Toolkit and Packaging)/internal_archive/specs/REPRODUCIBILITY_AUDITOR_SPEC.md</code></a>
 for the full 5-dimension definition.</p>
 <h2 id="validation-evidence">Validation evidence</h2>
 <p>This project's own validation of the packaged CLI (225 videos, 30
 method/dataset/split combinations, exact agreement with an independent
 oracle to floating-point machine epsilon) is documented in
-<a href="https://github.com/nikhil761401/openuvs/blob/main/project/reports/phase4/PHASE4_VALIDATION_REPORT.md" rel="noopener"><code>../reports/phase4/PHASE4_VALIDATION_REPORT.md</code></a>,
+<a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%204%20%28Validation%20and%20Release%20Evidence%29/reports/phase4/PHASE4_VALIDATION_REPORT.md" rel="noopener"><code>../reports/phase4/PHASE4_VALIDATION_REPORT.md</code></a>,
 including the explicit scope and environment caveats (it ran in a
 bridged Linux environment, not the native macOS environment used for the
-rest of this project's independent verification).</p><p class="srcnote">This page is rendered from <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/reproducibility.md" rel="noopener"><code>docs/reproducibility.md</code></a> in the repository (version 1.0.0). If the two ever differ, the repository file is the reference.</p><div class="pn"><a href="supported-methods.html">&lsaquo; Supported methods</a><a href="extending-openuvs.html">Extending OpenUVS &rsaquo;</a></div></article></div></section></main>
+rest of this project's independent verification).</p><h2 id="experiment-records-version-1-1-0">Experiment records (version 1.1.0)</h2>
+<p><code>openuvs batch-run</code> stores an experiment record whose content hash
+<code>verify()</code> recomputes, so a later edit to the record is detectable. This is
+tamper evidence, not tamper prevention, and a verified record does not show
+that the underlying model was trained correctly. Protocol profiles are
+immutable per identifier and version and carry their own fingerprint.</p>
+<p class="srcnote">This page is rendered from <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/reproducibility.md" rel="noopener"><code>docs/reproducibility.md</code></a> in the repository (version 1.1.0). If the two ever differ, the repository file is the reference.</p><div class="pn"><a href="supported-methods.html">&lsaquo; Supported methods</a><a href="extending-openuvs.html">Extending OpenUVS &rsaquo;</a></div></article></div></section></main>
 <footer class="site"><div class="wrap"><div class="top"><a href="../documentation.html">Documentation</a><a href="../examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="../limitations.html">Known limitations</a><a href="../licensing.html">Licensing and provenance</a></div>
-<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="../licensing.html">Licensing and provenance</a>.</p>
-<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=1.0.0"></script></body></html>
+<p>OpenUVS version 1.1.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="../licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=1.1.0"></script></body></html>

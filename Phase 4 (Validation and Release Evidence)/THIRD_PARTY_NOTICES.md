@@ -9,7 +9,7 @@ Last inspected: 2026-12-15.
 Checked by inspecting the repository tree, the package source and the authors' own earlier scripts:
 
 - No source files from DSNet, CA-SUM, VASNet or XAI-SUM are included.
-- No pretrained model weights, checkpoints, prediction files or datasets are included. The only research output shipped is `examples/example_results/video_22_DSNet_SumMe_result.json`, a result record produced by OpenUVS (metrics, hashes and settings only) from one DSNet prediction on one SumMe video.
+- No pretrained model weights, checkpoints, prediction files or datasets are included. The only research output shipped is `Phase 2 (Video Evaluation and CLI Scoring)/examples/example_results/video_22_DSNet_SumMe_result.json`, a result record produced by OpenUVS (metrics, hashes and settings only) from one DSNet prediction on one SumMe video.
 - No upstream copyright headers appear in `src/openuvs/`.
 - OpenUVS does not implement change-point detection (KTS). It reads the `change_points` already stored in the user's HDF5 reference file.
 - **Derived from DSNet (MIT).** The authors' own scoring script (`stage8d_experiment1/scripts/real_data_scoring.py`, not in this repository) states in its header and docstrings that it reimplements DSNet's `src/helpers/vsumm_helper.py` (`get_keyshot_summ`, the segment-value step and the F1 aggregation) "inline and exactly". The corresponding OpenUVS functions are listed in section 2, and a line comparison found the same loop structure in both. Those functions are therefore treated as derived from DSNet, and DSNet's copyright notice and MIT licence text (section 4) apply to them.

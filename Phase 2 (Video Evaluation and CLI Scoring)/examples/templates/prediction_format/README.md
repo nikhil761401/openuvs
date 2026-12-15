@@ -2,7 +2,7 @@
 
 OpenUVS expects your model's per-video predictions as a single file per
 video, named and shaped exactly as below for your schema. The
-authoritative spec is `project/internal_archive/specs/PREDICTION_IMPORT_SPEC.md`;
+authoritative spec is `Phase 1 (Core Toolkit and Packaging)/internal_archive/specs/PREDICTION_IMPORT_SPEC.md`;
 this file is a quick, practical starting point.
 
 ## DSNet schema
@@ -37,7 +37,7 @@ np.save("video_22_importance_scores.npy", frame_scores)
 Adapting a 1-D per-frame score array into one of these two formats is
 normally a few lines of NumPy. If your model instead produces per-segment
 or per-shot scores, you'll need to expand them to per-frame first — see
-`project/internal_archive/specs/PREDICTION_IMPORT_SPEC.md` for exactly how OpenUVS
+`Phase 1 (Core Toolkit and Packaging)/internal_archive/specs/PREDICTION_IMPORT_SPEC.md` for exactly how OpenUVS
 interprets the array against the paired HDF5 reference data.
 
 Support for additional schemas beyond these two filename/array shapes has

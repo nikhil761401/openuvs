@@ -46,3 +46,4 @@ checkpoints/
 predictions/
 my_predictions/
 evaluation_results/
+_to_delete/

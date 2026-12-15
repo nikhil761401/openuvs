@@ -14,7 +14,7 @@ If your model's output genuinely doesn't fit any existing schema (for
 example, a fundamentally different score representation), you can
 propose adding a new one:
 
-1. Read [`project/internal_archive/specs/PREDICTION_IMPORT_SPEC.md`](../project/internal_archive/specs/PREDICTION_IMPORT_SPEC.md)
+1. Read [`Phase 1 (Core Toolkit and Packaging)/internal_archive/specs/PREDICTION_IMPORT_SPEC.md`](../Phase%201%20%28Core%20Toolkit%20and%20Packaging%29/internal_archive/specs/PREDICTION_IMPORT_SPEC.md)
    to understand exactly how `prediction_import.py` normalizes each
    existing schema against its paired HDF5 reference data.
 2. Follow the existing pattern in `src/openuvs/prediction_import.py` for
@@ -37,9 +37,12 @@ explicit code change, not a configuration option.
 
 ## What extending does not mean
 
-Extending OpenUVS does not mean building a multi-video run orchestrator,
-a persisted run registry, or a browser-based evaluation interface; see
-the root `README.md`'s "What OpenUVS does not do" section for what's
-explicitly out of scope for this release, and feel free to open an issue
-if you'd like to discuss adding one of these as a future, separately
-authorized feature.
+Since version 1.1.0 there is an adapter registry. An adapter is a loader
+that returns one finite 1-D score array per sampled position, plus a
+file-name convention, and it can be registered through the Python API
+(`openuvs.adapters.AdapterRegistry.register`). Only the three built-in
+adapters are validated on real data; a custom adapter has been tested with a
+synthetic example only. Extending OpenUVS does not mean building a hosted
+catalogue, a browser-based evaluation interface or automatic model
+discovery; none of these exists. Feel free to open an issue if you would like
+to discuss one as a future feature.

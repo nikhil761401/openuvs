@@ -3,7 +3,30 @@
 All notable public-release changes to OpenUVS. This is a concise,
 user-facing history. For the detailed module-by-module development
 record (including native-verification transcripts at each stage), see
-[`IMPLEMENTATION_CHANGELOG.md`](internal_archive/stage_reports/IMPLEMENTATION_CHANGELOG.md).
+[`IMPLEMENTATION_CHANGELOG.md`](../Phase%201%20%28Core%20Toolkit%20and%20Packaging%29/internal_archive/stage_reports/IMPLEMENTATION_CHANGELOG.md).
+
+## [1.1.0] - 2026-12-15
+
+Adds the ecosystem layer. The scoring engine, metric formulas and the three
+validated prediction schemas are unchanged from 1.0.0.
+
+- New modules: model registry, adapter registry, prediction submission
+  (structural validation only), versioned protocol registry, three-class
+  comparability assessment, batch evaluation, tamper-evident experiment
+  records and comparison reports (no ranking).
+- Seven new commands: `adapters`, `model-register`, `protocol-register`,
+  `submit`, `batch-run`, `experiments`, `compare`. Custom adapters are
+  registered through the Python API.
+- 43 new tests. Real-data check over 30 combinations (225 videos): the batch
+  runner matches the existing per-video path exactly and the project's
+  split-level reference to 1.1e-16.
+- Repository reorganised into four titled phase folders (Phase 1 to Phase 4)
+  beside `src/`, `tests/`, `docs/` and `.github/`. Historical files were
+  moved, not edited, apart from relative links.
+- Website: new Ecosystem page and updated guides.
+- Not implemented: public or hosted catalogue, automatic model discovery,
+  contributor validation pipeline, training, independent reproduction,
+  ranking.
 
 ## [1.0.0] - 2026-12-15
 
@@ -15,7 +38,7 @@ are unchanged from 0.5.0.
   upstream licence texts (DSNet, VASNet, CA-SUM, XAI-SUM, KTS notice), required
   notices and the open provenance items. Documentation only.
 - Tidied the repository root: maintainer material moved into `project/`,
-  templates into `examples/templates/`, and `CONTRIBUTING.md` and
+  templates into `Phase 2 (Video Evaluation and CLI Scoring)/examples/templates/`, and `CONTRIBUTING.md` and
   `SECURITY.md` into `.github/`. No code changed.
 - Redesigned the project website: a compact navigation, a rewritten
   homepage, readable in-site documentation pages rendered from `docs/*.md`,

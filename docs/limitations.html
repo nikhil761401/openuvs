@@ -6,12 +6,12 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Known limitations | OpenUVS"><meta property="og:description" content="What OpenUVS does not do, and the caveats that apply to its validation."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/limitations.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className+=' js'</script>
-<link rel="stylesheet" href="assets/style.css?v=1.0.0"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=1.1.0"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
 <ul class="links" id="links">
-<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li><li><a href="ecosystem.html">Ecosystem<small>Models, protocols and experiments</small></a></li></ul></li>
 <li><a href="documentation.html">Documentation</a></li>
 <li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
 <li class="cta"><a class="cta-nav" href="guide/getting-started.html">Get started</a></li></ul></div></header>
@@ -20,13 +20,13 @@
 <dl class="defs">
 <div><dt>Scope</dt><dd>OpenUVS evaluates predictions you supply. It does not train, run or load models.</dd></div>
 <div><dt>What is validated</dt><dd>Three prediction schemas (DSNet, CA-SUM, VASNet-XAI-SUM) on SumMe and TVSum. Nothing else is claimed.</dd></div>
-<div><dt>One video at a time</dt><dd><code>openuvs score</code> evaluates a single video. There is no persisted multi-video run registry; you can script it yourself.</dd></div>
+<div><dt>Ecosystem layer</dt><dd>Since 1.1.0 there are local registries and a batch runner. There is no hosted catalogue, no automatic model discovery and no ranking. Submission checks are structural, and comparability classes describe recorded metadata only. See <a href="ecosystem.html">Ecosystem</a>.</dd></div>
 <div><dt>Validation oracle</dt><dd>The validation compares the packaged tool with the authors' own earlier pipeline. It is not independent proof of correctness.</dd></div>
 <div><dt>Validation environment</dt><dd>The validation ran in a bridged Linux environment (Python 3.10.12, numpy 2.2.6, h5py 3.16.0), not the native macOS setup.</dd></div>
 <div><dt>The auditor</dt><dd>Dimensions 4 and 5 of <code>openuvs audit</code> are fixed to INDETERMINATE by design. A PASS is not proof that an experiment is valid.</dd></div>
 <div><dt>Datasets</dt><dd>SumMe and TVSum are not bundled. This repository states no dataset licence.</dd></div>
 <div><dt>Licensing</dt><dd>The upstream provenance of some ported logic is untraced. See <a href="licensing.html">Licensing and provenance</a>.</dd></div></dl>
-<p>The complete, itemized list is in <a href="https://github.com/nikhil761401/openuvs/blob/main/project/KNOWN_LIMITATIONS.md" rel="noopener">KNOWN_LIMITATIONS.md</a> in the repository.</p></div></div></section></main>
+<p>The complete, itemized list is in <a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%204%20%28Validation%20and%20Release%20Evidence%29/KNOWN_LIMITATIONS.md" rel="noopener">KNOWN_LIMITATIONS.md</a> in the repository.</p></div></div></section></main>
 <footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
-<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
-<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.0.0"></script></body></html>
+<p>OpenUVS version 1.1.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.1.0"></script></body></html>

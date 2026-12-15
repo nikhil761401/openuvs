@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecosystem | OpenUVS</title><meta name="description" content="Model and protocol registries, batch evaluation and comparison reports, with what is and is not implemented.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/ecosystem.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Ecosystem | OpenUVS"><meta property="og:description" content="Model and protocol registries, batch evaluation and comparison reports, with what is and is not implemented."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/ecosystem.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="assets/style.css?v=1.1.0"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li><li><a href="ecosystem.html">Ecosystem<small>Models, protocols and experiments</small></a></li></ul></li>
+<li><a href="documentation.html">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="guide/getting-started.html">Get started</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>Ecosystem</h1><p class="lead">Registries, batch evaluation and comparison reports added in version 1.1.0.</p></div>
+<section class="tight"><div class="wrap"><div class="read prose">
+<p>OpenUVS is evaluation infrastructure. It is not a model, a trainer or a ranking authority, and it is not an established community standard. Version 1.1.0 adds a layer around the existing scoring engine so that a model, a protocol and an evaluation can each be recorded and compared. The scoring engine is unchanged.</p>
+<h2>Architecture</h2>
+<div class="tablewrap"><svg viewBox="0 0 760 330" role="img" aria-labelledby="eco-t eco-d" style="width:100%;height:auto;max-width:760px;font-family:var(--font)">
+<title id="eco-t">OpenUVS ecosystem architecture</title><desc id="eco-d">Solid boxes are implemented in version 1.1.0. Dashed boxes are future directions and are not implemented.</desc>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6e6e73"/></marker></defs>
+<g font-size="13" fill="#1d1d1f" text-anchor="middle">
+<rect x="10" y="20" width="150" height="56" rx="10" fill="#eaf2ff" stroke="#0a5ccf" stroke-width="1.5"/><text x="85" y="44">A. Model registry</text><text x="85" y="62" font-size="11" fill="#6e6e73">+ adapter registry</text>
+<rect x="10" y="130" width="150" height="56" rx="10" fill="#eaf2ff" stroke="#0a5ccf" stroke-width="1.5"/><text x="85" y="154">A. Prediction</text><text x="85" y="172" font-size="11" fill="#6e6e73">submission (structural)</text>
+<rect x="10" y="240" width="150" height="56" rx="10" fill="#eaf2ff" stroke="#0a5ccf" stroke-width="1.5"/><text x="85" y="264">B. Protocol registry</text><text x="85" y="282" font-size="11" fill="#6e6e73">versioned, fingerprinted</text>
+<rect x="230" y="130" width="150" height="56" rx="10" fill="#eaf2ff" stroke="#0a5ccf" stroke-width="1.5"/><text x="305" y="154">C. Batch evaluation</text><text x="305" y="172" font-size="11" fill="#6e6e73">existing scoring engine</text>
+<rect x="230" y="240" width="150" height="56" rx="10" fill="#eaf2ff" stroke="#0a5ccf" stroke-width="1.5"/><text x="305" y="264">C. Comparability</text><text x="305" y="282" font-size="11" fill="#6e6e73">full / partial / not</text>
+<rect x="450" y="130" width="150" height="56" rx="10" fill="#eaf2ff" stroke="#0a5ccf" stroke-width="1.5"/><text x="525" y="154">D. Experiment record</text><text x="525" y="172" font-size="11" fill="#6e6e73">hash-verified</text>
+<rect x="450" y="240" width="150" height="56" rx="10" fill="#eaf2ff" stroke="#0a5ccf" stroke-width="1.5"/><text x="525" y="264">D. Comparison report</text><text x="525" y="282" font-size="11" fill="#6e6e73">no ranking</text>
+<rect x="610" y="20" width="140" height="56" rx="10" fill="#fff" stroke="#86868b" stroke-width="1.5" stroke-dasharray="6 4"/><text x="680" y="44" fill="#6e6e73">Public catalogue</text><text x="680" y="62" font-size="11" fill="#86868b">future, not built</text>
+<rect x="610" y="130" width="140" height="56" rx="10" fill="#fff" stroke="#86868b" stroke-width="1.5" stroke-dasharray="6 4"/><text x="680" y="154" fill="#6e6e73">Contributor review</text><text x="680" y="172" font-size="11" fill="#86868b">future, not built</text>
+<rect x="610" y="240" width="140" height="56" rx="10" fill="#fff" stroke="#86868b" stroke-width="1.5" stroke-dasharray="6 4"/><text x="680" y="264" fill="#6e6e73">Independent repro.</text><text x="680" y="282" font-size="11" fill="#86868b">outside the tool</text></g>
+<g stroke="#6e6e73" stroke-width="1.5" fill="none" marker-end="url(#ar)"><path d="M85,76 V128"/><path d="M160,158 H228"/><path d="M85,240 V188" stroke-dasharray="0"/><path d="M160,268 C195,268 195,190 228,170"/><path d="M380,158 H448"/><path d="M305,186 V238"/><path d="M380,268 H448"/><path d="M525,186 V238"/></g>
+</svg></div>
+<p>Solid boxes are implemented in 1.1.0. Dashed boxes are directions, not features.</p>
+<h2>Components</h2>
+<dl class="defs">
+<div><dt>A. Model and prediction contribution</dt><dd>A model registry holds metadata (adapter, supervision, backbone, training conditions, checkpoint hash). An adapter registry turns a method's output into one score array per sampled position; three are built in. A submission is checked for structure only.</dd></div>
+<div><dt>B. Versioned protocol registry</dt><dd>Protocol profiles (dataset, split-set hash, aggregation convention, budget, segmentation, metrics, baseline settings) are immutable per version and carry a SHA-256 fingerprint.</dd></div>
+<div><dt>C. Evaluation and compatibility</dt><dd>The batch runner evaluates every video of a submission and records failures. Pairs of experiments are classed fully, partially or not comparable, with each difference listed.</dd></div>
+<div><dt>D. Reproducible records</dt><dd>Experiment records are content-hashed and verified. Comparison reports show results side by side with caveats and never rank.</dd></div></dl>
+<h2>Implementation status</h2>
+<div class="tablewrap"><table><thead><tr><th>Capability</th><th>Status</th></tr></thead><tbody>
+<tr><td>Model, adapter and protocol registries; submission; batch runner; experiment records; seven commands</td><td>Implemented and verified by tests; batch results match the existing scoring path exactly on 225 real video evaluations</td></tr>
+<tr><td>Custom adapters</td><td>Implemented; tested with a synthetic adapter only</td></tr>
+<tr><td>Comparability classes, comparison reports</td><td>Implemented; author-designed rules, not externally validated</td></tr>
+<tr><td>Contributor validation pipeline</td><td>Designed, not implemented</td></tr>
+<tr><td>Public catalogue, automatic discovery, more datasets and models</td><td>Future directions, not implemented</td></tr></tbody></table></div>
+<h2>Three levels of comparative evidence</h2>
+<p>Level 1: published scores compared as written. Level 2: results from one evaluation protocol and engine, which OpenUVS can support when protocols are level 1 compatible. Level 3: independent head-to-head reproduction under controlled conditions, which OpenUVS does not establish. Level 2 does not guarantee identical training, supervision, features or checkpoint provenance.</p>
+<h2>A real example</h2>
+<p>For SumMe split 0, the three released checkpoints were registered with their real checkpoint and split-file hashes and compared. DSNet uses a different partition from CA-SUM and VASNet, so those pairs are reported as partially comparable with the differences listed. Read the <a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%204%20%28Validation%20and%20Release%20Evidence%29/reports/ecosystem/ECOSYSTEM_COMPARISON_EXAMPLE.md" rel="noopener">comparison example</a>. It is descriptive and is not a ranking.</p>
+<h2>Where to look</h2>
+<p>Documentation, the evidence matrix and a command walkthrough are in the <a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%203%20%28Models%2C%20Protocols%20and%20Experiments%29/README.md" rel="noopener">Phase 3 folder</a> of the repository.</p>
+</div></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.1.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.1.0"></script></body></html>

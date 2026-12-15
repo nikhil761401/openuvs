@@ -378,6 +378,9 @@ def main(argv=None) -> int:
     p5.add_argument("--output", default=None, help="Optional path to write the VideoMetricResult JSON to.")
     p5.set_defaults(func=_cmd_score)
 
+    from .ecosystem_cli import add_ecosystem_commands
+    add_ecosystem_commands(sub)
+
     args = parser.parse_args(argv)
     return args.func(args)
 

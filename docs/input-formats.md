@@ -20,9 +20,9 @@ the missing key, if not.
 | `CA-SUM` | `{video_id}_importance_scores.npy` | `.npy` file: 1-D array, one float per frame |
 | `VASNet-XAI-SUM` | `{video_id}_importance_scores.npy` | `.npy` file: 1-D array, one float per frame |
 
-See [`../templates/prediction_format/`](../examples/templates/prediction_format/)
+See [`../templates/prediction_format/`](../Phase%202%20%28Video%20Evaluation%20and%20CLI%20Scoring%29/examples/templates/prediction_format/)
 for a minimal, copy-pasteable example of writing each format, and
-[`../internal_archive/specs/PREDICTION_IMPORT_SPEC.md`](../project/internal_archive/specs/PREDICTION_IMPORT_SPEC.md)
+[`../internal_archive/specs/PREDICTION_IMPORT_SPEC.md`](../Phase%201%20%28Core%20Toolkit%20and%20Packaging%29/internal_archive/specs/PREDICTION_IMPORT_SPEC.md)
 for the complete, authoritative specification (including how the
 per-frame array is normalized against the HDF5 reference data's segment
 boundaries).

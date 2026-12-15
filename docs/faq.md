@@ -35,11 +35,12 @@ OpenUVS does not claim to work with arbitrary model output.
 
 ## Can I score many videos in one command?
 
-Not yet: `score` evaluates one video at a time from direct file paths.
-See [`../scripts/phase4_validation_sweep.py`](../project/scripts/phase4_validation_sweep.py)
-for a real example of scripting it over many videos yourself, and
-[`../templates/experiment_configuration/`](../examples/templates/experiment_configuration/)
-for a planning worksheet.
+Yes, since version 1.1.0: register a model and a protocol, submit the
+predictions, then run `openuvs batch-run`. It evaluates every video of the
+submission under the protocol, records any per-video failure, and stores a
+hash-verified experiment record. The single-video `openuvs score` command is
+unchanged. See the Ecosystem page and the Phase 3 walkthrough in the
+repository.
 
 ## Is there a web-based version of OpenUVS?
 

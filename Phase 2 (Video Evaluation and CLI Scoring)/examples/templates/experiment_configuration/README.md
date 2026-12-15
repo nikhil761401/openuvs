@@ -33,6 +33,6 @@ output_path: result.json
 
 For scoring many videos, write a small script that reads a table like
 this (CSV, YAML, whatever fits your workflow) and shells out to
-`openuvs score` once per row — see `project/scripts/phase4_validation_sweep.py`
+`openuvs score` once per row — see `Phase 4 (Validation and Release Evidence)/scripts/phase4_validation_sweep.py`
 in this repository for a real, working example of exactly that pattern
 (used for this project's own 225-video validation sweep).

@@ -71,7 +71,7 @@ The evaluation conventions implemented here build on the standard-split
 and random-baseline practices discussed in prior UVS evaluation work,
 notably Otani et al. (2019) and Apostolidis et al. (2020); OpenUVS does
 not introduce new evaluation mathematics of its own; see
-[`../ARCHITECTURE.md`](../project/ARCHITECTURE.md) for exactly which functions
+[`../ARCHITECTURE.md`](../Phase%201%20%28Core%20Toolkit%20and%20Packaging%29/ARCHITECTURE.md) for exactly which functions
 are ported from this project's own earlier research pipeline, and
-[`../THIRD_PARTY_NOTICES.md`](../project/THIRD_PARTY_NOTICES.md) for the
+[`../THIRD_PARTY_NOTICES.md`](../Phase%204%20%28Validation%20and%20Release%20Evidence%29/THIRD_PARTY_NOTICES.md) for the
 still-open question of their ultimate upstream provenance.

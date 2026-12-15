@@ -102,7 +102,7 @@ proposed future functionality, and known limitations.
    exhaustive protocol-validity checker and was never designed to be
    one; expanding it is future work requiring its own test plan.
 5. **The richer `ProtocolFingerprint` design** in
-   `project/design/data_model/README.md` (which includes a `split_index`
+   `Phase 1 (Core Toolkit and Packaging)/design/data_model/README.md` (which includes a `split_index`
    field, an `UncertaintyEstimate`, a `ProvenanceRecord` with
    `dataset_split_hash`/`checkpoint_hash` separate fields, and a
    `CompatibilityVerdict` type) is NOT what Stage 1 implements. Stage
@@ -312,7 +312,7 @@ control) would normally `.gitignore` them.
     generation) are now BOTH implemented, as
     `src/openuvs/human_reference_aggregation.py` and
     `src/openuvs/random_baseline_engine.py` respectively (see
-    `ARCHITECTURE.md`'s Modules 5 & 6 addendum and `project/design/api/
+    `ARCHITECTURE.md`'s Modules 5 & 6 addendum and `Phase 1 (Core Toolkit and Packaging)/design/api/
     README.md`'s disambiguation note). The MVP-register cross-
     reference gap itself is resolved NOT by editing the protected CSV,
     but by naming both new files for their blueprint identity only
@@ -321,7 +321,7 @@ control) would normally `.gitignore` them.
     [Sensitivity analysis] and Module 6 [Reproducibility auditor,
     already implemented as `audit.py`]) and documenting this
     disambiguation explicitly in both new files' module docstrings,
-    in `ARCHITECTURE.md`, and in `project/design/api/README.md`. Module 4
+    in `ARCHITECTURE.md`, and in `Phase 1 (Core Toolkit and Packaging)/design/api/README.md`. Module 4
     still consumes M5/M6's scalar outputs (H and F) through its
     existing, unchanged contract; M5/M6 responsibilities were not
     moved into Module 4 (confirmed by `tests/
@@ -595,7 +595,7 @@ control) would normally `.gitignore` them.
     Evaluation CLI Integration) evaluates one video at a time from
     directly-supplied file-path flags
     (`--h5`/`--prediction`/`--method-schema`/`--video-id`), not the
-    `--run-id <id>` invocation `project/design/cli/README.md`'s own aspirational
+    `--run-id <id>` invocation `Phase 1 (Core Toolkit and Packaging)/design/cli/README.md`'s own aspirational
     design sketches. That design assumes a persisted run produced by
     `register-dataset`+`import` that can later be looked up by id — no
     such run/prediction registry exists anywhere in this project (see
@@ -617,3 +617,16 @@ control) would normally `.gitignore` them.
     VASNet-XAI-SUM) — no broader claim is made. See
     `PHASE2_CLI_SCORE_CHANGE_REPORT.md` for the full natively-verified
     evidence this item summarizes.
+
+
+## Version 1.1.0 additions (ecosystem layer)
+
+- Submission validation is structural. A `structurally_valid` submission is not evidence of provenance, correct training or reproducibility.
+- Registered models and protocols are metadata records supplied by the user; OpenUVS does not check them against a source.
+- The three comparability classes are author-designed rules, unit-tested but not externally validated. A class describes recorded metadata only and does not certify a fair comparison.
+- Same-protocol evaluation (comparative evidence Level 2) does not guarantee identical training, supervision, features or checkpoint provenance. Level 3 (independent reproduction) is never established by OpenUVS.
+- Custom adapters were tested with a synthetic adapter only; no third-party method beyond the three released checkpoints has been integrated.
+- Experiment record hashes give tamper evidence, not tamper prevention.
+- Workspaces are local JSON files. There is no hosted catalogue, user accounts, automatic model discovery or contributor review pipeline.
+- Custom adapters cannot be registered from the command line.
+- The real-data check reuses the same scoring engine, so it shows the new layer adds no differences, not that the metrics are independently validated.

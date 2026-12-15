@@ -7,9 +7,9 @@ supported entry points.
 
 - `phase4_validation_sweep.py` — the real driver script used for this
   project's 225-video / 30-combination validation sweep against the
-  Stage 8D oracle (see `project/reports/phase4/`). A good reference if you want
+  Stage 8D oracle (see `Phase 4 (Validation and Release Evidence)/reports/phase4/`). A good reference if you want
   to script `openuvs score` over many videos yourself.
 - `stage2b_check.py`, `verify_stage2_equivalence.py`,
   `verify_video_evaluation.py` — one-off equivalence/regression checks
-  written during development (see `project/internal_archive/stage_reports/` for
+  written during development (see `Phase 1 (Core Toolkit and Packaging)/internal_archive/stage_reports/` for
   the reports that reference them).

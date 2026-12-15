@@ -3,7 +3,7 @@
 Every `openuvs score` run prints a human-readable summary and, with
 `--output PATH`, writes the full result as JSON. Here's what each field
 means, using a real example from this project's own validation evidence
-(`examples/example_results/video_22_DSNet_SumMe_result.json`):
+(`Phase 2 (Video Evaluation and CLI Scoring)/examples/example_results/video_22_DSNet_SumMe_result.json`):
 
 ```json
 {

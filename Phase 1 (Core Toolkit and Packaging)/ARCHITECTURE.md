@@ -7,7 +7,7 @@
 > Sensitivity Analysis, Reproducibility Auditor, and the `video_evaluation`
 > / `score` CLI orchestration. The directory layout below also predates
 > this release's reorganization — historical reports now live under
-> `project/internal_archive/`, Phase 4 evidence under `project/reports/phase4/`, and dev
+> `Phase 1 (Core Toolkit and Packaging)/internal_archive/`, Phase 4 evidence under `Phase 4 (Validation and Release Evidence)/reports/phase4/`, and dev
 > scripts under `project/scripts/`; see the root README's "Directory map" for the
 > current layout. The rest of this document is the stage-by-stage
 > architectural record as each module was added, kept for historical
@@ -54,11 +54,11 @@ open_uvs_mvp/
     test_dataset_registry.py        (13 tests)
     test_reproducibility_auditor.py (15 tests)
     test_registry_persistence.py    (27 tests, Stage 1.1)
-  project/design/                     <- UNCHANGED from Stage 8G Part H (5 un-implemented modules)
+  Phase 1 (Core Toolkit and Packaging)/design/                     <- UNCHANGED from Stage 8G Part H (5 un-implemented modules)
     data_model/README.md
     api/README.md
     cli/README.md
-    project/reports/README.md
+    Phase 4 (Validation and Release Evidence)/reports/README.md
     tests/README.md
 ```
 
@@ -293,7 +293,7 @@ dependency was introduced.
 **Naming note — read this before anything else in this section.** This
 project's own MVP module register (`outputs/stage8g_resolution/
 OPENUVS_MODULE_STATUS_REGISTER.csv`, protected, unmodified) and this
-document's own `project/design/api/README.md` assign MVP module IDs 5 and 6 to
+document's own `Phase 1 (Core Toolkit and Packaging)/design/api/README.md` assign MVP module IDs 5 and 6 to
 **Sensitivity analysis** (`bootstrap_por_uncertainty()`,
 `aggregation_sensitivity_sweep()`) and the **Reproducibility auditor**
 (`audit_reproducibility()` — already implemented since Stage 1 as
@@ -306,7 +306,7 @@ already referenced as "blueprint M5"/"blueprint M6"). To avoid
 colliding with the MVP register's own IDs 5/6, the two new source
 files below are named by blueprint identity only —
 `human_reference_aggregation.py` and `random_baseline_engine.py` —
-never `module5.py`/`module6.py`. See `project/design/api/README.md`'s own
+never `module5.py`/`module6.py`. See `Phase 1 (Core Toolkit and Packaging)/design/api/README.md`'s own
 disambiguation note (added alongside this one) for the second half of
 this documentation requirement. This naming choice, not a change to
 the protected CSV, is how the authorizing brief's "resolve the M5
@@ -399,7 +399,7 @@ this project (confirmed by `outputs/stage8g_resolution/
 PREREGISTRATION_RECOVERY_REGISTER.csv`'s own source row S5, an
 exhaustive prior search); the per-field requirements these two modules
 satisfy are instead drawn from `OPENUVS_MVP_REQUIREMENT_FREEZE.md`
-(Modules 3 and 5 sections), `project/design/api/README.md`'s Module 3/Module 5
+(Modules 3 and 5 sections), `Phase 1 (Core Toolkit and Packaging)/design/api/README.md`'s Module 3/Module 5
 signature proposals, and `OPENUVS_COMPATIBILITY_RULES.md`/
 `OPENUVS_PROTOCOL_FINGERPRINT_SCHEMA.json`/`OPENUVS_DATA_MODEL.md` —
 all pre-existing, protected documents, unmodified by this addendum.
@@ -500,7 +500,7 @@ convention-independent and held fixed — exactly mirroring
 `real_data_scoring.py`'s own real-pipeline construction, not an
 independently invented design.
 
-**Disclosed signature deviation from `project/design/api/README.md`'s Module 5
+**Disclosed signature deviation from `Phase 1 (Core Toolkit and Packaging)/design/api/README.md`'s Module 5
 proposal**: that document's own proposed signatures
 (`bootstrap_por_uncertainty(video_scores: list[float], ...)` and
 `aggregation_sensitivity_sweep(run: RunRecord, conventions: list[str])
@@ -513,7 +513,7 @@ anywhere in this project. This implementation's actual signatures
 `aggregation_sensitivity_sweep(*, video_id, method, dataset,
 partition_family, split_index, pred_summary, reference_summaries, F,
 conventions, **extra_record_fields)`) are the minimal concrete ones
-that can actually be computed and tested. `project/design/api/README.md`
+that can actually be computed and tested. `Phase 1 (Core Toolkit and Packaging)/design/api/README.md`
 itself is left unmodified (per its own stated nature, "Signatures
 Only — No Implementation", a historical record) — the deviation is
 disclosed in this document and in the module's own docstring, not
@@ -580,7 +580,7 @@ logic — both call directly into the functions that already own that
 decision.
 
 **Why `score` takes direct file-path flags, not the `--run-id`
-workflow `project/design/cli/README.md` sketches**: that design assumes a
+workflow `Phase 1 (Core Toolkit and Packaging)/design/cli/README.md` sketches**: that design assumes a
 persisted run produced by `register-dataset`+`import` that can later
 be looked up by id. No such run/prediction registry exists anywhere in
 this project — `import`'s own `NormalizedScores` output is
@@ -610,3 +610,23 @@ only new edges were added (`cli.py` -> `video_evaluation.py`,
 `random_baseline_engine.py`, `human_reference_aggregation.py`,
 `metric_engine.py`). No circular dependency was introduced.
 files.
+
+
+## Version 1.1.0 addendum (ecosystem layer)
+
+Added without changing any earlier module (except a two-line hook in `cli.py`):
+
+```
+ecosystem_common.py     identifiers, canonical JSON, SHA-256, atomic writes
+adapters.py             adapter registry (three built in)
+model_registry.py       model metadata records
+submissions.py          structural validation of prediction sets
+protocol_registry.py    immutable versioned protocol profiles
+compatibility.py        fully / partially / not comparable
+batch.py                per-video evaluation over a submission
+experiment_registry.py  hash-verified experiment records
+comparison.py           comparison reports, no ranking
+ecosystem_cli.py        seven new commands
+```
+
+Data flow: model + adapter -> submission -> (protocol) -> batch run (uses the existing engine) -> experiment record -> comparison report. See `Phase 3 (Models, Protocols and Experiments)/ECOSYSTEM.md`.

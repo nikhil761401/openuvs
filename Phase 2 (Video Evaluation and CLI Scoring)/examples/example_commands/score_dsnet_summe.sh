@@ -3,7 +3,7 @@
 #
 # This scores video_22 (SumMe, split 0) against its DSNet prediction. The
 # resulting S/F/H values exactly match this project's own independently
-# computed research pipeline for this video (see project/reports/phase4/).
+# computed research pipeline for this video (see Phase 4 (Validation and Release Evidence)/reports/phase4/).
 #
 # Replace the --h5 and --prediction paths with your own dataset file and
 # your own model's prediction file in one of the three supported schemas

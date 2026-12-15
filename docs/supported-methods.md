@@ -19,7 +19,7 @@ A schema is "supported" because OpenUVS's packaged `score` CLI has been
 validated to reproduce this project's own existing research pipeline's
 results for method/dataset/split combinations using that schema (225
 videos, 30 combinations across exactly these 3 schemas × 2 datasets × 5
-splits each; see [`../reports/phase4/`](../project/reports/phase4/)). It does
+splits each; see [`../reports/phase4/`](../Phase%204%20%28Validation%20and%20Release%20Evidence%29/reports/phase4/)). It does
 **not** mean OpenUVS has been validated against every published UVS
 method, or that a new method's output can be scored correctly just
 because it superficially resembles one of these shapes.
