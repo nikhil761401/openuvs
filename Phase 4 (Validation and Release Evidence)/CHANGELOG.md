@@ -5,6 +5,21 @@ user-facing history. For the detailed module-by-module development
 record (including native-verification transcripts at each stage), see
 [`IMPLEMENTATION_CHANGELOG.md`](../Phase%201%20%28Core%20Toolkit%20and%20Packaging%29/internal_archive/stage_reports/IMPLEMENTATION_CHANGELOG.md).
 
+## [Unreleased] - proposed 1.2.0
+
+A minor release is proposed (new commands and a changed record layout). The package version, `CITATION.cff` and website still say 1.1.0 until a release is made. The scoring engine, metric formulas and the three validated prediction schemas are unchanged.
+
+- Experiment records now carry an identity hash (declared inputs only) and a separate record integrity hash (the whole record). Schema `openuvs.experiments/2`; records in the earlier layout are refused with a message to re-run `batch-run`.
+- Split manifests (`openuvs.split_manifest/1`): sealed lists of expected videos, with coverage accounting (`complete`, `partial`, `incomplete_failures`, `coverage_unverified`, `invalid`). Protocols may pin a manifest. A run without a manifest is never reported as complete.
+- Comparability is assessed from the stored records (integrity, reference file, manifest, evaluated videos, seed, trials, aggregation, adapter and scoring version, coverage). Comparison reports gain completion and coverage columns.
+- Data-only declarative adapters (`npy`, `npz`, `json`, `csv`, `txt`) registered from the command line; Python adapters stay API only and the CLI never runs user code.
+- New commands: `adapter-register`, `adapter-check`, `manifest-create`, `manifest-verify`, `experiment-verify`; new options on `submit`, `batch-run` and `protocol-register` (`--split-manifest`, `--split-index`, `--allow-partial`). `register-dataset` and `validate-dataset` remain.
+- Fix: protocol comparison no longer fails when only one of two profiles pins a manifest. `submit` lists the missing video identifiers.
+- Tests: 376 run on Linux with Python 3.10.12, all pass, 9 skipped because the author's real data files are absent (6 earlier skips fixed by a test import path). Real-data regression: 30 combinations, 225 videos, worst per-video difference 0.0, all records complete and verified.
+- Website: new Roadmap page, ecosystem workflow guide (twelve tested steps), redesigned homepage and updated ecosystem, limitations and guide pages.
+- New `DEVELOPMENT_ROADMAP.md`, baseline audit and a draft GitHub Release proposal (not published).
+- Not implemented: public or hosted catalogue, submission portal, plug-in discovery, contributor review pipeline, independent reproduction, ranking.
+
 ## [1.1.0] - 2026-12-15
 
 Adds the ecosystem layer. The scoring engine, metric formulas and the three

@@ -6,21 +6,22 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="OpenUVS | Reproducible evaluation for video summarization"><meta property="og:description" content="OpenUVS scores the predictions your model already made on SumMe and TVSum with one documented protocol, and keeps a record of exactly how every number was produced."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className+=' js'</script>
-<link rel="stylesheet" href="assets/style.css?v=1.1.0"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=20261216"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
 <ul class="links" id="links">
 <li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li><li><a href="ecosystem.html">Ecosystem<small>Models, protocols and experiments</small></a></li></ul></li>
+<li><a href="roadmap.html">Roadmap</a></li>
 <li><a href="documentation.html">Documentation</a></li>
 <li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
 <li class="cta"><a class="cta-nav" href="guide/getting-started.html">Get started</a></li></ul></div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
-<h1 class="rv">Reproducible evaluation for video summarization.</h1>
-<p class="lead rv" style="--d:.08s">Score the predictions your model already made on SumMe and TVSum with one documented protocol, and keep a record of exactly how every number was produced. Version 1.1 adds registries for models and protocols, whole-set evaluation and comparability reports.</p>
-<div class="btns rv" style="--d:.16s"><a class="btn" href="guide/getting-started.html">Get started</a><a class="more" href="ecosystem.html">What is new in 1.1</a></div>
-<p class="fine rv" style="--d:.2s">OpenUVS 1.1 &middot; Free and open source &middot; Python 3.9 or later</p>
+<h1 class="rv">Reproducible evaluation for unsupervised video summarization.</h1>
+<p class="lead rv" style="--d:.08s">OpenUVS is an open-source Python toolkit that scores the predictions your model already made on SumMe and TVSum with one documented protocol, and an ecosystem layer of registries and comparability records around it. It runs locally through the Python package and the command line. It is not a hosted service.</p>
+<div class="btns rv" style="--d:.16s"><a class="btn" href="guide/getting-started.html">Get started</a><a class="btn sec" href="roadmap.html">Development roadmap</a><a class="more" href="guide/ecosystem-workflow.html">Ecosystem workflow guide</a></div>
+<p class="fine rv" style="--d:.2s">OpenUVS 1.1 &middot; Free and open source &middot; Local Python package and CLI, no hosted service &middot; Python 3.9 or later</p>
 <div class="window rv" data-tabs>
 <div class="w-head"><div class="w-title">video_22<span>DSNet &middot; SumMe &middot; split 0</span></div>
 <div class="seg" role="tablist" aria-label="Result view"><button type="button" role="tab" id="hero-t1" aria-selected="true" aria-controls="hero-p1">Result</button><button type="button" role="tab" id="hero-t2" aria-selected="false" tabindex="-1" aria-controls="hero-p2">JSON</button></div></div>
@@ -60,18 +61,35 @@
 </div></div>
 </div></section>
 
+
 <section><div class="wrap"><div class="head"><span class="eyebrow">What it does</span><h2 class="rv" style="margin-top:.6rem">The same score can mean different things.</h2>
 <p class="lead rv">Two papers can both report an F-measure of 0.52 on SumMe and still have measured different things. OpenUVS applies one documented protocol and writes its choices next to the result, so a score can be checked and compared.</p></div>
 <div class="compare rv"><div class="paper"><div class="big">0.52</div><p class="who">Paper A</p><dl><dt>Splits</dt><dd>random, not shared</dd><dt>Compared with</dt><dd>the best human summary</dd><dt>Random baseline</dt><dd>none reported</dd><dt>Seed</dt><dd>not reported</dd></dl></div>
 <div class="paper"><div class="big">0.52</div><p class="who">Paper B</p><dl><dt>Splits</dt><dd>a different set</dd><dt>Compared with</dt><dd>the average human summary</dd><dt>Random baseline</dt><dd>unreported seed</dd><dt>Seed</dt><dd>not reported</dd></dl></div></div>
 <p class="muted rv" style="margin-top:1.2rem;font-size:.9rem">An illustration, not a claim about two specific papers.</p></div></section>
 
+
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">How it works</span><h2 class="rv" style="margin-top:.6rem">From predictions to a comparable record.</h2></div>
 <div class="grid3">
-<div class="item rv"><span class="num">1</span><h3>Register and bring predictions</h3><p>Run your model as you always do. OpenUVS does not train or run models. Record the model and its adapter, then submit the per-video importance scores you saved; they are checked for structure.</p></div>
-<div class="item rv" style="--d:.08s"><span class="num">2</span><h3>Evaluate under a stated protocol</h3><p>Score one video, or every video of a submission in one command, under a versioned protocol with a seed you choose. Failures are recorded, not hidden.</p></div>
-<div class="item rv" style="--d:.16s"><span class="num">3</span><h3>Keep and compare records</h3><p>Each run becomes a hash-verified record. A comparison report shows results side by side and says whether they are fully, partially or not comparable. It never ranks methods.</p></div></div>
-<p style="margin-top:2.5rem"><a class="more" href="how-it-works.html">See the workflow in detail</a></p></div></section>
+<div class="item rv"><span class="num">1</span><h3>Register and bring predictions</h3><p>Run your model as you always do. OpenUVS does not train or run models. Record the model, its adapter and the expected test videos of a split, then submit the per-video importance scores you saved; they are checked for structure.</p></div>
+<div class="item rv" style="--d:.08s"><span class="num">2</span><h3>Evaluate under a stated protocol</h3><p>Score one video, or every video of a submission in one command, under a versioned protocol with a seed you choose. Missing videos and failures are recorded, never hidden, and a subset is never called complete.</p></div>
+<div class="item rv" style="--d:.16s"><span class="num">3</span><h3>Keep and compare records</h3><p>Each run becomes a record with an identity hash and a separate integrity hash. A comparison report shows results side by side and says whether they are fully, partially or not comparable, with every difference listed. It never ranks methods.</p></div></div>
+<p style="margin-top:2.5rem"><a class="more" href="how-it-works.html">See the workflow in detail</a> &nbsp; <a class="more" href="guide/ecosystem-workflow.html">Follow the twelve-step guide</a></p></div></section>
+
+
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Four development phases</span><h2 class="rv" style="margin-top:.6rem">How the repository is organised.</h2>
+<p class="lead rv">The repository has four folders, one for each phase of the work. Each page of evidence is stated with its limits.</p></div>
+<div class="phases">
+<article class="pcard"><div class="pnum">Phase 1</div><h3>Core Toolkit and Packaging</h3><p>Dataset registry, prediction import, scoring engine, protocol fingerprint, reproducibility auditor.</p><div class="plinks"><span class="tag ok">Implemented</span></div></article>
+<article class="pcard p2"><div class="pnum">Phase 2</div><h3>Video Evaluation and CLI Scoring</h3><p>Single-video scoring from the command line: S, F, H, PoR and PoH with a seeded random baseline and a JSON record.</p><div class="plinks"><span class="tag ok">Implemented</span></div></article>
+<article class="pcard p3"><div class="pnum">Phase 3</div><h3>Models, Protocols and Experiments</h3><p>Model, adapter and protocol registries, split manifests, batch evaluation, hashed experiment records and comparability reports.</p><div class="plinks"><span class="tag part">Implemented, limited validation</span></div></article>
+<article class="pcard p4"><div class="pnum">Phase 4</div><h3>Validation and Release Evidence</h3><p>Tests, real-data validation reports, known limitations, changelog and third-party notices.</p><div class="plinks"><span class="tag ok">Implemented</span></div></article></div>
+<p style="margin-top:1.6rem"><a class="more" href="roadmap.html">Read the development roadmap</a></p></div></section>
+<section><div class="wrap"><div class="head"><span class="eyebrow">Supported methods and datasets</span><h2 class="rv" style="margin-top:.6rem">What has been tested.</h2></div>
+<div class="grid2">
+<div class="item rv"><h3>Methods</h3><p>Prediction files from DSNet, CA-SUM and VASNet (XAI-SUM) are supported as built-in adapters. Other file layouts can be declared as data-only adapters or written as Python adapters. A declared adapter is not evidence that it reads a method correctly.</p></div>
+<div class="item rv" style="--d:.06s"><h3>Datasets</h3><p>SumMe and TVSum, from HDF5 reference files in the <code>eccv16_google_pool5</code> format that you supply. The datasets are not bundled and their licences are not OpenUVS's to grant.</p></div></div>
+<p class="muted rv" style="margin-top:2rem"><a href="methods.html">Supported methods in detail</a></p></div></section>
 
 <section><div class="wrap"><div class="head"><span class="eyebrow">Key capabilities</span><h2 class="rv" style="margin-top:.6rem">Built to be checked.</h2></div>
 <div class="grid2">
@@ -81,14 +99,24 @@
 <div class="item rv" style="--d:.06s"><h3>Stops on bad input</h3><p>A wrong file name, a mismatched frame count or a missing key ends with a named error instead of a quietly wrong score.</p></div></div>
 <p class="muted rv" style="margin-top:2.5rem">Validated with prediction files from DSNet, CA-SUM and VASNet (XAI-SUM), on SumMe and TVSum. <a href="methods.html">See what is supported</a></p></div></section>
 
-<section><div class="wrap"><div class="head"><span class="eyebrow">New in 1.1</span><h2 class="rv" style="margin-top:.6rem">An evaluation ecosystem, built step by step.</h2>
-<p class="lead rv" style="--d:.08s">Four parts around the unchanged scoring engine. Everything below runs locally from the command line.</p></div>
+
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Protocol transparency and comparability</span><h2 class="rv" style="margin-top:.6rem">Say what was compared, and what differs.</h2>
+<p class="lead rv" style="--d:.08s">A protocol profile fixes the dataset, split hash, aggregation, budget and baseline settings and cannot be changed once stored. A split manifest names the expected test videos. Comparisons are assessed from the stored records, not from names.</p></div>
+<div class="grid3">
+<div class="item rv"><h3>Fully comparable</h3><p>Same protocol, reference file, manifest and videos, complete coverage, and every model-side factor recorded and equal. Still only a statement about recorded metadata.</p></div>
+<div class="item rv" style="--d:.06s"><h3>Partially comparable</h3><p>Differences or gaps are disclosed: supervision, adapter, seed, partial coverage, or a fact that was never recorded.</p></div>
+<div class="item rv" style="--d:.12s"><h3>Not comparable</h3><p>A result-defining difference, such as a different reference file, different test videos or a failed integrity check.</p></div></div>
+<p class="muted rv" style="margin-top:2rem">No ranking is produced and no protocol is declared correct. <a href="ecosystem.html">Read about the ecosystem</a></p></div></section>
+
+<section><div class="wrap"><div class="head"><span class="eyebrow">The ecosystem layer</span><h2 class="rv" style="margin-top:.6rem">Registries and records around the scoring engine.</h2>
+<p class="lead rv" style="--d:.08s">Four parts around the unchanged scoring engine. Everything below runs locally from the command line, and the <a href="guide/ecosystem-workflow.html">workflow guide</a> shows each command.</p></div>
 <div class="grid2">
-<div class="item rv"><h3>Models and adapters</h3><p>Register a model's metadata and checkpoint hash. Three adapters are built in; others can be added through the Python interface.</p></div>
-<div class="item rv" style="--d:.06s"><h3>Versioned protocols</h3><p>A protocol profile fixes the dataset, split hash, aggregation, budget and baseline settings. It cannot be changed once stored, and Average and Maximum stay explicit alternatives.</p></div>
+<div class="item rv"><h3>Models and adapters</h3><p>Register a model's metadata and checkpoint hash. Three adapters are built in; others can be declared as data-only adapters or written through the Python interface.</p></div>
+<div class="item rv" style="--d:.06s"><h3>Versioned protocols</h3><p>A protocol profile fixes the dataset, split hash, aggregation, budget and baseline settings, and can pin a split manifest. It cannot be changed once stored, and Average and Maximum stay explicit alternatives.</p></div>
 <div class="item rv"><h3>Batch evaluation and compatibility</h3><p>Evaluate a whole submission in one command, then see whether two results are fully, partially or not comparable, with each difference listed.</p></div>
-<div class="item rv" style="--d:.06s"><h3>Reproducible records</h3><p>Experiment records carry content hashes that can be verified later, and comparison reports show them side by side without ranking.</p></div></div>
-<p class="muted rv" style="margin-top:2.5rem">Not built yet: a public catalogue, automatic model discovery and a contributor review pipeline. These are directions, not features. <a href="ecosystem.html">Read about the ecosystem</a></p></div></section>
+<div class="item rv" style="--d:.06s"><h3>Reproducible records</h3><p>Each experiment record carries an identity hash and a separate integrity hash that can be verified later, and comparison reports show records side by side without ranking.</p></div></div>
+<p class="muted rv" style="margin-top:2.5rem">Not built: a public catalogue, plug-in discovery, a submission portal and a contributor review pipeline. These are directions, not features. <a href="ecosystem.html">Read about the ecosystem</a></p></div></section>
+
 
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Product demonstration</span><h2 class="rv" style="margin-top:.6rem">From files to a recorded result.</h2>
 <p class="lead rv">This is a real run on one SumMe video. Choose a step to see what goes in and what comes out.</p></div>
@@ -120,6 +148,25 @@ openuvs score \
 <div class="panel" role="tabpanel" id="d-p3" aria-labelledby="d-t3" hidden><h3>What is recorded with the score</h3><ul class="rec"><li><code>algorithm1_seed</code><div><em>31270001 (example)</em><span>The seed behind the random baseline.</span></div></li><li><code>n_trials</code><div><em>100</em><span>How many random summaries were averaged for F.</span></div></li><li><code>eval_metric</code><div><em>max (SumMe default)</em><span>How the score is compared with the human summaries.</span></div></li><li><code>h5_file_sha256</code><div><em>db3816d2504f322c1107...</em><span>A fingerprint of the exact reference file.</span></div></li><li><code>prediction_file_sha256</code><div><em>99689a54e031a2b38dae...</em><span>A fingerprint of the exact prediction file.</span></div></li><li><code>module_version / generated_at</code><div><em>1.0.0 / 2026-12-11</em><span>The software version and the time of the run.</span></div></li></ul></div></div></div>
 <p style="margin-top:2.5rem"><a class="more" href="metrics.html">Try the metrics explorer</a></p></div></section>
 
+
+<section><div class="wrap"><div class="head"><span class="eyebrow">Validation evidence</span><h2 class="rv" style="margin-top:.6rem">What has been shown, and what has not.</h2></div>
+<div class="grid2">
+<div class="item rv"><h3>Shown</h3><p>Through the new registries and batch runner, 225 per-video evaluations of three released checkpoints reproduce the existing scoring path exactly, with a worst per-video difference of 0.0. Automated tests cover the ecosystem layer.</p></div>
+<div class="item rv" style="--d:.06s"><h3>Not shown</h3><p>This is consistency with the project's own pipeline. It is not independent validation of the metrics, an independent reproduction of any method, or a ranking. Some tests are skipped when the real data is absent, and the report says which.</p></div></div>
+<p class="muted rv" style="margin-top:2rem"><a href="https://github.com/nikhil761401/openuvs/tree/main/Phase%204%20%28Validation%20and%20Release%20Evidence%29" rel="noopener">Open the Phase 4 evidence folder</a></p></div></section>
+
+<section class="alt"><div class="wrap"><div class="read prose"><h2 id="community">Growing with the UVS Research Community</h2>
+<p><span class="tag fut">Future vision</span> OpenUVS is built so that, over time, the research community could extend it. This describes a direction, not a service. Today there is <strong>no submission portal, no public catalogue, no approval workflow and no hosted service</strong>, and nothing can be uploaded through this website. Evaluation runs locally through the Python package and the command line, and contributions are made as GitHub issues and pull requests.</p>
+<p>The intention is that researchers will be able to contribute:</p>
+<ul><li>new UVS models</li><li>new adapters</li><li>new datasets</li><li>split manifests</li><li>versioned evaluation protocols</li><li>experiment records</li><li>validation evidence</li></ul>
+<p>As validated contributions accumulate, OpenUVS could expand its coverage and support more reliable comparisons across studies. The five aims are:</p>
+<ol><li>Stronger evaluation infrastructure.</li><li>Better comparability when protocols are compatible.</li><li>Improved reproducibility.</li><li>Transparent interpretation of published results.</li><li>A more consistent methodological direction for the UVS research community.</li></ol>
+<p>None of this is a claim of a ranking, a state-of-the-art certification or a universal protocol. Pieces that exist now (registries, split manifests, adapters, hashed records) are described on the <a href="roadmap.html">roadmap</a>, which also lists the stages that remain future work.</p></div></div></section>
+
+<section><div class="wrap"><div class="head"><span class="eyebrow">Current limitations</span><h2 class="rv" style="margin-top:.6rem">Read these before you rely on a number.</h2></div>
+<ul class="rv" style="max-width:46em;margin:0 0 1rem;padding-left:1.2rem;color:#3a3a3d"><li>Two datasets, three method layouts and one segmentation and baseline rule are supported by the batch engine.</li><li>Prediction submission checks structure only. It does not show where predictions came from.</li><li>The comparability rules are the author's design and are not externally validated.</li><li>Evidence is the author's own and has not been independently reproduced.</li><li>Some evaluation logic has upstream provenance that is not fully traced; see the licensing page.</li></ul>
+<p class="muted rv"><a href="limitations.html">All known limitations</a> &middot; <a href="licensing.html">Licensing and provenance</a></p></div></section>
+
 <section><div class="wrap center"><div class="head c"><span class="eyebrow">Get started</span><h2 class="rv" style="margin-top:.6rem">Install it in a minute.</h2>
 <p class="lead rv">Install from source, then follow the guide to score your first video.</p></div>
 <div class="read mid rv" style="text-align:left"><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/nikhil761401/openuvs.git
@@ -130,6 +177,6 @@ pip install .
 openuvs --help</code></pre></div></div>
 <div class="btns rv" style="justify-content:center;margin-top:2.2rem"><a class="btn" href="guide/getting-started.html">Read the getting started guide</a><a class="more" href="https://github.com/nikhil761401/openuvs" rel="noopener">View on GitHub</a></div>
 <p class="muted" style="margin-top:1.4rem;font-size:.9rem">SumMe and TVSum data are not included. You bring your own copy.</p></div></section></main>
-<footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
+<footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="roadmap.html">Roadmap</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
 <p>OpenUVS version 1.1.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
-<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.1.0"></script></body></html>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=20261216"></script></body></html>

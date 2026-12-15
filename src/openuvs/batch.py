@@ -9,6 +9,14 @@ built-in adapters the results are identical to `evaluate_video()` (tested).
 Every video is attempted. A video that fails is recorded with its error and the
 record is marked incomplete; failures are never dropped silently.
 
+Coverage: when a split manifest is given, the submitted video identifiers are compared
+with the manifest's expected test videos BEFORE anything is evaluated. Unexpected or
+duplicated identifiers stop the run. Missing videos stop the run unless `allow_partial`
+is set, in which case the record is explicitly marked "partial". Without a manifest the
+expected set is unknown, so the record says "coverage_unverified" and is never called
+complete. A record is "complete" only when a manifest was given, every expected video was
+submitted and every one evaluated without error.
+
 Seeds: one seed (the protocol's) is used for every video. The published
 per-split seed-registry convention of the earlier pipeline is not reproduced
 here; use the `score` command with a seed registry for that.
@@ -25,13 +33,14 @@ import numpy as np
 from . import __version__
 from .adapters import AdapterRegistry
 from .ecosystem_common import EcosystemError, utc_now_iso
-from .experiment_registry import ExperimentRecord, make_experiment_id
+from .experiment_registry import ExperimentRecord, seal_record
 from .hashing import sha256_file
 from .human_reference_aggregation import aggregate_reference_f1, compute_human_reference_upper_bound
 from .metric_engine import VideoMetricRecord, VideoMetricResult, compute_video_metric
 from .model_registry import ModelRegistry
 from .prediction_import import _frame_scores_to_seg_scores, _read_h5_video_group, _upsample_scores
 from .protocol_registry import ProtocolProfile
+from .split_manifest import COMPLETE, FAILED_VIDEOS, NO_MANIFEST, PARTIAL, SplitManifest, assess_coverage
 from .random_baseline_engine import compute_summary_budget, run_random_baseline, select_keyshot_summary
 from .submissions import PredictionSubmission
 from .video_evaluation import read_reference_data
@@ -98,9 +107,30 @@ def _mean(values: list) -> Optional[float]:
     return float(np.mean(values)) if values else None
 
 
+def _check_manifest(manifest: SplitManifest, protocol: ProtocolProfile, h5_sha: str, split_index: int) -> int:
+    manifest.validate()
+    problems = []
+    if manifest.dataset_name != protocol.dataset_name:
+        problems.append(f"dataset {manifest.dataset_name!r} versus protocol {protocol.dataset_name!r}")
+    if manifest.dataset_version != protocol.dataset_version:
+        problems.append(f"dataset version {manifest.dataset_version!r} versus protocol {protocol.dataset_version!r}")
+    if manifest.partition_family != protocol.partition_family:
+        problems.append(f"partition family {manifest.partition_family!r} versus protocol {protocol.partition_family!r}")
+    if protocol.split_manifest_sha256 is not None and protocol.split_manifest_sha256 != manifest.sha256():
+        problems.append("manifest SHA-256 differs from the manifest hash pinned in the protocol")
+    if manifest.reference_sha256 is not None and manifest.reference_sha256 != h5_sha:
+        problems.append("the HDF5 reference SHA-256 differs from the one recorded in the manifest")
+    if split_index is not None and split_index != manifest.split_index:
+        problems.append(f"split index {split_index} versus manifest split index {manifest.split_index}")
+    if problems:
+        raise BatchError("The split manifest does not match this evaluation: " + "; ".join(problems) + ".")
+    return manifest.split_index
+
+
 def run_batch(
     *, models: ModelRegistry, adapters: AdapterRegistry, submission: PredictionSubmission,
-    protocol: ProtocolProfile, h5_path, split_index: int = 0,
+    protocol: ProtocolProfile, h5_path, split_index: Optional[int] = None,
+    manifest: Optional[SplitManifest] = None, allow_partial: bool = False,
 ) -> ExperimentRecord:
     model = models.get(submission.model_id, submission.model_version)
     if model is None:
@@ -112,6 +142,26 @@ def run_batch(
     h5_sha = sha256_file(Path(h5_path))
     if h5_sha != submission.h5_sha256:
         raise BatchError("The HDF5 reference differs from the one recorded in the submission (SHA-256 mismatch).")
+    if manifest is not None:
+        split_index = _check_manifest(manifest, protocol, h5_sha, split_index)
+    elif split_index is None:
+        split_index = 0
+    adapter = adapters.get(submission.adapter_name)
+
+    submitted_ids = [f.video_id for f in submission.files]
+    pre = assess_coverage(manifest, submitted_ids)
+    if manifest is not None:
+        if pre.duplicates or pre.unexpected:
+            raise BatchError(
+                "Submitted video identifiers do not fit the split manifest "
+                f"(unexpected: {list(pre.unexpected)}; duplicated: {list(pre.duplicates)}). Nothing was evaluated."
+            )
+        if pre.missing and not allow_partial:
+            raise BatchError(
+                f"The submission covers {len(pre.expected) - len(pre.missing)} of {len(pre.expected)} expected test "
+                f"videos (missing: {list(pre.missing)}). Nothing was evaluated. To evaluate the subset on purpose, "
+                "request a partial evaluation explicitly; the record will be marked partial, not complete."
+            )
 
     rows = []
     for f in submission.files:
@@ -134,6 +184,8 @@ def run_batch(
         rows.append(row)
 
     ok = [r for r in rows if r["error"] is None]
+    failed_ids = [r["video_id"] for r in rows if r["error"] is not None]
+    cov = assess_coverage(manifest, submitted_ids, failed_ids, allow_partial=allow_partial)
     aggregates = {
         "mean_S": _mean([r["S"] for r in ok]), "mean_F": _mean([r["F"] for r in ok]),
         "mean_H": _mean([r["H"] for r in ok]),
@@ -142,23 +194,19 @@ def run_batch(
         "n_PoR_defined": sum(1 for r in ok if r["PoR"] is not None),
         "n_PoH_defined": sum(1 for r in ok if r["PoH"] is not None),
     }
-    payload = {
-        "model": [model.model_id, model.version], "submission": submission.submission_id,
-        "protocol": [protocol.protocol_id, protocol.version, protocol.fingerprint_hash()],
-        "dataset": protocol.dataset_name, "h5": h5_sha, "split_index": split_index,
-        "n_trials": protocol.random_baseline_trials, "seed": protocol.random_baseline_seed,
-        "eval_metric": protocol.aggregation_convention, "rows": rows, "aggregates": aggregates,
-    }
-    exp_id, digest = make_experiment_id(payload)
-    return ExperimentRecord(
-        experiment_id=exp_id, model_id=model.model_id, model_version=model.version,
+    return seal_record(
+        model_id=model.model_id, model_version=model.version,
         submission_id=submission.submission_id, adapter_name=submission.adapter_name,
+        adapter_version=adapter.version,
         protocol_id=protocol.protocol_id, protocol_version=protocol.version,
         protocol_fingerprint_sha256=protocol.fingerprint_hash(), dataset_name=protocol.dataset_name,
-        h5_sha256=h5_sha, split_index=split_index, n_trials=protocol.random_baseline_trials,
+        h5_sha256=h5_sha, split_index=split_index,
+        split_manifest_id=cov.manifest_id, split_manifest_sha256=cov.manifest_sha256,
+        n_trials=protocol.random_baseline_trials,
         random_baseline_seed=protocol.random_baseline_seed, eval_metric=protocol.aggregation_convention,
-        rows=tuple(rows), aggregates=aggregates, n_videos_ok=len(ok), n_videos_failed=len(rows) - len(ok),
-        complete=len(ok) == len(rows) and len(rows) > 0, openuvs_version=__version__,
+        rows=tuple(rows), aggregates=aggregates, coverage=cov.to_dict(), completion_status=cov.status,
+        n_videos_ok=len(ok), n_videos_failed=len(rows) - len(ok),
+        complete=cov.status == COMPLETE and len(rows) > 0, openuvs_version=__version__,
         python_version=sys.version.split()[0], platform=platform.platform(), numpy_version=np.__version__,
-        created_utc=utc_now_iso(), content_sha256=digest,
+        created_utc=utc_now_iso(),
     )

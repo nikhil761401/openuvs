@@ -628,5 +628,17 @@ control) would normally `.gitignore` them.
 - Custom adapters were tested with a synthetic adapter only; no third-party method beyond the three released checkpoints has been integrated.
 - Experiment record hashes give tamper evidence, not tamper prevention.
 - Workspaces are local JSON files. There is no hosted catalogue, user accounts, automatic model discovery or contributor review pipeline.
-- Custom adapters cannot be registered from the command line.
+- Python adapters cannot be registered from the command line, by design: the CLI never imports or runs user code. Data-only declarative adapters can (unreleased).
 - The real-data check reuses the same scoring engine, so it shows the new layer adds no differences, not that the metrics are independently validated.
+
+## After 1.1.0 (unreleased, proposed as 1.2.0)
+
+- Split manifests list the expected videos but are user-supplied. A manifest built from a method's own results proves that run covered those videos, not that the split is the one the method's authors used.
+- Without a split manifest a record is `coverage_unverified` and is never reported as complete.
+- Records written by 1.1.0 use an older layout and are refused; re-run `batch-run` to create new ones.
+- Declarative adapters read plain arrays only and cannot rescale scores (a change of scale could alter the keyshot selection). `adapter-check` shows that files load and have the right length, not that the scores are meaningful.
+- The comparability rules are author-designed and unit-tested, not externally validated, and remain statements about recorded metadata.
+- Evidence is the author's own: the batch layer matches the existing scoring path exactly on 225 video evaluations, which is consistency with the same pipeline and not independent validation.
+- Nine tests are skipped when the author's research data files are not present (reference-equivalence and real-data checks). They are disclosed skips, not passes.
+- The primary validation environment is Linux with Python 3.10.12. Other platforms are not claimed as validated; CI is configured for Python 3.9 to 3.12 and its results are not asserted here.
+- Licensing questions still open: provenance of some ported evaluation logic, dataset redistribution rights, and the non-commercial terms of CA-SUM and XAI-SUM (see `THIRD_PARTY_NOTICES.md`).

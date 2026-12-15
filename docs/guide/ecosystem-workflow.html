@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecosystem workflow | OpenUVS</title><meta name="description" content="Twelve-step workflow with tested commands: register models, adapters and protocols, submit predictions, run batch evaluation and compare experiments.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/guide/ecosystem-workflow.html">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Ecosystem workflow | OpenUVS"><meta property="og:description" content="Twelve-step workflow with tested commands: register models, adapters and protocols, submit predictions, run batch evaluation and compare experiments."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/guide/ecosystem-workflow.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="../assets/style.css?v=20261216"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="../index.html"><img src="../assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="../how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="../why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="../protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="../metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="../methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="../reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="../examples.html">Examples<small>A real result, start to finish</small></a></li><li><a href="../ecosystem.html">Ecosystem<small>Models, protocols and experiments</small></a></li></ul></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../documentation.html" aria-current="page">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="../guide/getting-started.html">Get started</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>Ecosystem workflow</h1><p class="lead">From installation to a comparison report, in twelve steps.</p></div><section class="tight"><div class="wrap doc"><nav class="side" aria-label="Documentation pages"><h4>Guides</h4><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="ecosystem-workflow.html" aria-current="page">Ecosystem workflow</a></li><li><a href="input-formats.html">Input formats</a></li><li><a href="evaluation-protocol.html">Evaluation protocol</a></li><li><a href="interpreting-results.html">Interpreting results</a></li><li><a href="supported-methods.html">Supported methods</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="extending-openuvs.html">Extending OpenUVS</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../documentation.html">All documentation</a></li></ul></nav><article class="prose"><p>This guide follows one evaluation from installation to a comparison report, with the commands as the current command line accepts them and outputs captured from real runs. The example outputs use the released CA-SUM and VASNet-XAI-SUM checkpoints on SumMe split 0 from the author's own data; your identifiers and hashes will differ. Everything runs locally. There is no hosted service.</p><div class="note"><p><strong>Scope.</strong> The workflow records and compares evaluations. It does not train models, rank methods, certify results or replace independent reproduction. The commands are those of the current main branch. Split manifests, declarative adapters, the two-hash experiment records and coverage accounting were added after the 1.1.0 release and are unreleased (a minor release is proposed in the changelog).</p></div><nav aria-label="On this page"><h2 style="font-size:1.2rem">On this page</h2><ol><li><a href="#install">1. Install OpenUVS</a></li><li><a href="#dataset">2. Prepare a supported dataset</a></li><li><a href="#predictions">3. Prepare model predictions</a></li><li><a href="#model">4. Register the model</a></li><li><a href="#adapter">5. Register the adapter</a></li><li><a href="#protocol">6. Register the evaluation protocol</a></li><li><a href="#submit">7. Submit predictions</a></li><li><a href="#validate">8. Validate input files and provenance</a></li><li><a href="#batch">9. Run batch evaluation</a></li><li><a href="#inspect">10. Inspect experiment records</a></li><li><a href="#compare">11. Generate comparison reports</a></li><li><a href="#interpret">12. Interpret comparability</a></li></ol></nav><section class="wf-step" id="install"><h2>1. Install OpenUVS</h2><p>OpenUVS is a local Python package. It needs Python 3.9 or later and installs <code>numpy</code> and <code>h5py</code>. The primary development and validation environment is Linux with Python 3.10.12; the CI workflow also covers Python 3.9, 3.11 and 3.12.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">git clone https://github.com/nikhil761401/openuvs.git
+cd openuvs
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+openuvs --help
+</code></pre></div><p><strong>Expected output.</strong> <code>openuvs --help</code> lists the commands: <code>score</code>, <code>import</code>, <code>audit</code>, <code>register-dataset</code>, <code>validate-dataset</code> and the ecosystem commands used below.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">python3 -c &quot;import openuvs; print(openuvs.__version__)&quot;
+</code></pre></div><pre><code>1.1.0
+</code></pre><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li><code>externally-managed-environment</code> from pip: install inside a virtual environment as shown.</li><li><code>command not found: openuvs</code>: activate the virtual environment, or run <code>python3 -m openuvs</code>.</li><li>An <code>h5py</code> import error: reinstall with <code>pip install .</code>; some platforms need a newer pip to find a prebuilt wheel.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/pyproject.toml" rel="noopener">pyproject.toml</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/.github/workflows/ci.yml" rel="noopener">CI workflow</a>.</p></section><section class="wf-step" id="dataset"><h2>2. Prepare a supported dataset</h2><p>Batch evaluation reads the HDF5 reference files in the <code>eccv16_dataset_*_google_pool5.h5</code> format for SumMe and TVSum. OpenUVS does not bundle them; obtain your own copy and check that you may use it. Put the file in a folder and, optionally, register and validate the folder so its SHA-256 hashes are on record.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs register-dataset \
+  --name SumMe \
+  --version eccv16_google_pool5 \
+  --root data \
+  --manifest-out summe_manifest.json
+</code></pre></div><pre><code>Registered SumMe veccv16_google_pool5: 1 files, status=REGISTERED
+Manifest written to summe_manifest.json
+</code></pre><table class="kv"><tbody><tr><th><code>--name</code></th><td>Dataset name, for example SumMe.</td></tr><tr><th><code>--version</code></th><td>A label you choose for this copy of the data.</td></tr><tr><th><code>--root</code></th><td>Folder holding the files.</td></tr><tr><th><code>--manifest-out</code></th><td>Where to write the file manifest with SHA-256 hashes.</td></tr></tbody></table><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs validate-dataset \
+  --name SumMe \
+  --version eccv16_google_pool5 \
+  --root data \
+  --manifest-in summe_manifest.json
+</code></pre></div><pre><code>Dataset Registry Validation Report
+  Dataset:  SumMe (version eccv16_google_pool5)
+  Status:   VALIDATED
+  Generated: 2026-12-15T18:50:28.256799+00:00
+
+  Summary: OK=1
+
+  No issues found.
+</code></pre><p>The reference file's own SHA-256 is recorded again in every submission and experiment record, so a changed file is detected later.</p><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li>A validation status other than <code>VALIDATED</code> lists the files that are missing, changed or unexpected; fix the folder or register it again as a new version.</li><li>Batch evaluation fails with <code>SHA-256 mismatch</code> if the HDF5 file differs from the one recorded in a submission.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/cli.py" rel="noopener">cli.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/input-formats.md" rel="noopener">Input formats guide</a>.</p></section><section class="wf-step" id="predictions"><h2>3. Prepare model predictions</h2><p>Run your model yourself; OpenUVS evaluates predictions and never runs a model. Save one file per video with one finite importance score for each sampled frame position (<code>picks</code>) of the HDF5 reference. File names must follow the adapter's rule.</p><div class="tablewrap"><table><thead><tr><th>Adapter</th><th>File name</th><th>Content</th></tr></thead><tbody><tr><td><code>DSNet</code></td><td><code>{video_id}_raw_pred.npz</code></td><td>array <code>derived_frame_importance_scores</code></td></tr><tr><td><code>CA-SUM</code></td><td><code>{video_id}_importance_scores.npy</code></td><td>one score array</td></tr><tr><td><code>VASNet-XAI-SUM</code></td><td><code>{video_id}_importance_scores.npy</code></td><td>one score array</td></tr></tbody></table></div><p>Before registering anything, check that the adapter can read your files and that their length matches the reference:</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs adapter-check \
+  --workspace workspace \
+  --adapter CA-SUM \
+  --h5 data/eccv16_dataset_summe_google_pool5.h5 \
+  --predictions-dir predictions/ca_sum \
+  --dataset SumMe
+</code></pre></div><pre><code>Adapter CA-SUM v1.0.0: 5 file(s) readable and dimensionally consistent, 0 problem(s), 25 reference videos.
+</code></pre><p>Here 5 of the 25 videos in the file have predictions because this is one test split. A video whose file is missing is not an error at this stage.</p><table class="kv"><tbody><tr><th><code>--workspace</code></th><td>Folder for the registry files. Created if absent.</td></tr><tr><th><code>--adapter</code></th><td>Adapter name.</td></tr><tr><th><code>--h5</code></th><td>Reference HDF5 file.</td></tr><tr><th><code>--predictions-dir</code></th><td>Folder holding the prediction files.</td></tr><tr><th><code>--dataset</code></th><td>Optional. Fails if the adapter was declared for other datasets.</td></tr></tbody></table><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li><code>N scores but M sampled positions</code>: your file has a different length from <code>picks</code>. Export scores at the sampled positions, not for every frame.</li><li>Non-finite or multi-dimensional arrays are rejected; the exit code is 2 when any file has a problem.</li><li>A file name that does not match the adapter's rule is not found, and the command counts it as absent.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/adapters.py" rel="noopener">adapters.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/input-formats.md" rel="noopener">Input formats guide</a>.</p></section><section class="wf-step" id="model"><h2>4. Register the model</h2><p>A model record states what the method is: its adapter, supervision, feature backbone, training conditions and, if you have it, the SHA-256 of the checkpoint. Registration is a metadata record. It is not a validation and does not show the predictions came from that model.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs model-register \
+  --workspace workspace \
+  --id ca-sum-summe-split0 \
+  --version 1 \
+  --name &#x27;CA-SUM released checkpoint, SumMe split 0&#x27; \
+  --adapter CA-SUM \
+  --supervision unsupervised \
+  --backbone GoogLeNet-pool5 \
+  --training &#x27;released checkpoint, no retraining&#x27; \
+  --checkpoint-sha256 ed93755224583677fb9d5fab60d0626d813233f5da4fa5e713507b51387fffa7
+</code></pre></div><pre><code>Registered model ca-sum-summe-split0 1 (status: registered).
+</code></pre><table class="kv"><tbody><tr><th><code>--workspace</code></th><td>Registry folder.</td></tr><tr><th><code>--id, --version</code></th><td>Identifier (letters, digits, '.', '_', '-', up to 64 characters) and version.</td></tr><tr><th><code>--name</code></th><td>Display name.</td></tr><tr><th><code>--adapter</code></th><td><code>DSNet</code>, <code>CA-SUM</code>, <code>VASNet-XAI-SUM</code> or a declarative adapter registered in the same workspace.</td></tr><tr><th><code>--supervision</code></th><td><code>unsupervised</code>, <code>weakly-supervised</code>, <code>supervised</code> or <code>unspecified</code> (default).</td></tr><tr><th><code>Optional</code></th><td><code>--backbone --training --checkpoint-sha256 --citation --url --license --contributor --notes</code></td></tr></tbody></table><p>Stored in <code>workspace/models.json</code>:</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
+  &quot;adapter_name&quot;: &quot;CA-SUM&quot;,
+  &quot;checkpoint_sha256&quot;: &quot;ed93755224583677fb9d5fab60d0626d813233f5da4fa5e713507b51387fffa7&quot;,
+  &quot;contributors&quot;: [],
+  &quot;display_name&quot;: &quot;CA-SUM released checkpoint, SumMe split 0&quot;,
+  &quot;feature_backbone&quot;: &quot;GoogLeNet-pool5&quot;,
+  &quot;model_id&quot;: &quot;ca-sum-summe-split0&quot;,
+  &quot;notes&quot;: null,
+  &quot;status&quot;: &quot;registered&quot;,
+  &quot;supervision&quot;: &quot;unsupervised&quot;,
+  &quot;training_conditions&quot;: &quot;released checkpoint, no retraining&quot;,
+  &quot;upstream_citation&quot;: null,
+  &quot;upstream_license&quot;: null,
+  &quot;upstream_url&quot;: null,
+  &quot;version&quot;: &quot;1&quot;
+}
+</code></pre></div><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li>Unknown adapter: <code>Error: ModelRegistryError: Adapter &#x27;NoSuchAdapter&#x27; is not registered; registered adapters: [&#x27;CA-SUM&#x27;, &#x27;DSNet&#x27;, &#x27;VASNet-XAI-SUM&#x27;, &#x27;my_csv&#x27;].</code> Declare the adapter first (step 5) or fix the spelling.</li><li>Registering the same id and version with different content is refused. Register the change under a new version.</li><li>A checkpoint hash must be 64 lowercase hexadecimal characters.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/ecosystem_cli.py" rel="noopener">ecosystem_cli.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/model_registry.py" rel="noopener">model_registry.py</a>.</p></section><section class="wf-step" id="adapter"><h2>5. Register the adapter</h2><p>An adapter turns a method's prediction file into one score array. Three are built in. For another file layout you can declare a data-only adapter on the command line, or write a Python adapter through the API.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs adapters
+</code></pre></div><pre><code>CA-SUM	v1.0.0	builtin	datasets=any	Built-in CA-SUM prediction schema (verified import path).
+DSNet	v1.0.0	builtin	datasets=any	Built-in DSNet prediction schema (verified import path).
+VASNet-XAI-SUM	v1.0.0	builtin	datasets=any	Built-in VASNet-XAI-SUM prediction schema (verified import path).
+</code></pre><p><strong>Declarative adapter (command line, saved in the workspace).</strong> It names a file format (<code>npy</code>, <code>npz</code>, <code>json</code>, <code>csv</code>, <code>txt</code>), a file-name template and a key. OpenUVS's own fixed code reads the files, so a declaration cannot run user code.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs adapter-register \
+  --workspace workspace \
+  --name my_csv \
+  --version 1 \
+  --description &#x27;One score per row in a CSV column named score&#x27; \
+  --format csv \
+  --filename-template &#x27;{video_id}.scores.csv&#x27; \
+  --key score \
+  --dataset SumMe
+</code></pre></div><pre><code>Declared adapter my_csv v1 (csv, &#x27;{video_id}.scores.csv&#x27;). A declaration is not evidence that the files are correct for any method.
+</code></pre><table class="kv"><tbody><tr><th><code>--name, --version, --description</code></th><td>Required.</td></tr><tr><th><code>--format</code></th><td>One of <code>npy npz json csv txt</code>.</td></tr><tr><th><code>--filename-template</code></th><td>Must contain <code>{video_id}</code>, for example <code>{video_id}.scores.csv</code>.</td></tr><tr><th><code>--key</code></th><td>npz array name, json key path with dots, or csv column. Required for npz and csv.</td></tr><tr><th><code>--dataset</code></th><td>Optional, repeatable: datasets the adapter is declared for.</td></tr><tr><th><code>--no-csv-header, --source</code></th><td>Optional.</td></tr></tbody></table><p>The adapter is saved in <code>workspace/adapters.json</code> and listed afterwards:</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs adapters --workspace workspace
+</code></pre></div><pre><code>CA-SUM	v1.0.0	builtin	datasets=any	Built-in CA-SUM prediction schema (verified import path).
+DSNet	v1.0.0	builtin	datasets=any	Built-in DSNet prediction schema (verified import path).
+VASNet-XAI-SUM	v1.0.0	builtin	datasets=any	Built-in VASNet-XAI-SUM prediction schema (verified import path).
+my_csv	v1	declarative	datasets=SumMe	One score per row in a CSV column named score
+</code></pre><p><strong>Python adapters (API only).</strong> A Python adapter is arbitrary code that you run yourself. The command line never imports or runs a Python file, and does not discover plug-ins. Use this only for code you trust.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-python">import numpy as np
+from openuvs.adapters import Adapter, AdapterRegistry
+
+adapters = AdapterRegistry()
+adapters.register(Adapter(
+    name=&#x27;my_adapter&#x27;, version=&#x27;1&#x27;, description=&#x27;one score per line&#x27;,
+    loader=lambda p: np.loadtxt(p), filename_for=lambda vid: f&#x27;{vid}.txt&#x27;))
+</code></pre></div><p>OpenUVS adds no rescaling option: an affine change of scores can change which key-shots are selected, so the scores you export are the scores evaluated.</p><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li><code>Error: AdapterError: filename_template must contain {video_id} and only letters, digits, &#x27;.&#x27;, &#x27;_&#x27;, &#x27;-&#x27;; got &#x27;scores.csv&#x27;.</code></li><li><code>Error: AdapterError: &#x27;DSNet&#x27; is a built-in adapter name and cannot be redefined.</code></li><li>Changing a declared adapter under the same name is refused; use a new name.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/adapters.py" rel="noopener">adapters.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/extending-openuvs.md" rel="noopener">Extending OpenUVS</a>.</p></section><section class="wf-step" id="protocol"><h2>6. Register the evaluation protocol</h2><p>A protocol profile states every choice that changes a result: dataset and version, partition family, split-set hash, aggregation (<code>avg</code> or <code>max</code>), summary budget, random-baseline trials and seed. Profiles are immutable per version. A split manifest names the expected test videos of one split; a protocol can pin one by its SHA-256.</p><p>First create a sealed split manifest (here from the five SumMe test videos of one split):</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs manifest-create \
+  --output split0_summe.json \
+  --dataset SumMe \
+  --dataset-version eccv16_google_pool5 \
+  --partition-family XAI-SUM_CA-SUM \
+  --split-index 0 \
+  --test-ids video_16,video_21,video_25,video_4,video_9
+</code></pre></div><pre><code>Wrote split-5f2aa4100f1f (SHA-256 5f2aa4100f1f87228c801013f73d79c85f396a88ee07ff90cbfddd5af600a996) with 5 test videos to split0_summe.json.
+</code></pre><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs manifest-verify \
+  --manifest split0_summe.json
+</code></pre></div><pre><code>split-5f2aa4100f1f: OK. SumMe eccv16_google_pool5, family XAI-SUM_CA-SUM, split 0, 5 test videos, SHA-256 5f2aa4100f1f87228c801013f73d79c85f396a88ee07ff90cbfddd5af600a996.
+</code></pre><table class="kv"><tbody><tr><th><code>--output</code></th><td>Manifest file to write.</td></tr><tr><th><code>--dataset, --dataset-version, --partition-family, --split-index</code></th><td>Identify the split.</td></tr><tr><th><code>--test-ids / --test-ids-file</code></th><td>Comma-separated IDs, or a file with one per line.</td></tr><tr><th><code>Optional</code></th><td><code>--train-ids --val-ids</code> (and <code>-file</code> forms), <code>--reference-sha256</code>, <code>--manifest-version</code>, <code>--notes</code></td></tr></tbody></table><p>Then register the protocol:</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs protocol-register \
+  --workspace workspace \
+  --id summe-xai-max \
+  --version 1 \
+  --dataset SumMe \
+  --dataset-version eccv16_google_pool5 \
+  --partition-family XAI-SUM_CA-SUM \
+  --split-set-hash 8fb470a0f966627527cd22f01a16ce4011da1d66eca66a8592af9d3fa3857786 \
+  --aggregation max \
+  --seed 31280001 \
+  --trials 100 \
+  --split-manifest split0_summe.json
+</code></pre></div><pre><code>Registered protocol summe-xai-max 1, fingerprint 18031509ce7ba1d35eb550534c42d974575e5ffa5c635fbbd6b43dbf6ac2621c.
+</code></pre><table class="kv"><tbody><tr><th><code>--id, --version</code></th><td>Protocol identifier and version.</td></tr><tr><th><code>--dataset, --dataset-version</code></th><td>Must match the reference you evaluate against.</td></tr><tr><th><code>--partition-family, --split-set-hash</code></th><td>The partition and the SHA-256 of the split file you used.</td></tr><tr><th><code>--aggregation</code></th><td><code>avg</code> or <code>max</code>. Both are kept as explicit alternatives.</td></tr><tr><th><code>--seed</code></th><td>Random-baseline seed.</td></tr><tr><th><code>--budget, --trials</code></th><td>Defaults 0.15 and 100.</td></tr><tr><th><code>--split-manifest</code></th><td>Optional: pin the protocol to this manifest's SHA-256.</td></tr></tbody></table><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
+  &quot;aggregation_convention&quot;: &quot;max&quot;,
+  &quot;dataset_name&quot;: &quot;SumMe&quot;,
+  &quot;dataset_version&quot;: &quot;eccv16_google_pool5&quot;,
+  &quot;fingerprint_sha256&quot;: &quot;18031509ce7ba1d35eb550534c42d974575e5ffa5c635fbbd6b43dbf6ac2621c&quot;,
+  &quot;metric_set&quot;: [
+    &quot;S&quot;,
+    &quot;F&quot;,
+    &quot;H&quot;,
+    &quot;PoR&quot;,
+    &quot;PoH&quot;
+  ],
+  &quot;notes&quot;: null,
+  &quot;partition_family&quot;: &quot;XAI-SUM_CA-SUM&quot;,
+  &quot;protocol_id&quot;: &quot;summe-xai-max&quot;,
+  &quot;random_baseline_algorithm&quot;: &quot;knapsack-key-shot-v1&quot;,
+  &quot;random_baseline_budget_rule&quot;: &quot;15pct-knapsack&quot;,
+  &quot;random_baseline_seed&quot;: 31280001,
+  &quot;random_baseline_trials&quot;: 100,
+  &quot;segmentation&quot;: &quot;change-points-from-hdf5-reference&quot;,
+  &quot;software_name&quot;: &quot;openuvs&quot;,
+  &quot;software_version&quot;: &quot;1.1.0&quot;,
+  &quot;split_manifest_sha256&quot;: &quot;5f2aa4100f1f87228c801013f73d79c85f396a88ee07ff90cbfddd5af600a996&quot;,
+  &quot;split_set_hash&quot;: &quot;8fb470a0f966627527cd22f01a16ce4011da1d66eca66a8592af9d3fa3857786&quot;,
+  &quot;summary_budget&quot;: 0.15,
+  &quot;version&quot;: &quot;1&quot;
+}
+</code></pre></div><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li><code>Error: ProtocolRegistryError: summe-max version 1 is already registered with different content ([&#x27;aggregation_convention&#x27;, &#x27;split_manifest_sha256&#x27;]). Profiles are immutable: register the change under a new version.</code></li><li><code>Error: EcosystemError: The split manifest&#x27;s dataset, dataset version or partition family differs from the protocol being registered.</code></li><li>Editing a manifest file by hand makes <code>manifest-verify</code> fail with a message about <code>manifest_sha256</code>.</li></ul></div><p>OpenUVS does not say which aggregation or split convention is correct. It records the one you chose. A different choice is a different protocol.</p><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/protocol_registry.py" rel="noopener">protocol_registry.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/split_manifest.py" rel="noopener">split_manifest.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/evaluation-protocol.md" rel="noopener">Evaluation protocol</a>.</p></section><section class="wf-step" id="submit"><h2>7. Submit predictions</h2><p>A submission attaches a folder of prediction files to a registered model. With <code>--split-manifest</code> it looks only for the manifest's expected videos and reports how many it found.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs submit \
+  --workspace workspace \
+  --model-id ca-sum-summe-split0 \
+  --model-version 1 \
+  --dataset SumMe \
+  --h5 data/eccv16_dataset_summe_google_pool5.h5 \
+  --predictions-dir predictions/ca_sum \
+  --split-manifest split0_summe.json
+</code></pre></div><pre><code>Submission sub-2603f3a97f9a: 5 of 5 expected test videos (split manifest) have a prediction file. Status: structurally_valid (structural check only).
+</code></pre><table class="kv"><tbody><tr><th><code>--workspace, --model-id, --model-version</code></th><td>The registered model.</td></tr><tr><th><code>--dataset</code></th><td>Dataset name; checked against the adapter's declared datasets.</td></tr><tr><th><code>--h5</code></th><td>Reference HDF5 file; its SHA-256 is recorded.</td></tr><tr><th><code>--predictions-dir</code></th><td>Folder with the prediction files.</td></tr><tr><th><code>--split-manifest</code></th><td>Optional: restrict to the expected test videos and report missing ones.</td></tr></tbody></table><p>The submission status is always <code>structurally_valid</code> at best. It means the files were readable and had the right length. It is not evidence about where they came from.</p><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li><code>Error: EcosystemError: Model ghost 1 is not registered.</code></li><li><code>Submission rejected: video_x: N scores but the reference has M sampled positions.</code> All problems found are listed together and nothing is saved.</li><li>Files not found by the adapter's name rule are reported on standard error as videos with no prediction file.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/ecosystem_cli.py" rel="noopener">ecosystem_cli.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/submissions.py" rel="noopener">submissions.py</a>.</p></section><section class="wf-step" id="validate"><h2>8. Validate input files and provenance</h2><p>Validation happens in layers, and it is worth knowing what each layer shows.</p><div class="tablewrap"><table><thead><tr><th>Check</th><th>Where</th><th>What it shows</th></tr></thead><tbody><tr><td>Dataset files match a manifest</td><td><code>validate-dataset</code></td><td>The folder is the one you registered.</td></tr><tr><td>Adapter can read the files, lengths match</td><td><code>adapter-check</code>, <code>submit</code></td><td>The files are structurally usable.</td></tr><tr><td>Split manifest unchanged</td><td><code>manifest-verify</code></td><td>The listed test videos have not been edited.</td></tr><tr><td>Prediction files unchanged since submission</td><td><code>batch-run</code></td><td>Each file's SHA-256 still matches; a changed file is recorded as a failed video.</td></tr><tr><td>Reference file unchanged</td><td><code>batch-run</code></td><td>The HDF5 SHA-256 matches the submission.</td></tr></tbody></table></div><p>None of these shows that the predictions came from the stated model or checkpoint, that training was sound, or that the numbers are reproducible. OpenUVS records the hashes you can check; it cannot check the claims you make about them.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs manifest-verify \
+  --manifest split0_summe.json
+</code></pre></div><pre><code>split-5f2aa4100f1f: OK. SumMe eccv16_google_pool5, family XAI-SUM_CA-SUM, split 0, 5 test videos, SHA-256 5f2aa4100f1f87228c801013f73d79c85f396a88ee07ff90cbfddd5af600a996.
+</code></pre><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li>A file that changed after submission appears in the experiment record as a failed video with a SHA-256 mismatch, and the command exits with code 2.</li><li>If the HDF5 file differs from the submission's, batch evaluation refuses to start.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/submissions.py" rel="noopener">submissions.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/reproducibility.md" rel="noopener">Reproducibility guide</a>.</p></section><section class="wf-step" id="batch"><h2>9. Run batch evaluation</h2><p>The batch runner evaluates every submitted video with the same scoring code as <code>openuvs score</code>. For the three built-in adapters the numbers are identical to the single-video path. Every video is attempted and failures are recorded, not dropped.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs batch-run \
+  --workspace workspace \
+  --submission-id sub-2603f3a97f9a \
+  --protocol-id summe-xai-max \
+  --protocol-version 1 \
+  --h5 data/eccv16_dataset_summe_google_pool5.h5 \
+  --split-manifest split0_summe.json
+</code></pre></div><pre><code>Experiment exp-f8e2030b38f7: 5 ok, 0 failed, status=complete, complete=True.
+  coverage: 5 of 5 expected videos evaluated (100.0%), missing=0, unexpected=0, duplicates=0
+  mean S=0.4509201827301518 F=0.37135905961089744 H=0.523343696457488 PoR=116.30983620273896 PoH=85.89738431850556
+</code></pre><table class="kv"><tbody><tr><th><code>--submission-id</code></th><td>From the <code>submit</code> output.</td></tr><tr><th><code>--protocol-id, --protocol-version</code></th><td>The registered protocol.</td></tr><tr><th><code>--h5</code></th><td>The same reference file.</td></tr><tr><th><code>--split-manifest</code></th><td>Optional but needed for a verified-complete record.</td></tr><tr><th><code>--split-index</code></th><td>Defaults to 0 or the manifest's split index; must agree with the manifest.</td></tr><tr><th><code>--allow-partial</code></th><td>Evaluate a subset on purpose; the record is marked partial.</td></tr></tbody></table><p><strong>Coverage.</strong> With a manifest, submitted IDs are compared with the expected test videos before anything runs. Unexpected or duplicate IDs stop the run. Missing videos stop it unless you ask for a partial evaluation:</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs batch-run \
+  --workspace workspace \
+  --submission-id sub-7efccdf6fb3f \
+  --protocol-id summe-max \
+  --protocol-version 1 \
+  --h5 summe.h5 \
+  --split-manifest split0.json
+</code></pre></div><pre><code>Error output:
+Error: BatchError: The submission covers 2 of 3 expected test videos (missing: [&#x27;video_3&#x27;]). Nothing was evaluated. To evaluate the subset on purpose, request a partial evaluation explicitly; the record will be marked partial, not complete.
+</code></pre><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs batch-run \
+  --workspace workspace \
+  --submission-id sub-7efccdf6fb3f \
+  --protocol-id summe-max \
+  --protocol-version 1 \
+  --h5 summe.h5 \
+  --split-manifest split0.json \
+  --allow-partial
+</code></pre></div><pre><code>Experiment exp-630f8f624627: 2 ok, 0 failed, status=partial, complete=False.
+  coverage: 2 of 3 expected videos evaluated (66.6667%), missing=1, unexpected=0, duplicates=0
+  mean S=0.0 F=0.0 H=0.7555555555555555 PoR=None PoH=0.0
+</code></pre><p>Without a manifest the expected set is unknown, so the record says <code>coverage_unverified</code> and is never called complete. Exit code 0 means no video failed; 2 means at least one failed.</p><p>The batch runner uses the protocol's single seed for every video. The per-split seed convention of the original pipeline is available through <code>openuvs score --seed-registry</code>, not here.</p><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li><code>The protocol declares settings the evaluation engine does not implement</code>: the engine supports one segmentation and baseline rule only.</li><li><code>Protocol dataset ... differs from submission dataset</code>.</li><li><code>The split manifest does not match this evaluation</code> lists the mismatched dataset, version, family, split index, pinned hash or reference hash.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/batch.py" rel="noopener">batch.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%203%20%28Models%2C%20Protocols%20and%20Experiments%29/IMPLEMENTATION_EVIDENCE_MATRIX.md" rel="noopener">Phase 3 evidence matrix</a>.</p></section><section class="wf-step" id="inspect"><h2>10. Inspect experiment records</h2><p>Every evaluation is stored in <code>workspace/experiments.json</code> with two different hashes.</p><div class="tablewrap"><table><thead><tr><th>Hash</th><th>Covers</th><th>Proves</th><th>Does not prove</th></tr></thead><tbody><tr><td><code>identity_sha256</code> (the experiment id is its first 12 characters)</td><td>Result-defining inputs: model, prediction file hashes, protocol fingerprint, dataset, reference hash, split, manifest hash, seed, trials, aggregation, adapter name and version</td><td>Two records came from the same declared inputs. Re-running gives the same id.</td><td>That outputs agree, or that the inputs are what a contributor says.</td></tr><tr><td><code>record_sha256</code></td><td>The whole stored record: identity, results, coverage, provenance, environment and timestamp</td><td>The record is unchanged since it was created. Any edit, even to the timestamp, fails verification.</td><td>Who created it, whether the environment fields are truthful, or that the computation was correct. A person who can edit the file can also recompute both hashes.</td></tr></tbody></table></div><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs experiments \
+  --workspace workspace
+</code></pre></div><pre><code>exp-304eddcbbe41	vasnet-summe-split0 1	summe-xai-max 1	SumMe	ok=5 failed=0	complete	verified=True
+exp-f8e2030b38f7	ca-sum-summe-split0 1	summe-xai-max 1	SumMe	ok=5 failed=0	complete	verified=True
+</code></pre><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs experiment-verify \
+  --workspace workspace \
+  --experiment exp-f8e2030b38f7
+</code></pre></div><pre><code>exp-f8e2030b38f7: identity_sha256=f8e2030b38f7b79e3ed6991ae3d07959a749ccb5d5480c8ad31d88a85ef6b30c
+  record_sha256=ce83bab4fe38eea74fd047a38cd075225566d0ce3b5896f78971b8de64b159d4
+  identity_matches: True
+  experiment_id_matches: True
+  record_matches: True
+</code></pre><p>A shortened record (one video row shown):</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
+  &quot;adapter_name&quot;: &quot;VASNet-XAI-SUM&quot;,
+  &quot;adapter_version&quot;: &quot;1.0.0&quot;,
+  &quot;aggregates&quot;: {
+    &quot;mean_F&quot;: 0.37135905961089744,
+    &quot;mean_H&quot;: 0.523343696457488,
+    &quot;mean_PoH&quot;: 86.48750943933621,
+    &quot;mean_PoR&quot;: 120.01652749593464,
+    &quot;mean_S&quot;: 0.4514401526007946,
+    &quot;n_PoH_defined&quot;: 5,
+    &quot;n_PoR_defined&quot;: 5
+  },
+  &quot;complete&quot;: true,
+  &quot;completion_status&quot;: &quot;complete&quot;,
+  &quot;coverage&quot;: {
+    &quot;coverage_pct&quot;: 100.0,
+    &quot;duplicates&quot;: [],
+    &quot;missing&quot;: [],
+    &quot;n_evaluated&quot;: 5,
+    &quot;n_expected&quot;: 5,
+    &quot;status&quot;: &quot;complete&quot;,
+    &quot;unexpected&quot;: []
+  },
+  &quot;created_utc&quot;: &quot;2026-12-15T18:50:11+00:00&quot;,
+  &quot;dataset_name&quot;: &quot;SumMe&quot;,
+  &quot;eval_metric&quot;: &quot;max&quot;,
+  &quot;experiment_id&quot;: &quot;exp-304eddcbbe41&quot;,
+  &quot;h5_sha256&quot;: &quot;db3816d2504f322c1107fd5e4d8d612380b1f3ca9cb1e5ce06a113f6515ab278&quot;,
+  &quot;identity_sha256&quot;: &quot;304eddcbbe4199041299528c21f5ead04528475e634a331c504028a0d5865bfb&quot;,
+  &quot;model_id&quot;: &quot;vasnet-summe-split0&quot;,
+  &quot;model_version&quot;: &quot;1&quot;,
+  &quot;n_trials&quot;: 100,
+  &quot;n_videos_failed&quot;: 0,
+  &quot;n_videos_ok&quot;: 5,
+  &quot;numpy_version&quot;: &quot;2.2.6&quot;,
+  &quot;openuvs_version&quot;: &quot;1.1.0&quot;,
+  &quot;platform&quot;: &quot;Linux-6.8.0-149-generic-aarch64-with-glibc2.35&quot;,
+  &quot;protocol_fingerprint_sha256&quot;: &quot;18031509ce7ba1d35eb550534c42d974575e5ffa5c635fbbd6b43dbf6ac2621c&quot;,
+  &quot;protocol_id&quot;: &quot;summe-xai-max&quot;,
+  &quot;protocol_version&quot;: &quot;1&quot;,
+  &quot;python_version&quot;: &quot;3.10.12&quot;,
+  &quot;random_baseline_seed&quot;: 31280001,
+  &quot;record_sha256&quot;: &quot;492397dc2873c66eff5b1f334e3ec032e4f565960d4b0dd3db143ab7774da202&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;F&quot;: 0.33550475124581963,
+      &quot;H&quot;: 0.41504289468263084,
+      &quot;PoH&quot;: 89.72534897542536,
+      &quot;PoH_error&quot;: null,
+      &quot;PoR&quot;: 110.9965460306839,
+      &quot;PoR_error&quot;: null,
+      &quot;S&quot;: 0.3723986856516977,
+      &quot;error&quot;: null,
+      &quot;prediction_sha256&quot;: &quot;4c071592e95c9a7b1b9464d1e670d89c0ad6807abb9e9ac5af23d8b4d52bd1cc&quot;,
+      &quot;video_id&quot;: &quot;video_16&quot;
+    }
+  ],
+  &quot;split_index&quot;: 0,
+  &quot;split_manifest_id&quot;: &quot;split-5f2aa4100f1f&quot;,
+  &quot;split_manifest_sha256&quot;: &quot;5f2aa4100f1f87228c801013f73d79c85f396a88ee07ff90cbfddd5af600a996&quot;,
+  &quot;submission_id&quot;: &quot;sub-ea4afb02bb3e&quot;
+}
+  ...
+</code></pre></div><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li><code>Error: ExperimentRegistryError: Record does not match its own identity or integrity hash; refusing to store it.</code> A stored record was edited. Restore the file or re-run the evaluation.</li><li><code>Error: EcosystemError: Experiment &#x27;exp-000000000000&#x27; not found.</code></li><li>Experiment files from version 1.1.0 use the older layout and are refused with a message to re-run <code>batch-run</code>.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/experiment_registry.py" rel="noopener">experiment_registry.py</a>.</p></section><section class="wf-step" id="compare"><h2>11. Generate comparison reports</h2><p>A report lists the experiments side by side and classifies every pair. It never ranks and never names a winner. Give at least two experiment ids. Write to a file with <code>--output report.md</code> or <code>--output report.json</code>.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">openuvs compare \
+  --workspace workspace \
+  --experiment exp-f8e2030b38f7 \
+  --experiment exp-304eddcbbe41
+</code></pre></div><pre><code># OpenUVS comparison report
+
+## Experiments
+
+| Experiment | Model | Protocol | Dataset | Videos ok | Failed | Status | Coverage | mean S | mean F | mean H | mean PoR | mean PoH |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exp-304eddcbbe41 | vasnet-summe-split0 1 | summe-xai-max 1 | SumMe | 5 | 0 | complete | 100.0% | 0.4514 | 0.3714 | 0.5233 | 120.0165 | 86.4875 |
+| exp-f8e2030b38f7 | ca-sum-summe-split0 1 | summe-xai-max 1 | SumMe | 5 | 0 | complete | 100.0% | 0.4509 | 0.3714 | 0.5233 | 116.3098 | 85.8974 |
+
+## Pairwise comparability
+
+- exp-304eddcbbe41 and exp-f8e2030b38f7: **partially_comparable** (protocol level 1)
+  - Model-side difference to disclose: prediction_representation (VASNet-XAI-SUM versus CA-SUM).
+  - Model-side difference to disclose: supervision (supervised versus unsupervised).
+
+## Caveats
+(five caveats, including: No ranking is produced.)
+</code></pre><table class="kv"><tbody><tr><th><code>--workspace</code></th><td>Registry folder.</td></tr><tr><th><code>--experiment</code></th><td>Experiment id; repeat the flag, at least two.</td></tr><tr><th><code>--output</code></th><td>Optional <code>.md</code> or <code>.json</code> file.</td></tr></tbody></table><div class="trouble"><h4>Possible errors and troubleshooting</h4><ul><li><code>A comparison needs at least two experiment records.</code></li><li>A protocol that is missing from the registry, or whose fingerprint no longer matches the record, stops the report.</li><li>A record that fails verification stops the report.</li></ul></div><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/comparison.py" rel="noopener">comparison.py</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/src/openuvs/compatibility.py" rel="noopener">compatibility.py</a>.</p></section><section class="wf-step" id="interpret"><h2>12. Interpret comparability</h2><p>The classification is computed from the stored records, not only from the declared protocol names. Two experiments with the same protocol id can still be not comparable if their records show a different reference file or different videos.</p><div class="tablewrap"><table><thead><tr><th>Class</th><th>Meaning</th></tr></thead><tbody><tr><td><code>fully_comparable</code></td><td>Identical protocol, reference file hash, split manifest hash and evaluated videos; complete coverage in both records; every model-side factor recorded and equal; matching software versions; both records verify.</td></tr><tr><td><code>partially_comparable</code></td><td>Comparable only with disclosed differences or gaps: supervision, backbone, adapter, seed, trial count, aggregation, software version, split index, partial coverage, or a factor that was never recorded. A missing manifest or checkpoint hash can never produce <code>fully_comparable</code>.</td></tr><tr><td><code>not_comparable</code></td><td>A result-defining difference: dataset, dataset version, summary budget, segmentation, metric set, baseline rule, a different reference file, a different manifest, different evaluated videos, or a record that fails verification.</td></tr></tbody></table></div><p>Each factor in the JSON report has the status <code>match</code>, <code>differs</code> or <code>unknown</code>, and every difference is written out in <code>reasons</code>. <code>unknown</code> means there was no evidence, so it is never treated as a match.</p><div class="note"><p><strong>What the classes do not mean.</strong> <code>fully_comparable</code> describes recorded metadata only. It is not a certificate of a fair head-to-head comparison and does not show identical training, feature extraction or checkpoint selection. OpenUVS never establishes independent reproduction (Level 3). Differences between rows are not tests of superiority.</p></div><p>In the example above, both experiments used the same protocol, manifest and videos, but the models differ in adapter and supervision, so the pair is <code>partially_comparable</code> and the differences are listed.</p><p class="muted">Source and docs: <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/interpreting-results.md" rel="noopener">Interpreting results</a>, <a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%204%20%28Validation%20and%20Release%20Evidence%29/KNOWN_LIMITATIONS.md" rel="noopener">Known limitations</a>.</p></section></article></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="../documentation.html">Documentation</a><a href="../roadmap.html">Roadmap</a><a href="../examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="../limitations.html">Known limitations</a><a href="../licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.1.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="../licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=20261216"></script></body></html>

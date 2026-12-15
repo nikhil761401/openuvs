@@ -46,6 +46,7 @@ import contextlib
 import importlib
 import io
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -61,6 +62,16 @@ from src.openuvs.video_evaluation import (
     read_reference_data,
 )
 from src.openuvs.prediction_import import PredictionFormatError
+
+# The verification helper lives in the Phase 2 folder (it used to sit at the repository root).
+_PHASE2_SCRIPTS = (Path(__file__).resolve().parents[1]
+                   / "Phase 2 (Video Evaluation and CLI Scoring)" / "scripts")
+if _PHASE2_SCRIPTS.is_dir() and str(_PHASE2_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_PHASE2_SCRIPTS))
+# The helper imports the package as `openuvs`; make a source checkout work without installation.
+_SRC = Path(__file__).resolve().parents[1] / "src"
+if _SRC.is_dir() and str(_SRC) not in sys.path:
+    sys.path.append(str(_SRC))
 
 try:
     import h5py
@@ -688,9 +699,8 @@ class TestOracleVerifierScript(unittest.TestCase):
             return importlib.import_module("verify_video_evaluation")
         except ModuleNotFoundError:
             raise unittest.SkipTest(
-                "verify_video_evaluation.py not found at the project root in "
-                "this environment - deploy it alongside this tests/ "
-                "directory to run this check."
+                "verify_video_evaluation.py not found under 'Phase 2 (Video Evaluation and "
+                "CLI Scoring)/scripts/' in this checkout."
             )
 
     def test_hdf5_sha256_mismatch_fails(self):

@@ -28,6 +28,7 @@ from pathlib import Path
 from openuvs.adapters import AdapterRegistry
 from openuvs.batch import run_batch
 from openuvs.comparison import build_report, render_markdown
+from openuvs.split_manifest import SplitManifest
 from openuvs.model_registry import ModelRecord, ModelRegistry
 from openuvs.protocol_registry import ProtocolProfile, ProtocolRegistry
 from openuvs.submissions import submit_predictions
@@ -74,13 +75,20 @@ def main(root: str, out_json: str) -> int:
         h5 = h5_for[dataset]
         sub = submit_predictions(models=models, adapters=adapters, model_id=mid, model_version="1",
                                  dataset_name=dataset, h5_path=h5, prediction_files=files)
+        # Expected test videos come from the Phase 4 per-video results (an independent, earlier artifact),
+        # not from the submitted prediction files, so the coverage check is a real comparison.
+        expected = tuple(sorted(k[3] for k in p4 if k[:3] == (method, dataset, split)))
+        manifest = SplitManifest(dataset_name=dataset, dataset_version="eccv16_google_pool5",
+                                 partition_family=row["partition_family"], split_index=int(split),
+                                 test_video_ids=expected)
         protocol = protocols.register(ProtocolProfile(
             protocol_id=f"stage8d-{dataset}-{row['partition_family']}-split{split}-{method.replace('-', '_')}", version="1",
             dataset_name=dataset, dataset_version="eccv16_google_pool5", partition_family=row["partition_family"],
             split_set_hash=split_hash[(row["partition_family"], dataset)], aggregation_convention=row["eval_metric"],
-            random_baseline_trials=int(row["n_trials"]), random_baseline_seed=int(row["algorithm1_seed"])))
+            random_baseline_trials=int(row["n_trials"]), random_baseline_seed=int(row["algorithm1_seed"]),
+            split_manifest_sha256=manifest.sha256()))
         rec = run_batch(models=models, adapters=adapters, submission=sub, protocol=protocol,
-                        h5_path=h5, split_index=int(split))
+                        h5_path=h5, manifest=manifest)
         records[(method, dataset, split)] = rec
         dv = 0.0
         for r in rec.rows:
@@ -97,7 +105,9 @@ def main(root: str, out_json: str) -> int:
         poh_ok = abs(100 * a["mean_S"] / a["mean_H"] - float(row["PoH"])) < 1e-6
         worst_video, worst_split = max(worst_video, dv), max(worst_split, ds)
         combos.append({"method": method, "dataset": dataset, "split": split, "n_videos": len(rec.rows),
-                       "complete": rec.complete, "verified": rec.verify(), "max_abs_diff_video_vs_phase4": dv,
+                       "complete": rec.complete, "completion_status": rec.completion_status,
+                       "n_expected": rec.coverage["n_expected"], "coverage_pct": rec.coverage["coverage_pct"],
+                       "verified": rec.verify(), "max_abs_diff_video_vs_phase4": dv,
                        "max_abs_diff_split_mean_vs_oracle": ds, "PoR_ratio_matches": por_ok,
                        "PoH_ratio_matches": poh_ok})
     example = [records[(m, "SumMe", "0")] for m in ("DSNet", "CA-SUM", "VASNet")]

@@ -137,8 +137,10 @@ class TestBatch(unittest.TestCase):
         fx = Fixture()
         rec = run_batch(models=fx.models, adapters=fx.adapters, submission=fx.submit(),
                         protocol=fx.protocol, h5_path=fx.h5)
-        self.assertTrue(rec.complete)
         self.assertTrue(rec.verify())
+        # No split manifest was given, so coverage cannot be verified and the record is never "complete".
+        self.assertEqual(rec.completion_status, "coverage_unverified")
+        self.assertFalse(rec.complete)
         for row in rec.rows:
             ref = evaluate_video(
                 h5_path=fx.h5, prediction_path=fx.files[row["video_id"]], method_schema="DSNet",
@@ -151,7 +153,7 @@ class TestBatch(unittest.TestCase):
         fx = Fixture()
         a = run_batch(models=fx.models, adapters=fx.adapters, submission=fx.submit(), protocol=fx.protocol, h5_path=fx.h5)
         b = run_batch(models=fx.models, adapters=fx.adapters, submission=fx.submit(), protocol=fx.protocol, h5_path=fx.h5)
-        self.assertEqual((a.experiment_id, a.content_sha256), (b.experiment_id, b.content_sha256))
+        self.assertEqual((a.experiment_id, a.identity_sha256), (b.experiment_id, b.identity_sha256))
 
     def test_protocol_changes_identity(self):
         fx = Fixture()
@@ -215,7 +217,7 @@ class TestBatch(unittest.TestCase):
         store.add(rec)
         store.save(fx.root / "e.json")
         loaded = ExperimentStore.load(fx.root / "e.json")
-        self.assertEqual(loaded.get(rec.experiment_id).content_sha256, rec.content_sha256)
+        self.assertEqual(loaded.get(rec.experiment_id).record_sha256, rec.record_sha256)
         self.assertTrue(loaded.get(rec.experiment_id).verify())
 
 

@@ -265,3 +265,28 @@ html:not(.js) .bar-t i{width:var(--w)}
 
 .meter span em{display:block;font-style:normal}
 @media(max-width:560px){.meter span em{display:none}.meter span{font-size:.75rem}}
+
+/* Roadmap, status tags and workflow guide (added after 1.1.0) */
+.phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin:2rem 0}
+@media(max-width:860px){.phases{grid-template-columns:1fr}}
+.pcard{--c:var(--acc);background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--r-m);padding:1.6rem 1.6rem 1.4rem;display:flex;flex-direction:column;gap:.9rem}
+.pcard.p2{--c:#1a7f5a}.pcard.p3{--c:#7a3fc4}.pcard.p4{--c:#a85d00}
+.pcard .pnum{font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.pcard h3{margin:0;font-size:1.45rem;letter-spacing:-.02em}
+.pcard h4{margin:0 0 .35rem;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.pcard p,.pcard ul{margin:0}.pcard ul{padding-left:1.15rem;color:#3a3a3d}.pcard li{margin:.12rem 0}
+.pcard .plinks{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line);font-weight:600}
+.tag.part{background:#fff4e0;color:#7a4a00}.tag.fut{background:#fff;color:var(--mut);border:1px dashed var(--soft)}
+.stages{display:grid;gap:0;margin:1.2rem 0}
+.stages>div{display:grid;grid-template-columns:minmax(0,12rem) 1fr;gap:.4rem 2rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.stages>div:last-child{border-bottom:1px solid var(--line)}
+.stages b{font-size:1.05rem}.stages p{margin:0;color:#3a3a3d}
+@media(max-width:600px){.stages>div{grid-template-columns:1fr}}
+.wf-step{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2rem}
+.wf-step h2{margin-top:0}
+.kv{width:100%;border-collapse:collapse;margin:1rem 0}.kv th,.kv td{text-align:left;vertical-align:top;padding:.5rem .7rem;border-bottom:1px solid var(--line);font-size:.95rem}
+.kv th{font-weight:600;width:11rem;color:var(--mut)}
+.trouble{background:var(--alt);border-radius:var(--r-m);padding:1rem 1.3rem;margin:1.2rem 0}.trouble h4{margin:0 0 .4rem}.trouble ul{margin:0;padding-left:1.1rem}
+.audience{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+@media(max-width:860px){.audience{grid-template-columns:1fr}}
+.audience>div{border:1px solid var(--line);border-radius:var(--r-m);padding:1.2rem 1.3rem;background:#fff}.audience h3{margin:0 0 .4rem;font-size:1.1rem}.audience p{margin:0;color:#3a3a3d}

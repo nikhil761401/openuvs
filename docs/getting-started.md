@@ -2,7 +2,7 @@
 
 ## 1. Install
 
-Requires Python 3.9+ (developed and tested on 3.12).
+Requires Python 3.9 or later. The primary validation environment is Linux with Python 3.10.12; continuous integration is configured for Python 3.9 to 3.12 and its status is on the repository's Actions tab. Other platforms are not claimed as validated.
 
 ```bash
 python3 -m venv .venv
@@ -25,7 +25,7 @@ OpenUVS evaluates against HDF5-backed reference data in the
 `eccv16_dataset_*_google_pool5.h5` format, for the SumMe and TVSum
 datasets. OpenUVS does not bundle these files; obtain your own copy and
 verify you have rights to use it for your purpose (see
-`../THIRD_PARTY_NOTICES.md`).
+[`THIRD_PARTY_NOTICES.md`](../Phase%204%20%28Validation%20and%20Release%20Evidence%29/THIRD_PARTY_NOTICES.md)).
 
 ## 3. Generate predictions with your own model
 

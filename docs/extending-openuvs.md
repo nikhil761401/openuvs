@@ -39,10 +39,22 @@ explicit code change, not a configuration option.
 
 Since version 1.1.0 there is an adapter registry. An adapter is a loader
 that returns one finite 1-D score array per sampled position, plus a
-file-name convention, and it can be registered through the Python API
-(`openuvs.adapters.AdapterRegistry.register`). Only the three built-in
-adapters are validated on real data; a custom adapter has been tested with a
-synthetic example only. Extending OpenUVS does not mean building a hosted
+file-name convention. There are two ways to add one, and in the repository
+after 1.1.0 (unreleased, proposed as 1.2.0) both are available:
+
+- **Declarative (data-only) adapter.** For plain array files (`npy`, `npz`,
+  `json`, `csv`, `txt`), register a specification with `openuvs adapter-register`
+  (format, file-name template containing `{video_id}`, key for `npz` and `csv`).
+  No user code is imported or run, and `openuvs adapter-check` tests it against
+  your HDF5 file and prediction folder. It cannot rescale or transform scores.
+- **Python adapter.** Anything that needs code is written as a Python class and
+  registered through the API (`openuvs.adapters.AdapterRegistry.register`).
+  The command line never imports or executes user code.
+
+Only the three built-in adapters are validated on real data; declarative and
+Python adapters have been tested with synthetic examples only, and passing
+`adapter-check` shows that files load and have the right length, not that the
+scores mean what you think. Extending OpenUVS does not mean building a hosted
 catalogue, a browser-based evaluation interface or automatic model
 discovery; none of these exists. Feel free to open an issue if you would like
 to discuss one as a future feature.

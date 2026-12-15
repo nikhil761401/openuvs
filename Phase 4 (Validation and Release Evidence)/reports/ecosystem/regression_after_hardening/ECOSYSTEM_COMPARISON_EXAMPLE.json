@@ -1,0 +1,556 @@
+{
+  "caveats": [
+    "No ranking is produced. Differences between rows are not tests of superiority.",
+    "Per-video results are not independent samples, and one split is one partition of the data.",
+    "A comparability class describes recorded metadata only; it does not certify a fair head-to-head comparison.",
+    "A PoH value above 100 percent does not show that a method outperforms human annotators.",
+    "Level 2 (same-protocol comparison) improves comparability but does not establish identical training conditions, supervision, feature representations or checkpoint provenance. Level 3 (independent reproduction under controlled conditions) is never established by OpenUVS."
+  ],
+  "experiments": [
+    {
+      "complete": true,
+      "completion_status": "complete",
+      "coverage_pct": 100.0,
+      "dataset": "SumMe",
+      "experiment_id": "exp-2a80c3c2248d",
+      "mean_F": 0.392361269765699,
+      "mean_H": 0.5346183832149873,
+      "mean_PoH": 88.1633379193986,
+      "mean_PoR": 121.65243602248317,
+      "mean_S": 0.4728208786700974,
+      "model": "DSNet_SumMe_split0 1",
+      "n_PoH_defined": 5,
+      "n_PoR_defined": 5,
+      "n_videos_failed": 0,
+      "n_videos_ok": 5,
+      "protocol": "stage8d-SumMe-DSNet-split0-DSNet 1",
+      "split_index": 0
+    },
+    {
+      "complete": true,
+      "completion_status": "complete",
+      "coverage_pct": 100.0,
+      "dataset": "SumMe",
+      "experiment_id": "exp-5aef55a19811",
+      "mean_F": 0.37135905961089744,
+      "mean_H": 0.523343696457488,
+      "mean_PoH": 86.48750943933621,
+      "mean_PoR": 120.01652749593464,
+      "mean_S": 0.4514401526007946,
+      "model": "VASNet_SumMe_split0 1",
+      "n_PoH_defined": 5,
+      "n_PoR_defined": 5,
+      "n_videos_failed": 0,
+      "n_videos_ok": 5,
+      "protocol": "stage8d-SumMe-XAI-SUM_CA-SUM-split0-VASNet 1",
+      "split_index": 0
+    },
+    {
+      "complete": true,
+      "completion_status": "complete",
+      "coverage_pct": 100.0,
+      "dataset": "SumMe",
+      "experiment_id": "exp-cff7367397ab",
+      "mean_F": 0.37135905961089744,
+      "mean_H": 0.523343696457488,
+      "mean_PoH": 85.89738431850556,
+      "mean_PoR": 116.30983620273896,
+      "mean_S": 0.4509201827301518,
+      "model": "CA_SUM_SumMe_split0 1",
+      "n_PoH_defined": 5,
+      "n_PoR_defined": 5,
+      "n_videos_failed": 0,
+      "n_videos_ok": 5,
+      "protocol": "stage8d-SumMe-XAI-SUM_CA-SUM-split0-CA_SUM 1",
+      "split_index": 0
+    }
+  ],
+  "pairs": [
+    {
+      "a": "exp-2a80c3c2248d",
+      "b": "exp-5aef55a19811",
+      "classification": "not_comparable",
+      "comparative_evidence_level": null,
+      "factors": [
+        {
+          "detail": "SumMe",
+          "factor": "dataset_name",
+          "status": "match"
+        },
+        {
+          "detail": "eccv16_google_pool5",
+          "factor": "dataset_version",
+          "status": "match"
+        },
+        {
+          "detail": "0.15",
+          "factor": "summary_budget",
+          "status": "match"
+        },
+        {
+          "detail": "change-points-from-hdf5-reference",
+          "factor": "segmentation",
+          "status": "match"
+        },
+        {
+          "detail": "('S', 'F', 'H', 'PoR', 'PoH')",
+          "factor": "metric_set",
+          "status": "match"
+        },
+        {
+          "detail": "knapsack-key-shot-v1",
+          "factor": "random_baseline_algorithm",
+          "status": "match"
+        },
+        {
+          "detail": "15pct-knapsack",
+          "factor": "random_baseline_budget_rule",
+          "status": "match"
+        },
+        {
+          "detail": "e3f27031fe9845dbd8b176a067d11db0b76011c422eaf37185b49f13bbac1c66 versus 8fb470a0f966627527cd22f01a16ce4011da1d66eca66a8592af9d3fa3857786",
+          "factor": "split_set_hash",
+          "status": "differs"
+        },
+        {
+          "detail": "DSNet versus XAI-SUM_CA-SUM",
+          "factor": "partition_family",
+          "status": "differs"
+        },
+        {
+          "detail": "max",
+          "factor": "aggregation_convention",
+          "status": "match"
+        },
+        {
+          "detail": "100",
+          "factor": "random_baseline_trials",
+          "status": "match"
+        },
+        {
+          "detail": "31270001 versus 31280001",
+          "factor": "random_baseline_seed",
+          "status": "differs"
+        },
+        {
+          "detail": "DSNet versus VASNet-XAI-SUM",
+          "factor": "prediction_representation",
+          "status": "differs"
+        },
+        {
+          "detail": "GoogLeNet pool5 (per HDF5 file name)",
+          "factor": "feature_backbone",
+          "status": "match"
+        },
+        {
+          "detail": "supervised",
+          "factor": "supervision",
+          "status": "match"
+        },
+        {
+          "detail": "released checkpoint, no retraining",
+          "factor": "training_conditions",
+          "status": "match"
+        },
+        {
+          "detail": "checkpoint hash recorded for both",
+          "factor": "checkpoint_provenance",
+          "status": "match"
+        },
+        {
+          "detail": "1.1.0",
+          "factor": "implementation_version",
+          "status": "match"
+        },
+        {
+          "detail": "both records match their identity and integrity hashes",
+          "factor": "record_integrity",
+          "status": "match"
+        },
+        {
+          "detail": "SumMe",
+          "factor": "dataset_name_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "db3816d2504f",
+          "factor": "reference_file_sha256",
+          "status": "match"
+        },
+        {
+          "detail": "b8e3f47fc1f1 versus 5f2aa4100f1f",
+          "factor": "split_manifest_sha256",
+          "status": "differs"
+        },
+        {
+          "detail": "5 versus 5 videos; only in exp-2a80c3c2248d: ['video_1', 'video_11', 'video_22', 'video_6', 'video_7']; only in exp-5aef55a19811: ['video_16', 'video_21', 'video_25', 'video_4', 'video_9']",
+          "factor": "evaluated_video_ids",
+          "status": "differs"
+        },
+        {
+          "detail": "0",
+          "factor": "split_index",
+          "status": "match"
+        },
+        {
+          "detail": "max",
+          "factor": "aggregation_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "100",
+          "factor": "random_baseline_trials_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "31270001 versus 31280001",
+          "factor": "random_baseline_seed_in_record",
+          "status": "differs"
+        },
+        {
+          "detail": "1.1.0",
+          "factor": "scoring_implementation_version",
+          "status": "match"
+        },
+        {
+          "detail": "both evaluations are complete against a split manifest",
+          "factor": "completeness",
+          "status": "match"
+        }
+      ],
+      "protocol_level": 3,
+      "reasons": [
+        "Protocol difference to disclose: split_set_hash (e3f27031fe9845dbd8b176a067d11db0b76011c422eaf37185b49f13bbac1c66 versus 8fb470a0f966627527cd22f01a16ce4011da1d66eca66a8592af9d3fa3857786).",
+        "Protocol difference to disclose: partition_family (DSNet versus XAI-SUM_CA-SUM).",
+        "Protocol difference to disclose: random_baseline_seed (31270001 versus 31280001).",
+        "Model-side difference to disclose: prediction_representation (DSNet versus VASNet-XAI-SUM).",
+        "Result-defining difference in the records: split_manifest_sha256 (b8e3f47fc1f1 versus 5f2aa4100f1f).",
+        "Result-defining difference in the records: evaluated_video_ids (5 versus 5 videos; only in exp-2a80c3c2248d: ['video_1', 'video_11', 'video_22', 'video_6', 'video_7']; only in exp-5aef55a19811: ['video_16', 'video_21', 'video_25', 'video_4', 'video_9']).",
+        "Record difference to disclose: random_baseline_seed_in_record (31270001 versus 31280001)."
+      ]
+    },
+    {
+      "a": "exp-2a80c3c2248d",
+      "b": "exp-cff7367397ab",
+      "classification": "not_comparable",
+      "comparative_evidence_level": null,
+      "factors": [
+        {
+          "detail": "SumMe",
+          "factor": "dataset_name",
+          "status": "match"
+        },
+        {
+          "detail": "eccv16_google_pool5",
+          "factor": "dataset_version",
+          "status": "match"
+        },
+        {
+          "detail": "0.15",
+          "factor": "summary_budget",
+          "status": "match"
+        },
+        {
+          "detail": "change-points-from-hdf5-reference",
+          "factor": "segmentation",
+          "status": "match"
+        },
+        {
+          "detail": "('S', 'F', 'H', 'PoR', 'PoH')",
+          "factor": "metric_set",
+          "status": "match"
+        },
+        {
+          "detail": "knapsack-key-shot-v1",
+          "factor": "random_baseline_algorithm",
+          "status": "match"
+        },
+        {
+          "detail": "15pct-knapsack",
+          "factor": "random_baseline_budget_rule",
+          "status": "match"
+        },
+        {
+          "detail": "e3f27031fe9845dbd8b176a067d11db0b76011c422eaf37185b49f13bbac1c66 versus 8fb470a0f966627527cd22f01a16ce4011da1d66eca66a8592af9d3fa3857786",
+          "factor": "split_set_hash",
+          "status": "differs"
+        },
+        {
+          "detail": "DSNet versus XAI-SUM_CA-SUM",
+          "factor": "partition_family",
+          "status": "differs"
+        },
+        {
+          "detail": "max",
+          "factor": "aggregation_convention",
+          "status": "match"
+        },
+        {
+          "detail": "100",
+          "factor": "random_baseline_trials",
+          "status": "match"
+        },
+        {
+          "detail": "31270001 versus 31280001",
+          "factor": "random_baseline_seed",
+          "status": "differs"
+        },
+        {
+          "detail": "DSNet versus CA-SUM",
+          "factor": "prediction_representation",
+          "status": "differs"
+        },
+        {
+          "detail": "GoogLeNet pool5 (per HDF5 file name)",
+          "factor": "feature_backbone",
+          "status": "match"
+        },
+        {
+          "detail": "supervised versus unsupervised",
+          "factor": "supervision",
+          "status": "differs"
+        },
+        {
+          "detail": "released checkpoint, no retraining",
+          "factor": "training_conditions",
+          "status": "match"
+        },
+        {
+          "detail": "checkpoint hash recorded for both",
+          "factor": "checkpoint_provenance",
+          "status": "match"
+        },
+        {
+          "detail": "1.1.0",
+          "factor": "implementation_version",
+          "status": "match"
+        },
+        {
+          "detail": "both records match their identity and integrity hashes",
+          "factor": "record_integrity",
+          "status": "match"
+        },
+        {
+          "detail": "SumMe",
+          "factor": "dataset_name_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "db3816d2504f",
+          "factor": "reference_file_sha256",
+          "status": "match"
+        },
+        {
+          "detail": "b8e3f47fc1f1 versus 5f2aa4100f1f",
+          "factor": "split_manifest_sha256",
+          "status": "differs"
+        },
+        {
+          "detail": "5 versus 5 videos; only in exp-2a80c3c2248d: ['video_1', 'video_11', 'video_22', 'video_6', 'video_7']; only in exp-cff7367397ab: ['video_16', 'video_21', 'video_25', 'video_4', 'video_9']",
+          "factor": "evaluated_video_ids",
+          "status": "differs"
+        },
+        {
+          "detail": "0",
+          "factor": "split_index",
+          "status": "match"
+        },
+        {
+          "detail": "max",
+          "factor": "aggregation_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "100",
+          "factor": "random_baseline_trials_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "31270001 versus 31280001",
+          "factor": "random_baseline_seed_in_record",
+          "status": "differs"
+        },
+        {
+          "detail": "1.1.0",
+          "factor": "scoring_implementation_version",
+          "status": "match"
+        },
+        {
+          "detail": "both evaluations are complete against a split manifest",
+          "factor": "completeness",
+          "status": "match"
+        }
+      ],
+      "protocol_level": 3,
+      "reasons": [
+        "Protocol difference to disclose: split_set_hash (e3f27031fe9845dbd8b176a067d11db0b76011c422eaf37185b49f13bbac1c66 versus 8fb470a0f966627527cd22f01a16ce4011da1d66eca66a8592af9d3fa3857786).",
+        "Protocol difference to disclose: partition_family (DSNet versus XAI-SUM_CA-SUM).",
+        "Protocol difference to disclose: random_baseline_seed (31270001 versus 31280001).",
+        "Model-side difference to disclose: prediction_representation (DSNet versus CA-SUM).",
+        "Model-side difference to disclose: supervision (supervised versus unsupervised).",
+        "Result-defining difference in the records: split_manifest_sha256 (b8e3f47fc1f1 versus 5f2aa4100f1f).",
+        "Result-defining difference in the records: evaluated_video_ids (5 versus 5 videos; only in exp-2a80c3c2248d: ['video_1', 'video_11', 'video_22', 'video_6', 'video_7']; only in exp-cff7367397ab: ['video_16', 'video_21', 'video_25', 'video_4', 'video_9']).",
+        "Record difference to disclose: random_baseline_seed_in_record (31270001 versus 31280001)."
+      ]
+    },
+    {
+      "a": "exp-5aef55a19811",
+      "b": "exp-cff7367397ab",
+      "classification": "partially_comparable",
+      "comparative_evidence_level": 2,
+      "factors": [
+        {
+          "detail": "SumMe",
+          "factor": "dataset_name",
+          "status": "match"
+        },
+        {
+          "detail": "eccv16_google_pool5",
+          "factor": "dataset_version",
+          "status": "match"
+        },
+        {
+          "detail": "0.15",
+          "factor": "summary_budget",
+          "status": "match"
+        },
+        {
+          "detail": "change-points-from-hdf5-reference",
+          "factor": "segmentation",
+          "status": "match"
+        },
+        {
+          "detail": "('S', 'F', 'H', 'PoR', 'PoH')",
+          "factor": "metric_set",
+          "status": "match"
+        },
+        {
+          "detail": "knapsack-key-shot-v1",
+          "factor": "random_baseline_algorithm",
+          "status": "match"
+        },
+        {
+          "detail": "15pct-knapsack",
+          "factor": "random_baseline_budget_rule",
+          "status": "match"
+        },
+        {
+          "detail": "8fb470a0f966627527cd22f01a16ce4011da1d66eca66a8592af9d3fa3857786",
+          "factor": "split_set_hash",
+          "status": "match"
+        },
+        {
+          "detail": "XAI-SUM_CA-SUM",
+          "factor": "partition_family",
+          "status": "match"
+        },
+        {
+          "detail": "max",
+          "factor": "aggregation_convention",
+          "status": "match"
+        },
+        {
+          "detail": "100",
+          "factor": "random_baseline_trials",
+          "status": "match"
+        },
+        {
+          "detail": "31280001",
+          "factor": "random_baseline_seed",
+          "status": "match"
+        },
+        {
+          "detail": "VASNet-XAI-SUM versus CA-SUM",
+          "factor": "prediction_representation",
+          "status": "differs"
+        },
+        {
+          "detail": "GoogLeNet pool5 (per HDF5 file name)",
+          "factor": "feature_backbone",
+          "status": "match"
+        },
+        {
+          "detail": "supervised versus unsupervised",
+          "factor": "supervision",
+          "status": "differs"
+        },
+        {
+          "detail": "released checkpoint, no retraining",
+          "factor": "training_conditions",
+          "status": "match"
+        },
+        {
+          "detail": "checkpoint hash recorded for both",
+          "factor": "checkpoint_provenance",
+          "status": "match"
+        },
+        {
+          "detail": "1.1.0",
+          "factor": "implementation_version",
+          "status": "match"
+        },
+        {
+          "detail": "both records match their identity and integrity hashes",
+          "factor": "record_integrity",
+          "status": "match"
+        },
+        {
+          "detail": "SumMe",
+          "factor": "dataset_name_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "db3816d2504f",
+          "factor": "reference_file_sha256",
+          "status": "match"
+        },
+        {
+          "detail": "5f2aa4100f1f",
+          "factor": "split_manifest_sha256",
+          "status": "match"
+        },
+        {
+          "detail": "5 identical videos",
+          "factor": "evaluated_video_ids",
+          "status": "match"
+        },
+        {
+          "detail": "0",
+          "factor": "split_index",
+          "status": "match"
+        },
+        {
+          "detail": "max",
+          "factor": "aggregation_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "100",
+          "factor": "random_baseline_trials_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "31280001",
+          "factor": "random_baseline_seed_in_record",
+          "status": "match"
+        },
+        {
+          "detail": "1.1.0",
+          "factor": "scoring_implementation_version",
+          "status": "match"
+        },
+        {
+          "detail": "both evaluations are complete against a split manifest",
+          "factor": "completeness",
+          "status": "match"
+        }
+      ],
+      "protocol_level": 1,
+      "reasons": [
+        "Model-side difference to disclose: prediction_representation (VASNet-XAI-SUM versus CA-SUM).",
+        "Model-side difference to disclose: supervision (supervised versus unsupervised)."
+      ]
+    }
+  ],
+  "schema": "openuvs.comparison_report/1"
+}

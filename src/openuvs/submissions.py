@@ -88,6 +88,10 @@ def submit_predictions(
     if not prediction_files:
         raise SubmissionError("At least one prediction file is required.")
     adapter = adapters.get(model.adapter_name)
+    try:
+        adapters.check_dataset(model.adapter_name, dataset_name)
+    except EcosystemError as e:
+        raise SubmissionError(str(e)) from e
     h5_path = Path(h5_path)
     try:
         h5_sha = sha256_file(h5_path)

@@ -17,7 +17,7 @@ from src.openuvs.compatibility import FULL, NOT, PARTIAL, assess
 from src.openuvs.comparison import ComparisonError, build_report, render_markdown
 from src.openuvs.ecosystem_common import EcosystemError
 from src.openuvs.experiment_registry import (
-    ExperimentRecord, ExperimentRegistryError, ExperimentStore, make_experiment_id,
+    ExperimentRecord, ExperimentRegistryError, ExperimentStore, seal_record,
 )
 from src.openuvs.model_registry import ModelRecord, ModelRegistry, ModelRegistryError
 from src.openuvs.protocol_registry import (
@@ -134,6 +134,15 @@ class TestProtocolRegistry(unittest.TestCase):
         reg.register(proto(version="2", summary_budget=0.2))
         self.assertEqual(reg.versions("p"), ["1", "2"])
 
+    def test_conflict_message_when_only_one_profile_pins_a_manifest(self):
+        reg = ProtocolRegistry()
+        reg.register(proto(split_manifest_sha256=SHA_A))
+        with self.assertRaises(ProtocolRegistryError) as ctx:
+            reg.register(proto())
+        self.assertIn("split_manifest_sha256", str(ctx.exception))
+        self.assertEqual(diff_profiles(proto(), proto(split_manifest_sha256=SHA_A)),
+                         {"split_manifest_sha256": (None, SHA_A)})
+
     def test_avg_and_max_are_explicit_alternatives(self):
         base = proto()
         alt = base.with_aggregation("avg", "1-avg")
@@ -205,28 +214,27 @@ class TestCompatibility(unittest.TestCase):
             self.assertIsNone(r.comparative_evidence_level)
 
 
-def make_record(model_id="m1", protocol=None, rows=None, **agg):
+def make_record(model_id="m1", protocol=None, rows=None, **over):
     protocol = protocol or proto()
     rows = tuple(rows or [{"video_id": "v1", "S": 0.5, "F": 0.3, "H": 0.6, "PoR": 0.4, "PoH": 0.8,
                            "prediction_sha256": SHA_A, "error": None}])
     aggregates = {"mean_S": 0.5, "mean_F": 0.3, "mean_H": 0.6, "mean_PoR": 0.4, "mean_PoH": 0.8}
-    aggregates.update(agg)
-    payload = {
-        "model": [model_id, "1"], "submission": "sub-x",
-        "protocol": [protocol.protocol_id, protocol.version, protocol.fingerprint_hash()],
-        "dataset": protocol.dataset_name, "h5": SHA_B, "split_index": 0, "n_trials": 100, "seed": 7,
-        "eval_metric": protocol.aggregation_convention, "rows": [dict(r) for r in rows], "aggregates": aggregates,
-    }
-    exp_id, digest = make_experiment_id(payload)
-    return ExperimentRecord(
-        experiment_id=exp_id, model_id=model_id, model_version="1", submission_id="sub-x",
-        adapter_name="DSNet", protocol_id=protocol.protocol_id, protocol_version=protocol.version,
+    aggregates.update(over.pop("aggregates", {}))
+    vals = dict(
+        model_id=model_id, model_version="1", submission_id="sub-x", adapter_name="DSNet", adapter_version="1.0.0",
+        protocol_id=protocol.protocol_id, protocol_version=protocol.version,
         protocol_fingerprint_sha256=protocol.fingerprint_hash(), dataset_name=protocol.dataset_name,
-        h5_sha256=SHA_B, split_index=0, n_trials=100, random_baseline_seed=7,
-        eval_metric=protocol.aggregation_convention, rows=rows, aggregates=aggregates, n_videos_ok=1,
-        n_videos_failed=0, complete=True, openuvs_version="1.0.0", python_version="3", platform="p",
-        numpy_version="2", created_utc="2026-01-01T00:00:00+00:00", content_sha256=digest,
+        h5_sha256=SHA_B, split_index=0, split_manifest_id="split-aaaaaaaaaaaa", split_manifest_sha256=SHA_A,
+        n_trials=100, random_baseline_seed=7, eval_metric=protocol.aggregation_convention, rows=rows,
+        aggregates=aggregates,
+        coverage={"status": "complete", "n_expected": 1, "n_evaluated": 1, "coverage_pct": 100.0, "missing": [],
+                  "unexpected": [], "duplicates": [], "failed": []},
+        completion_status="complete", n_videos_ok=1, n_videos_failed=0, complete=True,
+        openuvs_version="1.1.1", python_version="3", platform="p", numpy_version="2",
+        created_utc="2026-01-01T00:00:00+00:00",
     )
+    vals.update(over)
+    return seal_record(**vals)
 
 
 class TestExperimentStoreAndComparison(unittest.TestCase):

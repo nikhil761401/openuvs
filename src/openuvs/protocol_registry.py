@@ -15,7 +15,7 @@ from typing import Optional
 
 from . import __version__
 from .ecosystem_common import (
-    EcosystemError, check_identifier, content_sha256, read_json, write_json_atomic,
+    EcosystemError, check_identifier, check_sha256, content_sha256, read_json, write_json_atomic,
 )
 from .models import ProtocolFingerprint
 from .protocol_configuration import build_fingerprint
@@ -47,6 +47,7 @@ class ProtocolProfile:
     random_baseline_seed: int = 0
     software_name: str = "openuvs"
     software_version: str = __version__
+    split_manifest_sha256: Optional[str] = None  # optional pin to one split manifest (see split_manifest.py)
     notes: Optional[str] = None
 
     def validate(self) -> None:
@@ -69,11 +70,16 @@ class ProtocolProfile:
             raise ProtocolRegistryError("random_baseline_trials must be a positive integer.")
         if not isinstance(self.random_baseline_seed, int):
             raise ProtocolRegistryError("random_baseline_seed must be an integer.")
+        if self.split_manifest_sha256 is not None:
+            check_sha256(self.split_manifest_sha256, "split_manifest_sha256")
 
     def _semantic(self) -> dict:
         d = asdict(self)
         d.pop("notes")
         d["metric_set"] = list(self.metric_set)
+        if d.get("split_manifest_sha256") is None:
+            # Omitted when unset so protocols registered before manifests existed keep their fingerprint.
+            d.pop("split_manifest_sha256", None)
         return d
 
     def fingerprint_hash(self) -> str:
@@ -109,7 +115,8 @@ class ProtocolProfile:
 
 def diff_profiles(a: ProtocolProfile, b: ProtocolProfile) -> dict:
     da, db = a._semantic(), b._semantic()
-    return {k: (da[k], db[k]) for k in sorted(da) if da[k] != db[k] and k not in ("version",)}
+    keys = sorted(set(da) | set(db))
+    return {k: (da.get(k), db.get(k)) for k in keys if da.get(k) != db.get(k) and k != "version"}
 
 
 class ProtocolRegistry:

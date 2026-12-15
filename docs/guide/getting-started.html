@@ -6,19 +6,20 @@
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Getting Started | OpenUVS Documentation"><meta property="og:description" content="Install OpenUVS, get your data and score your first video."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/guide/getting-started.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className+=' js'</script>
-<link rel="stylesheet" href="../assets/style.css?v=1.1.0"></head><body>
+<link rel="stylesheet" href="../assets/style.css?v=20261216"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="bar"><a class="brand" href="../index.html"><img src="../assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
 <ul class="links" id="links">
 <li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="../how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="../why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="../protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="../metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="../methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="../reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="../examples.html">Examples<small>A real result, start to finish</small></a></li><li><a href="../ecosystem.html">Ecosystem<small>Models, protocols and experiments</small></a></li></ul></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
 <li><a href="../documentation.html" aria-current="page">Documentation</a></li>
 <li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
 <li class="cta"><a class="cta-nav" href="getting-started.html">Get started</a></li></ul></div></header>
-<main id="main"><div class="wrap phead"><h1>Getting Started</h1><p class="lead">Install OpenUVS, get your data and score your first video.</p></div><section class="tight"><div class="wrap doc"><nav class="side" aria-label="Documentation pages"><h4>Guides</h4><ul><li><a href="getting-started.html" aria-current="page">Getting started</a></li><li><a href="input-formats.html">Input formats</a></li><li><a href="evaluation-protocol.html">Evaluation protocol</a></li><li><a href="interpreting-results.html">Interpreting results</a></li><li><a href="supported-methods.html">Supported methods</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="extending-openuvs.html">Extending OpenUVS</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../documentation.html">All documentation</a></li></ul></nav>
+<main id="main"><div class="wrap phead"><h1>Getting Started</h1><p class="lead">Install OpenUVS, get your data and score your first video.</p></div><section class="tight"><div class="wrap doc"><nav class="side" aria-label="Documentation pages"><h4>Guides</h4><ul><li><a href="getting-started.html" aria-current="page">Getting started</a></li><li><a href="ecosystem-workflow.html">Ecosystem workflow</a></li><li><a href="input-formats.html">Input formats</a></li><li><a href="evaluation-protocol.html">Evaluation protocol</a></li><li><a href="interpreting-results.html">Interpreting results</a></li><li><a href="supported-methods.html">Supported methods</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="extending-openuvs.html">Extending OpenUVS</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../documentation.html">All documentation</a></li></ul></nav>
 <article class="prose">
 <h2 id="1-install">1. Install</h2>
-<p>Requires Python 3.9+ (developed and tested on 3.12).</p>
+<p>Requires Python 3.9 or later. The primary validation environment is Linux with Python 3.10.12; continuous integration is configured for Python 3.9 to 3.12 and its status is on the repository's Actions tab. Other platforms are not claimed as validated.</p>
 <div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-bash">python3 -m venv .venv
 source .venv/bin/activate
 pip install .
@@ -33,7 +34,7 @@ openuvs --help
 <code>eccv16_dataset_*_google_pool5.h5</code> format, for the SumMe and TVSum
 datasets. OpenUVS does not bundle these files; obtain your own copy and
 verify you have rights to use it for your purpose (see
-<code>../THIRD_PARTY_NOTICES.md</code>).</p>
+<a href="../licensing.html">Licensing and provenance</a> and <a href="https://github.com/nikhil761401/openuvs/blob/main/Phase%204%20%28Validation%20and%20Release%20Evidence%29/THIRD_PARTY_NOTICES.md" rel="noopener"><code>THIRD_PARTY_NOTICES.md</code></a>).</p>
 <h2 id="3-generate-predictions-with-your-own-model">3. Generate predictions with your own model</h2>
 <p>Run your trained UVS model over the dataset's videos to get per-video
 importance scores. OpenUVS does not train or run your model for you; you bring your own predictions.</p>
@@ -67,6 +68,6 @@ field means.</p>
 <li><a href="supported-methods.html"><code>supported-methods.md</code></a>: exactly what's validated today.</li>
 <li><a href="faq.html"><code>faq.md</code></a>: common errors and what they mean.</li>
 </ul><p class="srcnote">This page is rendered from <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/getting-started.md" rel="noopener"><code>docs/getting-started.md</code></a> in the repository (version 1.1.0). If the two ever differ, the repository file is the reference.</p><div class="pn"><span></span><a href="input-formats.html">Input formats &rsaquo;</a></div></article></div></section></main>
-<footer class="site"><div class="wrap"><div class="top"><a href="../documentation.html">Documentation</a><a href="../examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="../limitations.html">Known limitations</a><a href="../licensing.html">Licensing and provenance</a></div>
+<footer class="site"><div class="wrap"><div class="top"><a href="../documentation.html">Documentation</a><a href="../roadmap.html">Roadmap</a><a href="../examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="../limitations.html">Known limitations</a><a href="../licensing.html">Licensing and provenance</a></div>
 <p>OpenUVS version 1.1.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="../licensing.html">Licensing and provenance</a>.</p>
-<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=1.1.0"></script></body></html>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=20261216"></script></body></html>

@@ -132,3 +132,105 @@ def assess(
         classification=cls, protocol_level=verdict.level, protocol_label=verdict.level_label,
         factors=tuple(factors), reasons=tuple(reasons), comparative_evidence_level=evidence,
     )
+
+
+# ---------------------------------------------------------------------------
+# Experiment-level assessment: compare what was actually run, not what was declared.
+# ---------------------------------------------------------------------------
+
+_HARD_RECORD_FACTORS = (
+    "record_integrity", "dataset_name_in_record", "reference_file_sha256",
+    "split_manifest_sha256", "evaluated_video_ids",
+)
+_SOFT_RECORD_FACTORS = (
+    "split_index", "aggregation_in_record", "random_baseline_trials_in_record",
+    "random_baseline_seed_in_record", "scoring_implementation_version", "adapter_version",
+    "completeness",
+)
+_REQUIRED_KNOWN = ("split_manifest_sha256", "completeness", "scoring_implementation_version", "adapter_version")
+
+
+def _evaluated_ids(rec) -> tuple:
+    return tuple(sorted(r["video_id"] for r in rec.rows if r.get("error") is None))
+
+
+def record_factors(a, b) -> list:
+    """Factors computed from two stored experiment records (not from their declared profiles)."""
+    out = []
+    va, vb = a.verify(), b.verify()
+    out.append(FactorResult(
+        "record_integrity", "match" if (va and vb) else "differs",
+        "both records match their identity and integrity hashes" if (va and vb) else
+        f"integrity check failed for: {[r.experiment_id for r, ok in ((a, va), (b, vb)) if not ok]}"))
+    out.append(_pf("dataset_name_in_record", a.dataset_name, b.dataset_name))
+    out.append(FactorResult(
+        "reference_file_sha256", "match" if a.h5_sha256 == b.h5_sha256 else "differs",
+        a.h5_sha256[:12] if a.h5_sha256 == b.h5_sha256 else f"{a.h5_sha256[:12]} versus {b.h5_sha256[:12]}"))
+    ma, mb = a.split_manifest_sha256, b.split_manifest_sha256
+    if ma is None or mb is None:
+        out.append(FactorResult(
+            "split_manifest_sha256", "unknown",
+            "no split manifest recorded for " + ", ".join(r.experiment_id for r, m in ((a, ma), (b, mb)) if m is None)
+            + ": expected test videos are not independently known"))
+    elif ma == mb:
+        out.append(FactorResult("split_manifest_sha256", "match", ma[:12]))
+    else:
+        out.append(FactorResult("split_manifest_sha256", "differs", f"{ma[:12]} versus {mb[:12]}"))
+    ia, ib = _evaluated_ids(a), _evaluated_ids(b)
+    if ia == ib:
+        out.append(FactorResult("evaluated_video_ids", "match", f"{len(ia)} identical videos"))
+    else:
+        only_a, only_b = sorted(set(ia) - set(ib)), sorted(set(ib) - set(ia))
+        out.append(FactorResult(
+            "evaluated_video_ids", "differs",
+            f"{len(ia)} versus {len(ib)} videos; only in {a.experiment_id}: {only_a[:5]}"
+            f"{'...' if len(only_a) > 5 else ''}; only in {b.experiment_id}: {only_b[:5]}{'...' if len(only_b) > 5 else ''}"))
+    out.append(_pf("split_index", a.split_index, b.split_index))
+    out.append(_pf("aggregation_in_record", a.eval_metric, b.eval_metric))
+    out.append(_pf("random_baseline_trials_in_record", a.n_trials, b.n_trials))
+    out.append(_pf("random_baseline_seed_in_record", a.random_baseline_seed, b.random_baseline_seed))
+    out.append(_mf("scoring_implementation_version", a.openuvs_version, b.openuvs_version))
+    if a.adapter_name == b.adapter_name:  # versions of two different adapters are not comparable quantities
+        out.append(_mf("adapter_version", a.adapter_version, b.adapter_version))
+    if a.completion_status == "complete" and b.completion_status == "complete":
+        out.append(FactorResult("completeness", "match", "both evaluations are complete against a split manifest"))
+    elif "coverage_unverified" in (a.completion_status, b.completion_status):
+        out.append(FactorResult("completeness", "unknown",
+                                f"{a.completion_status} versus {b.completion_status}: coverage cannot be confirmed"))
+    else:
+        out.append(FactorResult("completeness", "differs", f"{a.completion_status} versus {b.completion_status}"))
+    return out
+
+
+def assess_experiments(a, b, model_a: Optional[ModelRecord], model_b: Optional[ModelRecord],
+                       protocol_a: ProtocolProfile, protocol_b: ProtocolProfile) -> ComparabilityAssessment:
+    """Assess two experiment RECORDS. Starts from the declared-profile assessment and adds
+    evidence from the records themselves. Matching protocol identifiers never suffice."""
+    base = assess(model_a, protocol_a, model_b, protocol_b)
+    extra = record_factors(a, b)
+    by = {f.factor: f for f in extra}
+    reasons: list[str] = [r for r in base.reasons
+                          if not r.startswith("Protocol identical and all model-side factors")]
+    hard = [n for n in _HARD_RECORD_FACTORS if n in by and by[n].status == "differs"]
+    soft = [n for n in _SOFT_RECORD_FACTORS if n in by and by[n].status == "differs"]
+    unknown = [n for n, f in by.items() if f.status == "unknown"]
+    for n in hard:
+        reasons.append(f"Result-defining difference in the records: {n} ({by[n].detail}).")
+    for n in soft:
+        reasons.append(f"Record difference to disclose: {n} ({by[n].detail}).")
+    for n in unknown:
+        reasons.append(f"Not evidenced in the records, cannot be assessed: {n} ({by[n].detail}).")
+    if base.classification == NOT or hard:
+        cls = NOT
+    elif base.classification == FULL and not soft and not unknown:
+        cls = FULL
+        reasons.append("Protocols identical, model-side factors recorded and equal, and both records "
+                       "evidence the same reference file, split manifest, videos and complete coverage.")
+    else:
+        cls = PARTIAL
+    evidence = 2 if (base.protocol_level == 1 and cls != NOT) else None
+    return ComparabilityAssessment(
+        classification=cls, protocol_level=base.protocol_level, protocol_label=base.protocol_label,
+        factors=tuple(base.factors) + tuple(extra), reasons=tuple(reasons),
+        comparative_evidence_level=evidence,
+    )
