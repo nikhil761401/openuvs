@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metrics | OpenUVS</title><meta name="description" content="Interactive explorer for S, F, H, PoR and PoH as computed by OpenUVS.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/metrics.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Metrics | OpenUVS"><meta property="og:description" content="Interactive explorer for S, F, H, PoR and PoH as computed by OpenUVS."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/metrics.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="assets/style.css?v=1.0.0"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd active" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html" aria-current="page">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li><a href="documentation.html">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="guide/getting-started.html">Get started</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>Metrics</h1><p class="lead">Five numbers per video: S, F, H, PoR and PoH.</p></div>
+<section class="tight"><div class="wrap"><div class="read prose"><h2>What each number means</h2>
+<dl class="defs"><div><dt>S</dt><dd>The method's own keyshot F1 score against the aggregated human reference. This is how well your summary matches what people chose.</dd></div>
+<div><dt>F</dt><dd>The random baseline: a random summary chosen by a knapsack-based selection, repeated <code>n_trials</code> times (default 100) at a proportion of 0.15, then averaged.</dd></div>
+<div><dt>H</dt><dd>A leave-one-out human bound: each person's summary is scored against the others. It shows how well people agree with each other.</dd></div>
+<div><dt>PoR</dt><dd><code>S / F x 100</code>. Above 100 means better than the random baseline.</dd></div>
+<div><dt>PoH</dt><dd><code>S / H x 100</code>. Relates your method to the human bound.</dd></div></dl>
+<h2>Metrics explorer</h2>
+<div class="tool" id="metrics"><p class="hint">S, F and H are F1 scores, so each must be a number from 0 to 1. Anything else hides the results.</p>
+<div class="row"><div><label for="iS">S</label><input id="iS" type="number" inputmode="decimal" min="0" max="1" step="any" value="0.4734" aria-describedby="eS"><p class="err" id="eS" role="alert" hidden></p></div>
+<div><label for="iF">F</label><input id="iF" type="number" inputmode="decimal" min="0" max="1" step="any" value="0.3742" aria-describedby="eF"><p class="err" id="eF" role="alert" hidden></p></div>
+<div><label for="iH">H</label><input id="iH" type="number" inputmode="decimal" min="0" max="1" step="any" value="0.4625" aria-describedby="eH"><p class="err" id="eH" role="alert" hidden></p></div></div>
+<div class="presets"><button class="chip" type="button" data-preset="0.4734,0.3742,0.4625">Use the video_22 values</button><button class="chip" type="button" data-preset="0.4,0,0.5">Try F = 0</button><button class="chip" type="button" data-preset="0.4,0.3,0">Try H = 0</button></div>
+<div class="out" id="mout" aria-live="polite"></div><p id="mread" class="muted" style="margin:1rem 0 0"></p></div>
+<div class="note"><p><strong>Zero denominators.</strong> If F is exactly zero, PoR is reported as null with a <code>PoR_error</code> message. If H is exactly zero, PoH is null with a <code>PoH_error</code> message. OpenUVS never returns a silently wrong number.</p></div>
+<p>The full definitions are in the <a href="guide/evaluation-protocol.html">protocol guide</a>, and the meaning of each result field is in <a href="guide/interpreting-results.html">interpreting results</a>.</p></div></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.0.0"></script></body></html>

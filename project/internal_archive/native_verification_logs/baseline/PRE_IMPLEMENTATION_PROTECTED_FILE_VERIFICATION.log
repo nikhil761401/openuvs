@@ -1,0 +1,18 @@
+=== Verifying outputs/stage8a_preflight/SHA256_MANIFEST.txt ===
+  -> 8 entries checked, 0 mismatches/missing
+=== Verifying outputs/stage8b1_statistical_amendment/SHA256_MANIFEST.txt ===
+  -> 8 entries checked, 0 mismatches/missing
+=== Verifying outputs/stage8b_por_poh/SHA256_MANIFEST.txt ===
+  -> 9 entries checked, 0 mismatches/missing
+=== Verifying outputs/stage8c_inference_pilot/SHA256_MANIFEST.txt ===
+  -> 74 entries checked, 0 mismatches/missing
+=== Verifying outputs/stage8d_experiment1/SHA256_MANIFEST.txt ===
+  -> 386 entries checked, 0 mismatches/missing
+=== Verifying outputs/stage8e_strengthening/SHA256_MANIFEST.txt ===
+  -> 156 entries checked, 0 mismatches/missing
+=== Verifying outputs/stage8e_strengthening/post_execution_audit/SHA256_MANIFEST.txt ===
+  -> 8 entries checked, 0 mismatches/missing
+=== Verifying outputs/stage8f_manuscript/SHA256_MANIFEST.txt ===
+  -> 28 entries checked, 0 mismatches/missing
+=== Verifying outputs/stage8g_resolution/SHA256_MANIFEST.txt ===
+  -> 31 entries checked, 0 mismatches/missing

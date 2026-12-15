@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluation Protocol | OpenUVS Documentation</title><meta name="description" content="How S, F, H, PoR and PoH are computed.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/guide/evaluation-protocol.html">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Evaluation Protocol | OpenUVS Documentation"><meta property="og:description" content="How S, F, H, PoR and PoH are computed."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/guide/evaluation-protocol.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="../assets/style.css?v=1.0.0"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="../index.html"><img src="../assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="../how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="../why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="../protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="../metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="../methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="../reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="../examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li><a href="../documentation.html" aria-current="page">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="getting-started.html">Get started</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>Evaluation Protocol</h1><p class="lead">How S, F, H, PoR and PoH are computed.</p></div><section class="tight"><div class="wrap doc"><nav class="side" aria-label="Documentation pages"><h4>Guides</h4><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="input-formats.html">Input formats</a></li><li><a href="evaluation-protocol.html" aria-current="page">Evaluation protocol</a></li><li><a href="interpreting-results.html">Interpreting results</a></li><li><a href="supported-methods.html">Supported methods</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="extending-openuvs.html">Extending OpenUVS</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../documentation.html">All documentation</a></li></ul></nav>
+<article class="prose">
+<h2 id="why-this-exists">Why this exists</h2>
+<p>Two papers can both report "F1 = 0.52 on SumMe" and mean different
+things by it: different train/test splits, a different convention for
+averaging against multiple human annotators (max vs. average), a
+random-baseline comparison computed with a different, unreported seed,
+or none at all. OpenUVS documents its default conventions and applies them
+consistently. Explicit overrides are permitted and recorded, so a result it
+reports can be checked against its own inputs and compared against
+another result it reports.</p>
+<h2 id="the-five-reported-quantities">The five reported quantities</h2>
+<p>For one video:</p>
+<ul>
+<li><strong>S</strong>, the method's own keyshot F1 score against the (aggregated)
+  human reference.</li>
+<li><strong>F</strong>, a random-baseline F1 score: a knapsack-based random keyshot
+  selection, repeated <code>n_trials</code> times (default 100) at a given
+  <code>proportion</code> of the video's length (default 0.15), averaged.</li>
+<li><strong>H</strong>, a leave-one-out human-reference upper bound: each human
+  annotator's summary is scored against the other annotators' summaries,
+  and aggregated.</li>
+<li><strong>PoR</strong> ("Performance over Random"): <code>S / F * 100</code>.</li>
+<li><strong>PoH</strong> ("Performance over Human"): <code>S / H * 100</code>.</li>
+</ul>
+<p>Both PoR and PoH raise a clear error (reported as <code>PoR_error</code>/<code>PoH_error</code>
+in the JSON result, never a silently wrong number) if their denominator
+is exactly zero.</p>
+<h2 id="evaluation-metric-convention-avg-vs-max">Evaluation-metric convention (avg vs. max)</h2>
+<p>Each dataset has one documented convention for how a method's score is
+aggregated against multiple human annotators:</p>
+<ul>
+<li><strong>SumMe → max</strong> (score against the best-matching annotator)</li>
+<li><strong>TVSum → avg</strong> (score averaged across annotators)</li>
+</ul>
+<p>This is auto-derived from <code>--dataset</code> via
+<code>human_reference_aggregation.eval_metric_for_dataset()</code>. You can override
+it explicitly with <code>--eval-metric {avg,max}</code>; an unrecognized dataset
+with no override is a hard error, never a silent guess.</p>
+<h2 id="whats-configurable-vs-fixed">What's configurable vs. fixed</h2>
+<ul>
+<li><strong>Fixed by default, and always recorded</strong>: the per-dataset
+  aggregation convention above (unless you explicitly override it), and
+  the exact formulas for S, F, H, PoR, PoH.</li>
+<li><strong>Explicit, overridable flags</strong>: <code>--eval-metric</code>, <code>--n-trials</code>,
+  <code>--proportion</code>. Every evaluation records which values were actually used
+  (the result JSON carries <code>eval_metric</code> and <code>n_trials</code>; the printed
+  summary also shows <code>proportion</code>), so a deviation from the defaults is
+  visible and traceable, not silently applied.</li>
+<li><strong>Required, not defaulted</strong>: the random-baseline seed
+  (<code>--algorithm1-seed</code> or <code>--seed-registry</code>); there is no "no seed"
+  path; one of the two is mandatory.</li>
+</ul>
+<h2 id="reproducibility-auditing">Reproducibility auditing</h2>
+<p><code>openuvs score</code> is a single-video orchestration command; it does not
+itself invoke the separate Reproducibility Auditor (<code>openuvs audit</code>),
+which audits a whole-run provenance record across 5 dimensions
+(dimensions 4-5 are permanently <code>INDETERMINATE</code> by design). See
+<a href="reproducibility.html"><code>reproducibility.md</code></a>.</p>
+<h2 id="scientific-foundations">Scientific foundations</h2>
+<p>The evaluation conventions implemented here build on the standard-split
+and random-baseline practices discussed in prior UVS evaluation work,
+notably Otani et al. (2019) and Apostolidis et al. (2020); OpenUVS does
+not introduce new evaluation mathematics of its own; see
+<a href="https://github.com/nikhil761401/openuvs/blob/main/project/ARCHITECTURE.md" rel="noopener"><code>../ARCHITECTURE.md</code></a> for exactly which functions
+are ported from this project's own earlier research pipeline, and
+<a href="https://github.com/nikhil761401/openuvs/blob/main/project/THIRD_PARTY_NOTICES.md" rel="noopener"><code>../THIRD_PARTY_NOTICES.md</code></a> for the
+still-open question of their ultimate upstream provenance.</p><p class="srcnote">This page is rendered from <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/evaluation-protocol.md" rel="noopener"><code>docs/evaluation-protocol.md</code></a> in the repository (version 1.0.0). If the two ever differ, the repository file is the reference.</p><div class="pn"><a href="input-formats.html">&lsaquo; Input formats</a><a href="interpreting-results.html">Interpreting results &rsaquo;</a></div></article></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="../documentation.html">Documentation</a><a href="../examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="../limitations.html">Known limitations</a><a href="../licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="../licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=1.0.0"></script></body></html>

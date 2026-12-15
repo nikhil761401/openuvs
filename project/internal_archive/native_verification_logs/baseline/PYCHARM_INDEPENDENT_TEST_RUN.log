@@ -1,0 +1,15 @@
+Independently re-run by Nikhil on his own machine (native macOS,
+PyCharm-configured interpreter), outside this session, on request
+per KNOWN_LIMITATIONS.md item 1.
+
+Command: python3 -m unittest discover -s tests -t . -v
+
+Ran 28 tests in 0.061s
+
+OK
+
+All 28/28 tests passed, 0 failures, 0 errors - identical result to
+this session's own run (28/28, OK, see baseline/TEST_RUN_LOG.txt,
+0.009-0.010s). This confirms the standard-library-only implementation
+behaves identically on Nikhil's actual configured interpreter, not
+only on this session's device-bridge interpreter.

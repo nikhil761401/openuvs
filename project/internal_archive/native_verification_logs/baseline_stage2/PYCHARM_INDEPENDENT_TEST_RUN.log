@@ -1,0 +1,84 @@
+abcd@MacBookPro open_uvs_mvp % python3 -m unittest discover -s tests -t . -v
+test_duplicate_registration_allowed_explicitly (tests.test_dataset_registry.TestDatasetRegistration.test_duplicate_registration_allowed_explicitly) ... ok
+test_duplicate_registration_raises (tests.test_dataset_registry.TestDatasetRegistration.test_duplicate_registration_raises) ... ok
+test_valid_dataset_registration (tests.test_dataset_registry.TestDatasetRegistration.test_valid_dataset_registration) ... ok
+test_dataset_root_unavailable (tests.test_dataset_registry.TestDatasetValidation.test_dataset_root_unavailable) ... ok
+test_hash_mismatch_detection (tests.test_dataset_registry.TestDatasetValidation.test_hash_mismatch_detection) ... ok
+test_missing_file_detection (tests.test_dataset_registry.TestDatasetValidation.test_missing_file_detection) ... ok
+test_repeated_validation_consistency (tests.test_dataset_registry.TestDatasetValidation.test_repeated_validation_consistency) ... ok
+test_unexpected_file_detection_when_requested (tests.test_dataset_registry.TestDatasetValidation.test_unexpected_file_detection_when_requested) ... ok
+test_unexpected_file_ignored_when_not_requested (tests.test_dataset_registry.TestDatasetValidation.test_unexpected_file_ignored_when_not_requested) ... ok
+test_valid_manifest_validates_clean (tests.test_dataset_registry.TestDatasetValidation.test_valid_manifest_validates_clean) ... ok
+test_validate_unregistered_dataset_raises (tests.test_dataset_registry.TestDatasetValidation.test_validate_unregistered_dataset_raises) ... ok
+test_corrupted_manifest_missing_required_metadata (tests.test_dataset_registry.TestManifestHandling.test_corrupted_manifest_missing_required_metadata) ... ok
+test_deterministic_registry_serialization (tests.test_dataset_registry.TestManifestHandling.test_deterministic_registry_serialization) ... ok
+test_empty_prediction_array (tests.test_prediction_import.TestInvalidInputs.test_empty_prediction_array) ... ok
+test_incompatible_score_and_dataset_dimensions (tests.test_prediction_import.TestInvalidInputs.test_incompatible_score_and_dataset_dimensions) ... ok
+test_inconsistent_frame_segment_metadata (tests.test_prediction_import.TestInvalidInputs.test_inconsistent_frame_segment_metadata) ... ok
+test_invalid_hdf5_file (tests.test_prediction_import.TestInvalidInputs.test_invalid_hdf5_file) ... ok
+test_malformed_npz_missing_key (tests.test_prediction_import.TestInvalidInputs.test_malformed_npz_missing_key) ... ok
+test_mismatched_video_identifier (tests.test_prediction_import.TestInvalidInputs.test_mismatched_video_identifier) ... ok
+test_missing_h5_dataset_in_group (tests.test_prediction_import.TestInvalidInputs.test_missing_h5_dataset_in_group) ... ok
+test_missing_h5_file (tests.test_prediction_import.TestInvalidInputs.test_missing_h5_file) ... ok
+test_missing_h5_group_for_video (tests.test_prediction_import.TestInvalidInputs.test_missing_h5_group_for_video) ... ok
+test_missing_prediction_file (tests.test_prediction_import.TestInvalidInputs.test_missing_prediction_file) ... ok
+test_non_finite_prediction_values (tests.test_prediction_import.TestInvalidInputs.test_non_finite_prediction_values) ... ok
+test_unsupported_method_schema (tests.test_prediction_import.TestInvalidInputs.test_unsupported_method_schema) ... ok
+test_wrong_extension_for_schema (tests.test_prediction_import.TestInvalidInputs.test_wrong_extension_for_schema) ... ok
+test_real_stage8d_oracle_comparison (tests.test_prediction_import.TestRealOracle.test_real_stage8d_oracle_comparison) ... skipped "BLOCKED (disclosed, not silent): no raw normalized-scores artifact exists anywhere under outputs/stage8d_experiment1/ to serve as a real acceptance oracle - only downstream aggregate S/F/H/PoR/PoH metrics were saved. See this class's docstring and STAGE2_FINAL_REPORT.md section F."
+test_ca_sum_valid_import (tests.test_prediction_import.TestSyntheticSchemas.test_ca_sum_valid_import) ... ok
+test_dsnet_valid_import (tests.test_prediction_import.TestSyntheticSchemas.test_dsnet_valid_import) ... ok
+test_vasnet_xai_sum_valid_import (tests.test_prediction_import.TestSyntheticSchemas.test_vasnet_xai_sum_valid_import) ... ok
+test_a_registry_never_saved_or_loaded_behaves_exactly_as_stage1 (tests.test_registry_persistence.TestBackwardCompatibility.test_a_registry_never_saved_or_loaded_behaves_exactly_as_stage1)
+A DatasetRegistry that never touches save/load/export_snapshot ... ok
+test_register_get_all_records_unaffected_by_persistence_methods (tests.test_registry_persistence.TestBackwardCompatibility.test_register_get_all_records_unaffected_by_persistence_methods) ... ok
+test_validate_unaffected_by_persistence_methods (tests.test_registry_persistence.TestBackwardCompatibility.test_validate_unaffected_by_persistence_methods) ... ok
+test_corrupted_file_is_not_silently_overwritten_by_load (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_corrupted_file_is_not_silently_overwritten_by_load)
+Loading a corrupted file must raise, not repair-and-rewrite it. ... ok
+test_datasets_not_a_list_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_datasets_not_a_list_raises) ... ok
+test_duplicate_dataset_identity_within_file_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_duplicate_dataset_identity_within_file_raises) ... ok
+test_empty_but_well_formed_registry_round_trips (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_empty_but_well_formed_registry_round_trips) ... ok
+test_invalid_enum_value_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_invalid_enum_value_raises) ... ok
+test_malformed_json_raises_registry_store_error (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_malformed_json_raises_registry_store_error) ... ok
+test_manifest_with_wrong_field_set_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_manifest_with_wrong_field_set_raises) ... ok
+test_missing_store_file_returns_empty_registry (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_missing_store_file_returns_empty_registry) ... ok
+test_missing_top_level_key_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_missing_top_level_key_raises) ... ok
+test_non_object_json_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_non_object_json_raises) ... ok
+test_record_missing_mandatory_field_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_record_missing_mandatory_field_raises) ... ok
+test_record_unknown_field_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_record_unknown_field_raises) ... ok
+test_unexpected_top_level_keys_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_unexpected_top_level_keys_raises) ... ok
+test_unsupported_schema_version_raises (tests.test_registry_persistence.TestCorruptionAndSchemaHandling.test_unsupported_schema_version_raises) ... ok
+test_deterministic_serialization_across_repeated_saves (tests.test_registry_persistence.TestPersistence.test_deterministic_serialization_across_repeated_saves) ... ok
+test_export_snapshot_matches_saved_file_payload (tests.test_registry_persistence.TestPersistence.test_export_snapshot_matches_saved_file_payload) ... ok
+test_multiple_datasets_round_trip (tests.test_registry_persistence.TestPersistence.test_multiple_datasets_round_trip) ... ok
+test_save_creates_parent_directories (tests.test_registry_persistence.TestPersistence.test_save_creates_parent_directories) ... ok
+test_save_then_load_round_trips_single_dataset (tests.test_registry_persistence.TestPersistence.test_save_then_load_round_trips_single_dataset) ... ok
+test_save_then_load_round_trips_validation_report (tests.test_registry_persistence.TestPersistence.test_save_then_load_round_trips_validation_report) ... ok
+test_unregistered_dataset_still_round_trips (tests.test_registry_persistence.TestPersistence.test_unregistered_dataset_still_round_trips)
+A dataset registered but never validated (no validation report). ... ok
+test_failed_save_does_not_leave_stray_temp_file (tests.test_registry_persistence.TestSafeWrites.test_failed_save_does_not_leave_stray_temp_file) ... ok
+test_failed_save_leaves_existing_store_file_untouched (tests.test_registry_persistence.TestSafeWrites.test_failed_save_leaves_existing_store_file_untouched) ... ok
+test_repeated_save_reload_cycles_remain_consistent (tests.test_registry_persistence.TestSafeWrites.test_repeated_save_reload_cycles_remain_consistent) ... ok
+test_dataset_hash_mismatch_fails_artifact_integrity (tests.test_reproducibility_auditor.TestArtifactIntegrity.test_dataset_hash_mismatch_fails_artifact_integrity) ... ok
+test_no_registry_supplied_is_indeterminate (tests.test_reproducibility_auditor.TestArtifactIntegrity.test_no_registry_supplied_is_indeterminate) ... ok
+test_registered_but_not_yet_validated_is_indeterminate (tests.test_reproducibility_auditor.TestArtifactIntegrity.test_registered_but_not_yet_validated_is_indeterminate) ... ok
+test_unknown_dataset_reference_is_indeterminate (tests.test_reproducibility_auditor.TestArtifactIntegrity.test_unknown_dataset_reference_is_indeterminate) ... ok
+test_validated_dataset_passes_artifact_integrity (tests.test_reproducibility_auditor.TestArtifactIntegrity.test_validated_dataset_passes_artifact_integrity) ... ok
+test_deterministic_audit_report_serialization (tests.test_reproducibility_auditor.TestDeterminism.test_deterministic_audit_report_serialization) ... ok
+test_human_readable_report_runs_without_error (tests.test_reproducibility_auditor.TestDeterminism.test_human_readable_report_runs_without_error) ... ok
+test_fully_populated_record_passes_metadata (tests.test_reproducibility_auditor.TestMetadataCompleteness.test_fully_populated_record_passes_metadata) ... ok
+test_missing_mandatory_field_fails_metadata (tests.test_reproducibility_auditor.TestMetadataCompleteness.test_missing_mandatory_field_fails_metadata) ... ok
+test_missing_optional_software_version_does_not_fail_metadata (tests.test_reproducibility_auditor.TestMetadataCompleteness.test_missing_optional_software_version_does_not_fail_metadata) ... ok
+test_execution_reproducibility_and_scientific_validity_always_indeterminate (tests.test_reproducibility_auditor.TestOutOfScopeDimensionsAlwaysIndeterminate.test_execution_reproducibility_and_scientific_validity_always_indeterminate) ... ok
+test_pass_on_first_three_dimensions_never_implies_reproducible (tests.test_reproducibility_auditor.TestOutOfScopeDimensionsAlwaysIndeterminate.test_pass_on_first_three_dimensions_never_implies_reproducible) ... ok
+test_consistent_protocol_passes (tests.test_reproducibility_auditor.TestProtocolConsistency.test_consistent_protocol_passes) ... ok
+test_protocol_fingerprint_mismatch_invalid_convention_fails (tests.test_reproducibility_auditor.TestProtocolConsistency.test_protocol_fingerprint_mismatch_invalid_convention_fails) ... ok
+test_seed_metadata_inconsistency_fails (tests.test_reproducibility_auditor.TestProtocolConsistency.test_seed_metadata_inconsistency_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 0.471s
+
+OK (skipped=1)
+abcd@MacBookPro open_uvs_mvp % python3 -c "import h5py; print('h5py:', h5py.__version__)"
+h5py: 3.11.0
+abcd@MacBookPro open_uvs_mvp %

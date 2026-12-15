@@ -1,0 +1,33 @@
+test_duplicate_registration_allowed_explicitly (tests.test_dataset_registry.TestDatasetRegistration) ... ok
+test_duplicate_registration_raises (tests.test_dataset_registry.TestDatasetRegistration) ... ok
+test_valid_dataset_registration (tests.test_dataset_registry.TestDatasetRegistration) ... ok
+test_dataset_root_unavailable (tests.test_dataset_registry.TestDatasetValidation) ... ok
+test_hash_mismatch_detection (tests.test_dataset_registry.TestDatasetValidation) ... ok
+test_missing_file_detection (tests.test_dataset_registry.TestDatasetValidation) ... ok
+test_repeated_validation_consistency (tests.test_dataset_registry.TestDatasetValidation) ... ok
+test_unexpected_file_detection_when_requested (tests.test_dataset_registry.TestDatasetValidation) ... ok
+test_unexpected_file_ignored_when_not_requested (tests.test_dataset_registry.TestDatasetValidation) ... ok
+test_valid_manifest_validates_clean (tests.test_dataset_registry.TestDatasetValidation) ... ok
+test_validate_unregistered_dataset_raises (tests.test_dataset_registry.TestDatasetValidation) ... ok
+test_corrupted_manifest_missing_required_metadata (tests.test_dataset_registry.TestManifestHandling) ... ok
+test_deterministic_registry_serialization (tests.test_dataset_registry.TestManifestHandling) ... ok
+test_dataset_hash_mismatch_fails_artifact_integrity (tests.test_reproducibility_auditor.TestArtifactIntegrity) ... ok
+test_no_registry_supplied_is_indeterminate (tests.test_reproducibility_auditor.TestArtifactIntegrity) ... ok
+test_registered_but_not_yet_validated_is_indeterminate (tests.test_reproducibility_auditor.TestArtifactIntegrity) ... ok
+test_unknown_dataset_reference_is_indeterminate (tests.test_reproducibility_auditor.TestArtifactIntegrity) ... ok
+test_validated_dataset_passes_artifact_integrity (tests.test_reproducibility_auditor.TestArtifactIntegrity) ... ok
+test_deterministic_audit_report_serialization (tests.test_reproducibility_auditor.TestDeterminism) ... ok
+test_human_readable_report_runs_without_error (tests.test_reproducibility_auditor.TestDeterminism) ... ok
+test_fully_populated_record_passes_metadata (tests.test_reproducibility_auditor.TestMetadataCompleteness) ... ok
+test_missing_mandatory_field_fails_metadata (tests.test_reproducibility_auditor.TestMetadataCompleteness) ... ok
+test_missing_optional_software_version_does_not_fail_metadata (tests.test_reproducibility_auditor.TestMetadataCompleteness) ... ok
+test_execution_reproducibility_and_scientific_validity_always_indeterminate (tests.test_reproducibility_auditor.TestOutOfScopeDimensionsAlwaysIndeterminate) ... ok
+test_pass_on_first_three_dimensions_never_implies_reproducible (tests.test_reproducibility_auditor.TestOutOfScopeDimensionsAlwaysIndeterminate) ... ok
+test_consistent_protocol_passes (tests.test_reproducibility_auditor.TestProtocolConsistency) ... ok
+test_protocol_fingerprint_mismatch_invalid_convention_fails (tests.test_reproducibility_auditor.TestProtocolConsistency) ... ok
+test_seed_metadata_inconsistency_fails (tests.test_reproducibility_auditor.TestProtocolConsistency) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.009s
+
+OK

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interpreting Results | OpenUVS Documentation</title><meta name="description" content="What every field of the result file means.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/guide/interpreting-results.html">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Interpreting Results | OpenUVS Documentation"><meta property="og:description" content="What every field of the result file means."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/guide/interpreting-results.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="../assets/style.css?v=1.0.0"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="../index.html"><img src="../assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="../how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="../why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="../protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="../metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="../methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="../reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="../examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li><a href="../documentation.html" aria-current="page">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="getting-started.html">Get started</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>Interpreting Results</h1><p class="lead">What every field of the result file means.</p></div><section class="tight"><div class="wrap doc"><nav class="side" aria-label="Documentation pages"><h4>Guides</h4><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="input-formats.html">Input formats</a></li><li><a href="evaluation-protocol.html">Evaluation protocol</a></li><li><a href="interpreting-results.html" aria-current="page">Interpreting results</a></li><li><a href="supported-methods.html">Supported methods</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="extending-openuvs.html">Extending OpenUVS</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../documentation.html">All documentation</a></li></ul></nav>
+<article class="prose">
+<p>Every <code>openuvs score</code> run prints a human-readable summary and, with
+<code>--output PATH</code>, writes the full result as JSON. Here's what each field
+means, using a real example from this project's own validation evidence
+(<code>examples/example_results/video_22_DSNet_SumMe_result.json</code>):</p>
+<div class="codewrap"><button class="copy" type="button">Copy</button><pre><code class="language-json">{
+  &quot;S&quot;: 0.4734111543450064,
+  &quot;F&quot;: 0.37419848440343983,
+  &quot;H&quot;: 0.46247478248467633,
+  &quot;PoR&quot;: 126.51338102016496,
+  &quot;PoH&quot;: 102.36474987924178,
+  &quot;PoR_error&quot;: null,
+  &quot;PoH_error&quot;: null,
+  &quot;eval_metric&quot;: &quot;max&quot;,
+  &quot;algorithm1_seed&quot;: 31270001,
+  &quot;n_trials&quot;: 100,
+  &quot;n_frames&quot;: 5178,
+  &quot;n_segments&quot;: 35,
+  &quot;n_annotators&quot;: 15,
+  &quot;h5_file_sha256&quot;: &quot;...&quot;,
+  &quot;prediction_file_sha256&quot;: &quot;...&quot;,
+  &quot;video_id&quot;: &quot;video_22&quot;,
+  &quot;dataset&quot;: &quot;SumMe&quot;,
+  &quot;method&quot;: &quot;DSNet&quot;,
+  &quot;partition_family&quot;: &quot;DSNet&quot;,
+  &quot;split_index&quot;: 0,
+  &quot;module_version&quot;: &quot;1.0.0&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-11T09:49:45.995753+00:00&quot;
+}
+</code></pre></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S</code></td>
+<td>Your method's own keyshot F1 against the human reference.</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Random-baseline F1 (see <code>evaluation-protocol.md</code>).</td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>Human-reference upper bound.</td>
+</tr>
+<tr>
+<td><code>PoR</code></td>
+<td><code>S / F * 100</code>: how your method compares to chance. Above 100 means better than random.</td>
+</tr>
+<tr>
+<td><code>PoH</code></td>
+<td><code>S / H * 100</code>: how your method compares to the human ceiling.</td>
+</tr>
+<tr>
+<td><code>PoR_error</code> / <code>PoH_error</code></td>
+<td>Non-null only if the corresponding denominator (<code>F</code> or <code>H</code>) was exactly zero, in which case <code>PoR</code>/<code>PoH</code> itself is <code>null</code> and this field names why.</td>
+</tr>
+<tr>
+<td><code>eval_metric</code></td>
+<td>Which aggregation convention was actually used (<code>avg</code> or <code>max</code>), auto-derived or your override.</td>
+</tr>
+<tr>
+<td><code>algorithm1_seed</code>, <code>n_trials</code></td>
+<td>The exact random-baseline seed and trial count used, needed to reproduce <code>F</code>.</td>
+</tr>
+<tr>
+<td><code>n_frames</code>, <code>n_segments</code>, <code>n_annotators</code></td>
+<td>Counts read from the HDF5 reference data for this video.</td>
+</tr>
+<tr>
+<td><code>h5_file_sha256</code>, <code>prediction_file_sha256</code></td>
+<td>SHA-256 of the exact input files scored, lets you verify this result was produced from the files you think it was.</td>
+</tr>
+<tr>
+<td><code>module_version</code></td>
+<td>The version of the metric-engine module that produced this result.</td>
+</tr>
+<tr>
+<td><code>generated_at</code></td>
+<td>UTC timestamp of when the result was produced.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-quick-sanity-read">A quick sanity read</h2>
+<ul>
+<li><code>PoR</code> well above 100 and <code>PoH</code> well below 100 is the typical, expected
+  pattern for a reasonable method: clearly better than random, still
+  below the human ceiling.</li>
+<li>A near-zero <code>PoR</code>/<code>PoH</code> difference from run to run with the same seed
+  confirms determinism (see <code>reproducibility.md</code>).</li>
+</ul><p class="srcnote">This page is rendered from <a href="https://github.com/nikhil761401/openuvs/blob/main/docs/interpreting-results.md" rel="noopener"><code>docs/interpreting-results.md</code></a> in the repository (version 1.0.0). If the two ever differ, the repository file is the reference.</p><div class="pn"><a href="evaluation-protocol.html">&lsaquo; Evaluation protocol</a><a href="supported-methods.html">Supported methods &rsaquo;</a></div></article></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="../documentation.html">Documentation</a><a href="../examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="../limitations.html">Known limitations</a><a href="../licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="../licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="../assets/app.js?v=1.0.0"></script></body></html>

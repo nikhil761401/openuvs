@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenUVS | Reproducible evaluation for video summarization</title><meta name="description" content="OpenUVS scores the predictions your model already made on SumMe and TVSum with one documented protocol, and keeps a record of exactly how every number was produced.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="OpenUVS | Reproducible evaluation for video summarization"><meta property="og:description" content="OpenUVS scores the predictions your model already made on SumMe and TVSum with one documented protocol, and keeps a record of exactly how every number was produced."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="assets/style.css?v=1.0.0"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li><a href="documentation.html">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="guide/getting-started.html">Get started</a></li></ul></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<h1 class="rv">Reproducible evaluation for video summarization.</h1>
+<p class="lead rv" style="--d:.08s">Score the predictions your model already made on SumMe and TVSum with one documented protocol, and keep a record of exactly how every number was produced.</p>
+<div class="btns rv" style="--d:.16s"><a class="btn" href="guide/getting-started.html">Get started</a><a class="more" href="examples.html">See an example result</a></div>
+<p class="fine rv" style="--d:.2s">OpenUVS 1.0 &middot; Free and open source &middot; Python 3.9 or later</p>
+<div class="window rv" data-tabs>
+<div class="w-head"><div class="w-title">video_22<span>DSNet &middot; SumMe &middot; split 0</span></div>
+<div class="seg" role="tablist" aria-label="Result view"><button type="button" role="tab" id="hero-t1" aria-selected="true" aria-controls="hero-p1">Result</button><button type="button" role="tab" id="hero-t2" aria-selected="false" tabindex="-1" aria-controls="hero-p2">JSON</button></div></div>
+<div class="w-body">
+<div role="tabpanel" id="hero-p1" aria-labelledby="hero-t1">
+<div class="meters">
+<div class="meter"><b>0.4734</b><span>Your summary (S)<em>Match with the human reference</em></span><div class="bar-t"><i class="b1" style="--w:47.3%"></i></div></div>
+<div class="meter"><b>0.3742</b><span>Random baseline (F)<em>What a random summary scores</em></span><div class="bar-t"><i class="b2" style="--w:37.4%"></i></div></div>
+<div class="meter"><b>0.4625</b><span>Human bound (H)<em>How well people agree</em></span><div class="bar-t"><i class="b3" style="--w:46.2%"></i></div></div></div>
+<div class="ratios"><div class="ratio"><b>126.5<small>PoR</small></b><p>Above 100 means better than a random summary.</p></div><div class="ratio"><b>102.4<small>PoH</small></b><p>Compared with the human bound. 100 means equal.</p></div></div>
+<div class="facts"><span>Convention <b>max</b></span><span>Random trials <b>100</b></span><span>Example seed <b>31270001</b></span><span>Frames <b>5,178</b></span><span>Human summaries <b>15</b></span></div></div>
+<div role="tabpanel" id="hero-p2" aria-labelledby="hero-t2" hidden><pre class="w-code"><code>{
+  <span class="k">"F"</span>: <span class="n">0.37419848440343983</span>,
+  <span class="k">"H"</span>: <span class="n">0.46247478248467633</span>,
+  <span class="k">"PoH"</span>: <span class="n">102.36474987924178</span>,
+  <span class="k">"PoH_error"</span>: <span class="n">null</span>,
+  <span class="k">"PoR"</span>: <span class="n">126.51338102016496</span>,
+  <span class="k">"PoR_error"</span>: <span class="n">null</span>,
+  <span class="k">"S"</span>: <span class="n">0.4734111543450064</span>,
+  <span class="k">"algorithm1_seed"</span>: <span class="n">31270001</span>,
+  <span class="k">"dataset"</span>: <span class="s">"SumMe"</span>,
+  <span class="k">"eval_metric"</span>: <span class="s">"max"</span>,
+  <span class="k">"generated_at"</span>: <span class="s">"2026-12-11T09:49:45.995753+00:00"</span>,
+  <span class="k">"h5_file_sha256"</span>: <span class="s">"db3816d2504f322c1107fd5e4d8d612380b1f3ca9cb1e5ce06a113f6515ab278"</span>,
+  <span class="k">"method"</span>: <span class="s">"DSNet"</span>,
+  <span class="k">"module_version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="k">"n_annotators"</span>: <span class="n">15</span>,
+  <span class="k">"n_frames"</span>: <span class="n">5178</span>,
+  <span class="k">"n_segments"</span>: <span class="n">35</span>,
+  <span class="k">"n_trials"</span>: <span class="n">100</span>,
+  <span class="k">"partition_family"</span>: <span class="s">"DSNet"</span>,
+  <span class="k">"prediction_file"</span>: <span class="s">"/path/to/video_22_raw_pred.npz"</span>,
+  <span class="k">"prediction_file_sha256"</span>: <span class="s">"99689a54e031a2b38dae339fa5743b7e73e4dbd26240d9926ce5e69eec08188a"</span>,
+  <span class="k">"split_index"</span>: <span class="n">0</span>,
+  <span class="k">"video_id"</span>: <span class="s">"video_22"</span>
+}</code></pre><p class="w-note">The complete result file for this video, as stored in <a href="https://github.com/nikhil761401/openuvs/blob/main/examples/example_results/video_22_DSNet_SumMe_result.json" rel="noopener">examples/example_results</a>.</p></div>
+</div></div>
+</div></section>
+
+<section><div class="wrap"><div class="head"><span class="eyebrow">What it does</span><h2 class="rv" style="margin-top:.6rem">The same score can mean different things.</h2>
+<p class="lead rv">Two papers can both report an F-measure of 0.52 on SumMe and still have measured different things. OpenUVS applies one documented protocol and writes its choices next to the result, so a score can be checked and compared.</p></div>
+<div class="compare rv"><div class="paper"><div class="big">0.52</div><p class="who">Paper A</p><dl><dt>Splits</dt><dd>random, not shared</dd><dt>Compared with</dt><dd>the best human summary</dd><dt>Random baseline</dt><dd>none reported</dd><dt>Seed</dt><dd>not reported</dd></dl></div>
+<div class="paper"><div class="big">0.52</div><p class="who">Paper B</p><dl><dt>Splits</dt><dd>a different set</dd><dt>Compared with</dt><dd>the average human summary</dd><dt>Random baseline</dt><dd>unreported seed</dd><dt>Seed</dt><dd>not reported</dd></dl></div></div>
+<p class="muted rv" style="margin-top:1.2rem;font-size:.9rem">An illustration, not a claim about two specific papers.</p></div></section>
+
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">How it works</span><h2 class="rv" style="margin-top:.6rem">Three steps from predictions to a record.</h2></div>
+<div class="grid3">
+<div class="item rv"><span class="num">1</span><h3>Bring your predictions</h3><p>Run your model as you always do. OpenUVS does not train or run models. It reads the per-video importance scores you saved.</p></div>
+<div class="item rv" style="--d:.08s"><span class="num">2</span><h3>Score one video</h3><p>One command compares your summary with the human summaries and with a random baseline. You choose a seed, so the baseline can be repeated.</p></div>
+<div class="item rv" style="--d:.16s"><span class="num">3</span><h3>Keep the record</h3><p>You get five numbers and a record of the inputs: file fingerprints, the seed, the number of trials and the convention used.</p></div></div>
+<p style="margin-top:2.5rem"><a class="more" href="how-it-works.html">See the workflow in detail</a></p></div></section>
+
+<section><div class="wrap"><div class="head"><span class="eyebrow">Key capabilities</span><h2 class="rv" style="margin-top:.6rem">Built to be checked.</h2></div>
+<div class="grid2">
+<div class="item rv"><h3>Five clear numbers</h3><p>How well your summary matches people (S), what a random summary scores (F), how well people agree with each other (H), and your result relative to each (PoR and PoH). A zero denominator is reported as an error, never as a wrong number.</p></div>
+<div class="item rv" style="--d:.06s"><h3>Conventions made explicit</h3><p>SumMe is scored against the best-matching human summary and TVSum against the average. You can override this, and the override shows up in the result.</p></div>
+<div class="item rv"><h3>A record with every score</h3><p>Fingerprints of the exact files, the seed and the trial count travel with each result, so a number can be traced back to its inputs.</p></div>
+<div class="item rv" style="--d:.06s"><h3>Stops on bad input</h3><p>A wrong file name, a mismatched frame count or a missing key ends with a named error instead of a quietly wrong score.</p></div></div>
+<p class="muted rv" style="margin-top:2.5rem">Validated with prediction files from DSNet, CA-SUM and VASNet (XAI-SUM), on SumMe and TVSum. <a href="methods.html">See what is supported</a></p></div></section>
+
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Product demonstration</span><h2 class="rv" style="margin-top:.6rem">From files to a recorded result.</h2>
+<p class="lead rv">This is a real run on one SumMe video. Choose a step to see what goes in and what comes out.</p></div>
+<div class="demo rv" data-tabs>
+<div class="steps-nav" role="tablist" aria-label="Demonstration steps" aria-orientation="vertical">
+<button type="button" role="tab" id="d-t1" aria-selected="true" aria-controls="d-p1"><b>1. Your inputs</b><span>Two files and a seed.</span></button>
+<button type="button" role="tab" id="d-t2" aria-selected="false" tabindex="-1" aria-controls="d-p2"><b>2. One command</b><span>Score a single video.</span></button>
+<button type="button" role="tab" id="d-t3" aria-selected="false" tabindex="-1" aria-controls="d-p3"><b>3. The record</b><span>What is saved with the score.</span></button></div>
+<div>
+<div class="panel" role="tabpanel" id="d-p1" aria-labelledby="d-t1"><h3>What you provide</h3><ul class="files">
+<li><span class="ico">H5</span><strong>eccv16_dataset_summe_google_pool5.h5</strong><span class="d">The human reference summaries for SumMe. Bring your own copy; it is not included.</span></li>
+<li><span class="ico">NPZ</span><strong>video_22_raw_pred.npz</strong><span class="d">Your model's importance score for every frame of the video.</span></li>
+<li><span class="ico">SEED</span><strong>An integer seed</strong><span class="d">Makes the random baseline repeatable. You choose it; 31270001 is only an example.</span></li></ul></div>
+<div class="panel" role="tabpanel" id="d-p2" aria-labelledby="d-t2" hidden><h3>What you run</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code># 31270001 is an EXAMPLE seed, the one used in the validation run.
+# It is not a recommended or universal value. Choose your own seed
+# and record it with your results.
+EXAMPLE_SEED=31270001
+
+openuvs score \
+  --h5 /path/to/eccv16_dataset_summe_google_pool5.h5 \
+  --prediction /path/to/video_22_raw_pred.npz \
+  --method-schema DSNet \
+  --video-id video_22 \
+  --dataset SumMe \
+  --partition-family DSNet \
+  --split-index 0 \
+  --algorithm1-seed &quot;$EXAMPLE_SEED&quot; \
+  --output result.json</code></pre></div><p class="muted" style="font-size:.88rem;margin:.6rem 0 0">Replace the two file paths with your own. The seed shown is an example.</p></div>
+<div class="panel" role="tabpanel" id="d-p3" aria-labelledby="d-t3" hidden><h3>What is recorded with the score</h3><ul class="rec"><li><code>algorithm1_seed</code><div><em>31270001 (example)</em><span>The seed behind the random baseline.</span></div></li><li><code>n_trials</code><div><em>100</em><span>How many random summaries were averaged for F.</span></div></li><li><code>eval_metric</code><div><em>max (SumMe default)</em><span>How the score is compared with the human summaries.</span></div></li><li><code>h5_file_sha256</code><div><em>db3816d2504f322c1107...</em><span>A fingerprint of the exact reference file.</span></div></li><li><code>prediction_file_sha256</code><div><em>99689a54e031a2b38dae...</em><span>A fingerprint of the exact prediction file.</span></div></li><li><code>module_version / generated_at</code><div><em>1.0.0 / 2026-12-11</em><span>The software version and the time of the run.</span></div></li></ul></div></div></div>
+<p style="margin-top:2.5rem"><a class="more" href="metrics.html">Try the metrics explorer</a></p></div></section>
+
+<section><div class="wrap center"><div class="head c"><span class="eyebrow">Get started</span><h2 class="rv" style="margin-top:.6rem">Install it in a minute.</h2>
+<p class="lead rv">Install from source, then follow the guide to score your first video.</p></div>
+<div class="read mid rv" style="text-align:left"><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/nikhil761401/openuvs.git
+cd openuvs
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+openuvs --help</code></pre></div></div>
+<div class="btns rv" style="justify-content:center;margin-top:2.2rem"><a class="btn" href="guide/getting-started.html">Read the getting started guide</a><a class="more" href="https://github.com/nikhil761401/openuvs" rel="noopener">View on GitHub</a></div>
+<p class="muted" style="margin-top:1.4rem;font-size:.9rem">SumMe and TVSum data are not included. You bring your own copy.</p></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.0.0"></script></body></html>

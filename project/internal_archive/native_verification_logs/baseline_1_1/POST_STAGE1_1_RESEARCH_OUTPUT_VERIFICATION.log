@@ -1,0 +1,14 @@
+Stage 1.1 POST-implementation protected research output verification
+Generated: 2026-12-09T20:27:07Z
+Scope: Stage 8A-8F SHA-256 manifests under outputs/ (protected upstream research outputs, never touched by OpenUVS implementation work).
+
+outputs/stage8a_preflight: OK (8 entries, 0 mismatches)
+outputs/stage8b1_statistical_amendment: OK (8 entries, 0 mismatches)
+outputs/stage8b_por_poh: OK (9 entries, 0 mismatches)
+outputs/stage8c_inference_pilot: OK (74 entries, 0 mismatches)
+outputs/stage8d_experiment1: OK (386 entries, 0 mismatches)
+outputs/stage8e_strengthening: OK (156 entries, 0 mismatches)
+outputs/stage8f_manuscript: OK (28 entries, 0 mismatches)
+
+TOTAL ENTRIES VERIFIED: 669
+RESULT: 0 mismatches across all 7 manifests.

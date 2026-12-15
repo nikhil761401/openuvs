@@ -1,0 +1,2027 @@
+[
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_16",
+    "S": 0.3490669593852909,
+    "F": 0.33550475124581963,
+    "H": 0.41504289468263084
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_21",
+    "S": 0.16613868356212602,
+    "F": 0.25717609248132733,
+    "H": 0.5482393053683338
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_25",
+    "S": 0.7774086378737542,
+    "F": 0.4709085180243286,
+    "H": 0.5680614635952574
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_4",
+    "S": 0.4366812227074236,
+    "F": 0.4392174118322446,
+    "H": 0.5648234458220696
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_9",
+    "S": 0.525305410122164,
+    "F": 0.3539885244707669,
+    "H": 0.5205513728191486
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_15",
+    "S": 0.5508771929824562,
+    "F": 0.4831679968700226,
+    "H": 0.6380402299351164
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_18",
+    "S": 0.6746031746031745,
+    "F": 0.464101848705088,
+    "H": 0.4887936804981373
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_20",
+    "S": 0.4587315377932233,
+    "F": 0.4297298716583169,
+    "H": 0.5259020029605783
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_4",
+    "S": 0.5490628445424477,
+    "F": 0.435454475594106,
+    "H": 0.5648234458220696
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_7",
+    "S": 0.29574555968608013,
+    "F": 0.3048775782521028,
+    "H": 0.4539803436995034
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_10",
+    "S": 0.38616307800917754,
+    "F": 0.28605423897331705,
+    "H": 0.4833752528488368
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_13",
+    "S": 0.502145922746781,
+    "F": 0.3291487186639721,
+    "H": 0.5476117306906525
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_19",
+    "S": 0.6447876447876448,
+    "F": 0.46187002307662034,
+    "H": 0.7551105929310192
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_23",
+    "S": 0.6167400881057269,
+    "F": 0.6484138854575214,
+    "H": 0.6174077456498476
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_9",
+    "S": 0.4155495978552279,
+    "F": 0.3757885903852096,
+    "H": 0.5205513728191486
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_13",
+    "S": 0.502145922746781,
+    "F": 0.31709739039249785,
+    "H": 0.5476117306906525
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_14",
+    "S": 0.400593471810089,
+    "F": 0.35898887277727226,
+    "H": 0.4130216924245316
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_18",
+    "S": 0.6746031746031745,
+    "F": 0.43831867631674987,
+    "H": 0.4887936804981373
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_1",
+    "S": 0.5996978851963746,
+    "F": 0.4935457362883764,
+    "H": 0.5450801460363376
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_25",
+    "S": 0.5763440860215053,
+    "F": 0.4670389819200755,
+    "H": 0.5680614635952574
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_11",
+    "S": 0.6016597510373444,
+    "F": 0.5301860087861306,
+    "H": 0.6353092726568456
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_15",
+    "S": 0.5524926686217009,
+    "F": 0.4694203990924399,
+    "H": 0.6380402299351164
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_22",
+    "S": 0.42611190817790534,
+    "F": 0.3862455955391384,
+    "H": 0.46247478248467633
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_24",
+    "S": 0.3076923076923077,
+    "F": 0.3232838486223107,
+    "H": 0.6977979746831232
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_25",
+    "S": 0.7774086378737542,
+    "F": 0.5094462035338068,
+    "H": 0.5680614635952574
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_14",
+    "S": 0.5928149990356016,
+    "F": 0.44549540019269,
+    "H": 0.5137688681543947
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_22",
+    "S": 0.5954089305145568,
+    "F": 0.4761824244589474,
+    "H": 0.49582830746364437
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_31",
+    "S": 0.6692223496932226,
+    "F": 0.5564486860072457,
+    "H": 0.6367149641132369
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_34",
+    "S": 0.5612430567523811,
+    "F": 0.47006206215339996,
+    "H": 0.5177372972984169
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_38",
+    "S": 0.5195210940218141,
+    "F": 0.3794374221182095,
+    "H": 0.38307256709652193
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_43",
+    "S": 0.6544609273799268,
+    "F": 0.5128201164228472,
+    "H": 0.6108720634194874
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_45",
+    "S": 0.726913058487536,
+    "F": 0.41827526939809007,
+    "H": 0.6304051949919579
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_5",
+    "S": 0.7169275368540377,
+    "F": 0.5251129834926275,
+    "H": 0.5759715327767846
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_6",
+    "S": 0.6240578114660984,
+    "F": 0.4811977546412099,
+    "H": 0.5803383253838243
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_8",
+    "S": 0.5042238959589012,
+    "F": 0.3865852612720896,
+    "H": 0.43391449060034215
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_10",
+    "S": 0.4904857625289437,
+    "F": 0.36364712586913683,
+    "H": 0.38005982877956923
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_11",
+    "S": 0.6432176432011041,
+    "F": 0.49520761302145333,
+    "H": 0.6097201236978681
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_13",
+    "S": 0.44714811226487033,
+    "F": 0.3709821985512914,
+    "H": 0.4519411253014926
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_15",
+    "S": 0.6707923942994004,
+    "F": 0.49200724336337964,
+    "H": 0.6240535863852082
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_19",
+    "S": 0.5497605228127073,
+    "F": 0.511807554323319,
+    "H": 0.5805936375904622
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_24",
+    "S": 0.6151358729024332,
+    "F": 0.41192714590632545,
+    "H": 0.4860211617738729
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_33",
+    "S": 0.5896356090418418,
+    "F": 0.4271851164070996,
+    "H": 0.5573363596753583
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_44",
+    "S": 0.7138765905462091,
+    "F": 0.5054856609345475,
+    "H": 0.6264415306896342
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_45",
+    "S": 0.726913058487536,
+    "F": 0.43930968401902015,
+    "H": 0.6304051949919579
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_47",
+    "S": 0.5122852036961523,
+    "F": 0.4120726340439571,
+    "H": 0.47983496483623567
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_16",
+    "S": 0.6759112497710543,
+    "F": 0.46387565712981077,
+    "H": 0.5619593687961346
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_19",
+    "S": 0.5340786466486576,
+    "F": 0.4928817479301859,
+    "H": 0.5805936375904622
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_27",
+    "S": 0.4483931883175168,
+    "F": 0.36362520704948503,
+    "H": 0.4507786210019723
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_31",
+    "S": 0.6692223496932226,
+    "F": 0.5524779557671305,
+    "H": 0.6367149641132369
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_32",
+    "S": 0.673088511104464,
+    "F": 0.51119746690719,
+    "H": 0.5877994881227206
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_47",
+    "S": 0.5941222534574241,
+    "F": 0.40163279933577345,
+    "H": 0.47983496483623567
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_4",
+    "S": 0.6488237943212937,
+    "F": 0.4637679422378595,
+    "H": 0.557791880839626
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_50",
+    "S": 0.494305602497272,
+    "F": 0.4399959590942323,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_7",
+    "S": 0.6307076682907774,
+    "F": 0.47883931435666516,
+    "H": 0.5264629581786073
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_9",
+    "S": 0.6067399373718192,
+    "F": 0.4614163403375958,
+    "H": 0.5422180704018145
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_11",
+    "S": 0.6535026469571725,
+    "F": 0.4710967831030959,
+    "H": 0.6097201236978681
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_17",
+    "S": 0.6156992818522118,
+    "F": 0.5129152185712865,
+    "H": 0.5815592188380085
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_1",
+    "S": 0.6712678105767411,
+    "F": 0.5217295507331636,
+    "H": 0.6287256294042072
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_26",
+    "S": 0.5363653677948719,
+    "F": 0.4595763073871851,
+    "H": 0.524471440268772
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_30",
+    "S": 0.536067272608058,
+    "F": 0.4191622821041621,
+    "H": 0.4234353298906973
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_37",
+    "S": 0.46812050361183954,
+    "F": 0.34877033743054464,
+    "H": 0.38032736088476915
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_43",
+    "S": 0.6523142224826896,
+    "F": 0.5152403070698949,
+    "H": 0.6108720634194874
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_45",
+    "S": 0.726913058487536,
+    "F": 0.43454012811928244,
+    "H": 0.6304051949919579
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_4",
+    "S": 0.6488237943212937,
+    "F": 0.48628428623765374,
+    "H": 0.557791880839626
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_50",
+    "S": 0.5402858962639909,
+    "F": 0.4599808480854244,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_11",
+    "S": 0.6826502774374253,
+    "F": 0.48425040247231593,
+    "H": 0.6097201236978681
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_12",
+    "S": 0.654285620772893,
+    "F": 0.48791584940366595,
+    "H": 0.6233306568872066
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_15",
+    "S": 0.7524256872972892,
+    "F": 0.4992436390031523,
+    "H": 0.6240535863852082
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_16",
+    "S": 0.6720492109666414,
+    "F": 0.44984309640162157,
+    "H": 0.5619593687961346
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_1",
+    "S": 0.6712678105767411,
+    "F": 0.5245620433005782,
+    "H": 0.6287256294042072
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_36",
+    "S": 0.6454202869953367,
+    "F": 0.48855083651354947,
+    "H": 0.5534813729494462
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_42",
+    "S": 0.6957984355498972,
+    "F": 0.4508831997971638,
+    "H": 0.5687821747109003
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_50",
+    "S": 0.538648411327745,
+    "F": 0.45991171585590124,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_5",
+    "S": 0.5752032754933127,
+    "F": 0.5263490404844268,
+    "H": 0.5759715327767846
+  },
+  {
+    "method": "CA-SUM",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_6",
+    "S": 0.6335399660145162,
+    "F": 0.4729239960724987,
+    "H": 0.5803383253838243
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_11",
+    "S": 0.6016597510373444,
+    "F": 0.5172465921364178,
+    "H": 0.6353092726568456
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_1",
+    "S": 0.5996978851963746,
+    "F": 0.49689099675811493,
+    "H": 0.5450801460363376
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_22",
+    "S": 0.4734111543450064,
+    "F": 0.37419848440343983,
+    "H": 0.46247478248467633
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_6",
+    "S": 0.387575962187711,
+    "F": 0.26228901723409626,
+    "H": 0.5762473711975733
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_7",
+    "S": 0.30175964058405097,
+    "F": 0.31118125829642634,
+    "H": 0.4539803436995034
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_11",
+    "S": 0.6016597510373444,
+    "F": 0.530757080610107,
+    "H": 0.6353092726568456
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_17",
+    "S": 0.5813360530341662,
+    "F": 0.2957988707601895,
+    "H": 0.3959748939502922
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_20",
+    "S": 0.6171529619805481,
+    "F": 0.41533932715909566,
+    "H": 0.5259020029605783
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_22",
+    "S": 0.469119579500657,
+    "F": 0.38593829875909536,
+    "H": 0.46247478248467633
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_2",
+    "S": 0.33852691218130315,
+    "F": 0.2871241097260524,
+    "H": 0.47771017628553136
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_12",
+    "S": 0.4044943820224719,
+    "F": 0.24970786516853927,
+    "H": 0.7354630937303149
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_13",
+    "S": 0.502145922746781,
+    "F": 0.3125160932067453,
+    "H": 0.5476117306906525
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_17",
+    "S": 0.42981112812659517,
+    "F": 0.29858612805067536,
+    "H": 0.3959748939502922
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_1",
+    "S": 0.5996978851963746,
+    "F": 0.48126578600697706,
+    "H": 0.5450801460363376
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_25",
+    "S": 0.7774086378737542,
+    "F": 0.48856724166765203,
+    "H": 0.5680614635952574
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_13",
+    "S": 0.5026852846401718,
+    "F": 0.3269663120212186,
+    "H": 0.5476117306906525
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_16",
+    "S": 0.3490669593852909,
+    "F": 0.33542530607554233,
+    "H": 0.41504289468263084
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_1",
+    "S": 0.6495468277945619,
+    "F": 0.49313895026793647,
+    "H": 0.5450801460363376
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_25",
+    "S": 0.6887417218543046,
+    "F": 0.49685854057604417,
+    "H": 0.5680614635952574
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_9",
+    "S": 0.4220430107526882,
+    "F": 0.3664416823923124,
+    "H": 0.5205513728191486
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_17",
+    "S": 0.5837173579109063,
+    "F": 0.2903419821897258,
+    "H": 0.3959748939502922
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_21",
+    "S": 0.15632183908045977,
+    "F": 0.2598735794805139,
+    "H": 0.5482393053683338
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_22",
+    "S": 0.41081777205408887,
+    "F": 0.3840409346525483,
+    "H": 0.46247478248467633
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_24",
+    "S": 0.29838709677419356,
+    "F": 0.3248523363342341,
+    "H": 0.6977979746831232
+  },
+  {
+    "method": "DSNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_3",
+    "S": 0.8012358393408856,
+    "F": 0.42258586623577904,
+    "H": 0.43460558542826944
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_15",
+    "S": 0.7524256872972892,
+    "F": 0.48704834153790827,
+    "H": 0.6240535863852082
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_16",
+    "S": 0.6853890842037431,
+    "F": 0.4606046503020178,
+    "H": 0.5619593687961346
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_1",
+    "S": 0.6575503718899066,
+    "F": 0.5211417693296168,
+    "H": 0.6287256294042072
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_21",
+    "S": 0.5489118134892598,
+    "F": 0.41230861757730225,
+    "H": 0.506958101640476
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_31",
+    "S": 0.6692223496932226,
+    "F": 0.5586601620013903,
+    "H": 0.6367149641132369
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_33",
+    "S": 0.5905348246699761,
+    "F": 0.4348839549495608,
+    "H": 0.5573363596753583
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_34",
+    "S": 0.6236886342124773,
+    "F": 0.4999638135010818,
+    "H": 0.5177372972984169
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_35",
+    "S": 0.7330963557535968,
+    "F": 0.46892203239925534,
+    "H": 0.6293893903345413
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_38",
+    "S": 0.47596635413058425,
+    "F": 0.35132809584193736,
+    "H": 0.38307256709652193
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_43",
+    "S": 0.7104627097197409,
+    "F": 0.5297898441968614,
+    "H": 0.6108720634194874
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_10",
+    "S": 0.43490867158592766,
+    "F": 0.3723905845317004,
+    "H": 0.38005982877956923
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_11",
+    "S": 0.7441030116724258,
+    "F": 0.4919073871130243,
+    "H": 0.6097201236978681
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_15",
+    "S": 0.7524256872972892,
+    "F": 0.5031614791461291,
+    "H": 0.6240535863852082
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_16",
+    "S": 0.6327925537937855,
+    "F": 0.46970377794366874,
+    "H": 0.5619593687961346
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_19",
+    "S": 0.5200219097812211,
+    "F": 0.5062240952047651,
+    "H": 0.5805936375904622
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_1",
+    "S": 0.686734126315742,
+    "F": 0.5232316283561999,
+    "H": 0.6287256294042072
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_27",
+    "S": 0.49073918368765057,
+    "F": 0.3674807746937629,
+    "H": 0.4507786210019723
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_34",
+    "S": 0.5612430567523811,
+    "F": 0.4674412636913463,
+    "H": 0.5177372972984169
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_37",
+    "S": 0.5180014931801924,
+    "F": 0.3425527607377006,
+    "H": 0.38032736088476915
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_50",
+    "S": 0.5058974400038212,
+    "F": 0.44550511125809245,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_16",
+    "S": 0.6853890842037431,
+    "F": 0.469991262831616,
+    "H": 0.5619593687961346
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_18",
+    "S": 0.7258457949150954,
+    "F": 0.585120491759825,
+    "H": 0.6589935823218376
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_1",
+    "S": 0.6919466424313017,
+    "F": 0.5302811411485427,
+    "H": 0.6287256294042072
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_23",
+    "S": 0.5398491438464156,
+    "F": 0.4395397054094794,
+    "H": 0.4742066110984978
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_24",
+    "S": 0.5851055623586203,
+    "F": 0.4025007566086491,
+    "H": 0.4860211617738729
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_26",
+    "S": 0.49503559032325406,
+    "F": 0.4627594541228555,
+    "H": 0.524471440268772
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_36",
+    "S": 0.6196118957407634,
+    "F": 0.47779610754575397,
+    "H": 0.5534813729494462
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_41",
+    "S": 0.8407073300873915,
+    "F": 0.6831018507091163,
+    "H": 0.7847441129631576
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_43",
+    "S": 0.6802234002023164,
+    "F": 0.5100450297802204,
+    "H": 0.6108720634194874
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_50",
+    "S": 0.540263916258997,
+    "F": 0.43880307525417833,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_11",
+    "S": 0.7441030116724258,
+    "F": 0.48020746691194555,
+    "H": 0.6097201236978681
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_18",
+    "S": 0.7258457949150954,
+    "F": 0.5834248485903917,
+    "H": 0.6589935823218376
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_19",
+    "S": 0.4941471712786815,
+    "F": 0.5049953716028014,
+    "H": 0.5805936375904622
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_20",
+    "S": 0.6089267709301518,
+    "F": 0.5057816253594433,
+    "H": 0.5683098202114072
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_26",
+    "S": 0.49503559032325406,
+    "F": 0.4570197578349206,
+    "H": 0.524471440268772
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_29",
+    "S": 0.5433494201486104,
+    "F": 0.41519486139676864,
+    "H": 0.5057389532413002
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_40",
+    "S": 0.5633053005838644,
+    "F": 0.4283758654851415,
+    "H": 0.45589902071051985
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_42",
+    "S": 0.6656848344701075,
+    "F": 0.45250905645845907,
+    "H": 0.5687821747109003
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_44",
+    "S": 0.7138765905462091,
+    "F": 0.5024283665578593,
+    "H": 0.6264415306896342
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_46",
+    "S": 0.537494437020998,
+    "F": 0.4532900416348627,
+    "H": 0.5092480501271544
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_15",
+    "S": 0.7524256872972892,
+    "F": 0.5060645479468927,
+    "H": 0.6240535863852082
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_16",
+    "S": 0.6338809004814884,
+    "F": 0.4587611367122611,
+    "H": 0.5619593687961346
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_17",
+    "S": 0.6347438396398851,
+    "F": 0.5138953681644588,
+    "H": 0.5815592188380085
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_22",
+    "S": 0.5992393242772823,
+    "F": 0.4831111721403623,
+    "H": 0.49582830746364437
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_28",
+    "S": 0.5729322549673095,
+    "F": 0.42032857396478923,
+    "H": 0.5644753910758545
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_35",
+    "S": 0.5839189011227905,
+    "F": 0.4804895905205828,
+    "H": 0.6293893903345413
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_41",
+    "S": 0.8407073300873915,
+    "F": 0.6902919282739093,
+    "H": 0.7847441129631576
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_44",
+    "S": 0.6473068320539211,
+    "F": 0.5182579855223226,
+    "H": 0.6264415306896342
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_48",
+    "S": 0.4193804560845352,
+    "F": 0.3523694940938726,
+    "H": 0.37229255044806414
+  },
+  {
+    "method": "DSNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_50",
+    "S": 0.549619285922372,
+    "F": 0.44114055361397697,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_16",
+    "S": 0.3723986856516977,
+    "F": 0.33550475124581963,
+    "H": 0.41504289468263084
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_21",
+    "S": 0.2370299857210852,
+    "F": 0.25717609248132733,
+    "H": 0.5482393053683338
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_25",
+    "S": 0.5526881720430107,
+    "F": 0.4709085180243286,
+    "H": 0.5680614635952574
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_4",
+    "S": 0.5436681222707423,
+    "F": 0.4392174118322446,
+    "H": 0.5648234458220696
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "0",
+    "video_id": "video_9",
+    "S": 0.5514157973174367,
+    "F": 0.3539885244707669,
+    "H": 0.5205513728191486
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_15",
+    "S": 0.6053097345132743,
+    "F": 0.4831679968700226,
+    "H": 0.6380402299351164
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_18",
+    "S": 0.6156299840510367,
+    "F": 0.464101848705088,
+    "H": 0.4887936804981373
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_20",
+    "S": 0.5736704446381867,
+    "F": 0.4297298716583169,
+    "H": 0.5259020029605783
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_4",
+    "S": 0.5436681222707423,
+    "F": 0.435454475594106,
+    "H": 0.5648234458220696
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "1",
+    "video_id": "video_7",
+    "S": 0.4119106699751861,
+    "F": 0.3048775782521028,
+    "H": 0.4539803436995034
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_10",
+    "S": 0.3167196889360198,
+    "F": 0.28605423897331705,
+    "H": 0.4833752528488368
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_13",
+    "S": 0.22943722943722944,
+    "F": 0.3291487186639721,
+    "H": 0.5476117306906525
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_19",
+    "S": 0.5020746887966805,
+    "F": 0.46187002307662034,
+    "H": 0.7551105929310192
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_23",
+    "S": 0.6666666666666667,
+    "F": 0.6484138854575214,
+    "H": 0.6174077456498476
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "2",
+    "video_id": "video_9",
+    "S": 0.5929919137466307,
+    "F": 0.3757885903852096,
+    "H": 0.5205513728191486
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_13",
+    "S": 0.29059829059829057,
+    "F": 0.31709739039249785,
+    "H": 0.5476117306906525
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_14",
+    "S": 0.400593471810089,
+    "F": 0.35898887277727226,
+    "H": 0.4130216924245316
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_18",
+    "S": 0.6156299840510367,
+    "F": 0.43831867631674987,
+    "H": 0.4887936804981373
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_1",
+    "S": 0.5996978851963746,
+    "F": 0.4935457362883764,
+    "H": 0.5450801460363376
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "3",
+    "video_id": "video_25",
+    "S": 0.5526881720430107,
+    "F": 0.4670389819200755,
+    "H": 0.5680614635952574
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_11",
+    "S": 0.6016597510373444,
+    "F": 0.5301860087861306,
+    "H": 0.6353092726568456
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_15",
+    "S": 0.5508771929824562,
+    "F": 0.4694203990924399,
+    "H": 0.6380402299351164
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_22",
+    "S": 0.5791855203619909,
+    "F": 0.3862455955391384,
+    "H": 0.46247478248467633
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_24",
+    "S": 0.4623955431754875,
+    "F": 0.3232838486223107,
+    "H": 0.6977979746831232
+  },
+  {
+    "method": "VASNet",
+    "dataset": "SumMe",
+    "split_index": "4",
+    "video_id": "video_25",
+    "S": 0.5526881720430107,
+    "F": 0.5094462035338068,
+    "H": 0.5680614635952574
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_14",
+    "S": 0.5661055203524554,
+    "F": 0.44549540019269,
+    "H": 0.5137688681543947
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_22",
+    "S": 0.5954089305145568,
+    "F": 0.4761824244589474,
+    "H": 0.49582830746364437
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_31",
+    "S": 0.7159873790817443,
+    "F": 0.5564486860072457,
+    "H": 0.6367149641132369
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_34",
+    "S": 0.59290019097386,
+    "F": 0.47006206215339996,
+    "H": 0.5177372972984169
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_38",
+    "S": 0.4118108515204493,
+    "F": 0.3794374221182095,
+    "H": 0.38307256709652193
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_43",
+    "S": 0.6782164435616942,
+    "F": 0.5128201164228472,
+    "H": 0.6108720634194874
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_45",
+    "S": 0.726913058487536,
+    "F": 0.41827526939809007,
+    "H": 0.6304051949919579
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_5",
+    "S": 0.7169275368540377,
+    "F": 0.5251129834926275,
+    "H": 0.5759715327767846
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_6",
+    "S": 0.5882868016900678,
+    "F": 0.4811977546412099,
+    "H": 0.5803383253838243
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "0",
+    "video_id": "video_8",
+    "S": 0.514260590110801,
+    "F": 0.3865852612720896,
+    "H": 0.43391449060034215
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_10",
+    "S": 0.48885723575592027,
+    "F": 0.36364712586913683,
+    "H": 0.38005982877956923
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_11",
+    "S": 0.7284271774705302,
+    "F": 0.49520761302145333,
+    "H": 0.6097201236978681
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_13",
+    "S": 0.35308835383405807,
+    "F": 0.3709821985512914,
+    "H": 0.4519411253014926
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_15",
+    "S": 0.7524256872972892,
+    "F": 0.49200724336337964,
+    "H": 0.6240535863852082
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_19",
+    "S": 0.5200219097812211,
+    "F": 0.511807554323319,
+    "H": 0.5805936375904622
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_24",
+    "S": 0.6235186082874313,
+    "F": 0.41192714590632545,
+    "H": 0.4860211617738729
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_33",
+    "S": 0.6230595132951983,
+    "F": 0.4271851164070996,
+    "H": 0.5573363596753583
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_44",
+    "S": 0.7138765905462091,
+    "F": 0.5054856609345475,
+    "H": 0.6264415306896342
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_45",
+    "S": 0.726913058487536,
+    "F": 0.43930968401902015,
+    "H": 0.6304051949919579
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "1",
+    "video_id": "video_47",
+    "S": 0.5860891516707412,
+    "F": 0.4120726340439571,
+    "H": 0.47983496483623567
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_16",
+    "S": 0.6540229052265085,
+    "F": 0.46387565712981077,
+    "H": 0.5619593687961346
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_19",
+    "S": 0.5373254933648012,
+    "F": 0.4928817479301859,
+    "H": 0.5805936375904622
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_27",
+    "S": 0.5612734309126972,
+    "F": 0.36362520704948503,
+    "H": 0.4507786210019723
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_31",
+    "S": 0.6686627139427408,
+    "F": 0.5524779557671305,
+    "H": 0.6367149641132369
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_32",
+    "S": 0.6107339149364828,
+    "F": 0.51119746690719,
+    "H": 0.5877994881227206
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_47",
+    "S": 0.5627797960441515,
+    "F": 0.40163279933577345,
+    "H": 0.47983496483623567
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_4",
+    "S": 0.6618466358837447,
+    "F": 0.4637679422378595,
+    "H": 0.557791880839626
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_50",
+    "S": 0.581586689744148,
+    "F": 0.4399959590942323,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_7",
+    "S": 0.6307076682907774,
+    "F": 0.47883931435666516,
+    "H": 0.5264629581786073
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "2",
+    "video_id": "video_9",
+    "S": 0.5710353050933368,
+    "F": 0.4614163403375958,
+    "H": 0.5422180704018145
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_11",
+    "S": 0.7441030116724258,
+    "F": 0.4710967831030959,
+    "H": 0.6097201236978681
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_17",
+    "S": 0.6769306297951024,
+    "F": 0.5129152185712865,
+    "H": 0.5815592188380085
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_1",
+    "S": 0.6895077071385781,
+    "F": 0.5217295507331636,
+    "H": 0.6287256294042072
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_26",
+    "S": 0.617415548836509,
+    "F": 0.4595763073871851,
+    "H": 0.524471440268772
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_30",
+    "S": 0.5103378704121413,
+    "F": 0.4191622821041621,
+    "H": 0.4234353298906973
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_37",
+    "S": 0.4760105029933978,
+    "F": 0.34877033743054464,
+    "H": 0.38032736088476915
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_43",
+    "S": 0.6905530951181864,
+    "F": 0.5152403070698949,
+    "H": 0.6108720634194874
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_45",
+    "S": 0.726913058487536,
+    "F": 0.43454012811928244,
+    "H": 0.6304051949919579
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_4",
+    "S": 0.6618466358837447,
+    "F": 0.48628428623765374,
+    "H": 0.557791880839626
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "3",
+    "video_id": "video_50",
+    "S": 0.5315092019856021,
+    "F": 0.4599808480854244,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_11",
+    "S": 0.7441030116724258,
+    "F": 0.48425040247231593,
+    "H": 0.6097201236978681
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_12",
+    "S": 0.6901617060261515,
+    "F": 0.48791584940366595,
+    "H": 0.6233306568872066
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_15",
+    "S": 0.7524256872972892,
+    "F": 0.4992436390031523,
+    "H": 0.6240535863852082
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_16",
+    "S": 0.6451769287981157,
+    "F": 0.44984309640162157,
+    "H": 0.5619593687961346
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_1",
+    "S": 0.6895077071385781,
+    "F": 0.5245620433005782,
+    "H": 0.6287256294042072
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_36",
+    "S": 0.6525789083584598,
+    "F": 0.48855083651354947,
+    "H": 0.5534813729494462
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_42",
+    "S": 0.5819989929750656,
+    "F": 0.4508831997971638,
+    "H": 0.5687821747109003
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_50",
+    "S": 0.5851907482793316,
+    "F": 0.45991171585590124,
+    "H": 0.5011598468556449
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_5",
+    "S": 0.7169275368540377,
+    "F": 0.5263490404844268,
+    "H": 0.5759715327767846
+  },
+  {
+    "method": "VASNet",
+    "dataset": "TVSum",
+    "split_index": "4",
+    "video_id": "video_6",
+    "S": 0.5882868016900678,
+    "F": 0.4729239960724987,
+    "H": 0.5803383253838243
+  }
+]

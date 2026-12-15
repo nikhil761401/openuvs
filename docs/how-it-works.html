@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How It Works | OpenUVS</title><meta name="description" content="The six-step OpenUVS workflow, quickstart, and input format guide.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/how-it-works.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="How It Works | OpenUVS"><meta property="og:description" content="The six-step OpenUVS workflow, quickstart, and input format guide."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/how-it-works.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="assets/style.css?v=1.0.0"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd active" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html" aria-current="page">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li><a href="documentation.html">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="guide/getting-started.html">Get started</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>How it works</h1><p class="lead">OpenUVS evaluates predictions you already have. It does not train or run models.</p></div>
+<section class="tight"><div class="wrap"><div class="read"><h2 style="margin-bottom:1.4rem">The workflow</h2><ol class="steps"><li><h3>Run your model</h3><p>Outside OpenUVS, with your own code and checkpoints.</p></li><li><h3>Save predictions</h3><p>Per-video importance scores in a supported file layout.</p></li><li><h3>Get the reference data</h3><p>SumMe or TVSum in the <code>eccv16_dataset_*_google_pool5.h5</code> format. It is not bundled.</p></li><li><h3>Score</h3><p><code>openuvs score</code> evaluates one video at a time and needs a seed.</p></li><li><h3>Read the result</h3><p>S, F, H, PoR and PoH, plus the recorded provenance, in a JSON file.</p></li><li><h3>Audit</h3><p><code>openuvs audit</code> checks the provenance record of a whole run.</p></li></ol></div></div></section>
+<section class="alt" id="quickstart"><div class="wrap"><div class="read prose"><h2>Quickstart</h2>
+<p>Requires Python 3.9 or later. Installing pulls in <code>numpy</code> and <code>h5py</code>.</p>
+<div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/nikhil761401/openuvs.git
+cd openuvs
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+python3 -c &quot;import openuvs; print(openuvs.__version__)&quot;
+openuvs --help</code></pre></div>
+<p>Then score one video. Replace the two paths with your own files.</p><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code># 31270001 is an EXAMPLE seed, the one used in the validation run.
+# It is not a recommended or universal value. Choose your own seed
+# and record it with your results.
+EXAMPLE_SEED=31270001
+
+openuvs score \
+  --h5 /path/to/eccv16_dataset_summe_google_pool5.h5 \
+  --prediction /path/to/video_22_raw_pred.npz \
+  --method-schema DSNet \
+  --video-id video_22 \
+  --dataset SumMe \
+  --partition-family DSNet \
+  --split-index 0 \
+  --algorithm1-seed &quot;$EXAMPLE_SEED&quot; \
+  --output result.json</code></pre></div><div class="note"><p><strong>Example seed only.</strong> <code>31270001</code> is the seed used for the illustrated validation run. It is not a recommended or universal value. Choose your own seed for your experiments and record it with your results: the seed determines the random trials behind F, so a different seed can change F and therefore PoR.</p></div>
+<div class="note"><p>There are no dataset download links here on purpose. OpenUVS does not bundle SumMe or TVSum. You are responsible for obtaining your own copy and checking that you may use it for your purpose.</p></div></div></div></section>
+<section class="tight"><div class="wrap"><div class="read prose"><h2>Input formats</h2>
+<div class="tablewrap"><table><thead><tr><th>Schema</th><th>File name</th><th>Contents</th></tr></thead><tbody>
+<tr><td><code>DSNet</code></td><td><code>{video_id}_raw_pred.npz</code></td><td>An archive with the key <code>derived_frame_importance_scores</code>: one number per frame</td></tr>
+<tr><td><code>CA-SUM</code></td><td><code>{video_id}_importance_scores.npy</code></td><td>A 1-D array, one number per frame</td></tr>
+<tr><td><code>VASNet-XAI-SUM</code></td><td><code>{video_id}_importance_scores.npy</code></td><td>A 1-D array, one number per frame</td></tr></tbody></table></div>
+<p>The reference file is the dataset HDF5 file. OpenUVS checks the required per-video keys and stops with a named error if one is missing. More detail is in the <a href="guide/input-formats.html">input formats guide</a>.</p>
+<h2>Troubleshooting</h2>
+<details><summary>"one of the arguments --algorithm1-seed --seed-registry is required"</summary><p>Supply exactly one of <code>--algorithm1-seed INT</code> or <code>--seed-registry PATH</code>. The seed is never defaulted, and the value in the quickstart is only an example.</p></details>
+<details><summary>"PredictionFormatError: HDF5 file not found"</summary><p>The path given to <code>--h5</code> does not exist.</p></details>
+<details><summary>A file name mismatch error</summary><p>The prediction file name must match the schema and the video ID, for example <code>video_22_raw_pred.npz</code> for DSNet.</p></details>
+<details><summary>"Incompatible score and dataset dimensions"</summary><p>The frame count of the prediction does not match the HDF5 file. This most often happens when a SumMe prediction is scored against the TVSum file.</p></details>
+<details><summary>Can I score many videos in one command?</summary><p>Not yet. You can script it; see <a href="https://github.com/nikhil761401/openuvs/blob/main/project/scripts/phase4_validation_sweep.py" rel="noopener">phase4_validation_sweep.py</a> for an example.</p></details>
+<details><summary>Is there a web version?</summary><p>No. This site is static documentation. All evaluation runs locally on the command line.</p></details>
+<p><a class="more" href="guide/faq.html">More answers in the FAQ</a></p></div></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.0.0"></script></body></html>

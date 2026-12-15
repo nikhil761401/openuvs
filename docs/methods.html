@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supported Methods | OpenUVS</title><meta name="description" content="The prediction schemas and datasets that OpenUVS validates.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/methods.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Supported Methods | OpenUVS"><meta property="og:description" content="The prediction schemas and datasets that OpenUVS validates."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/methods.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="assets/style.css?v=1.0.0"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd active" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html" aria-current="page">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li><a href="documentation.html">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="guide/getting-started.html">Get started</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>Supported methods</h1><p class="lead">Three prediction file layouts and two datasets have been validated. Nothing else is claimed.</p></div>
+<section class="tight"><div class="wrap"><div class="read prose">
+<div class="tablewrap"><table><thead><tr><th>Schema</th><th>Prediction file</th><th>Status</th></tr></thead><tbody>
+<tr><td>DSNet</td><td><code>{video_id}_raw_pred.npz</code></td><td><span class="tag ok">validated</span></td></tr>
+<tr><td>CA-SUM</td><td><code>{video_id}_importance_scores.npy</code></td><td><span class="tag ok">validated</span></td></tr>
+<tr><td>VASNet (XAI-SUM output convention)</td><td><code>{video_id}_importance_scores.npy</code></td><td><span class="tag ok">validated</span></td></tr></tbody></table></div>
+<h2>Datasets</h2><p>SumMe and TVSum, in the <code>eccv16_dataset_*_google_pool5.h5</code> HDF5 format. No other dataset format has been validated. The datasets are not bundled with OpenUVS.</p>
+<div class="note"><p><strong>What "supported" means.</strong> These are layouts for the shape of a prediction file, not copies of each method's code. OpenUVS does not train, run or load checkpoints. "Supported" means the packaged command reproduced the authors' earlier pipeline for these combinations. It does not mean OpenUVS works for other methods whose output only resembles these shapes.</p></div>
+<p>To adapt your own output, see <a href="guide/extending-openuvs.html">Extending OpenUVS</a>.</p></div></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.0.0"></script></body></html>

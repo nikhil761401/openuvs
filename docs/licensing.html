@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Licensing and provenance | OpenUVS</title><meta name="description" content="What is MIT, what is not yet resolved, and what that means before commercial use or redistribution of OpenUVS.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/licensing.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Licensing and provenance | OpenUVS"><meta property="og:description" content="What is MIT, what is not yet resolved, and what that means before commercial use or redistribution of OpenUVS."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/licensing.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="assets/style.css?v=1.0.0"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-128.png" width="28" height="28" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links">
+<li class="has"><button class="dd" type="button" aria-expanded="false" aria-haspopup="true">Product<i class="chev"></i></button><ul class="menu"><li><a href="how-it-works.html">How it works<small>From predictions to a recorded score</small></a></li><li><a href="why.html">Why OpenUVS<small>Why scores are hard to compare</small></a></li><li><a href="protocol.html">Evaluation protocol<small>The conventions OpenUVS applies</small></a></li><li><a href="metrics.html">Metrics<small>S, F, H, PoR and PoH explained</small></a></li><li><a href="methods.html">Supported methods<small>What has been validated</small></a></li><li><a href="reproducibility.html">Reproducibility<small>What is recorded and audited</small></a></li><li><a href="examples.html">Examples<small>A real result, start to finish</small></a></li></ul></li>
+<li><a href="documentation.html">Documentation</a></li>
+<li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li>
+<li class="cta"><a class="cta-nav" href="guide/getting-started.html">Get started</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>Licensing and provenance</h1><p class="lead">What is MIT, what is not yet resolved, and what that means for you.</p></div>
+<section class="tight"><div class="wrap"><div class="read prose">
+<div class="note warn"><p><strong>Status: review in progress, not complete.</strong> The MIT licence covers OpenUVS's own original code. It does not by itself establish redistribution rights over logic ported from elsewhere. This page is not legal advice.</p></div>
+<h2>What is known</h2>
+<ul><li>The repository's own original code is released under the <a href="https://github.com/nikhil761401/openuvs/blob/main/LICENSE" rel="noopener">MIT licence</a>.</li>
+<li>Some logic was ported from the authors' earlier research pipeline: prediction normalization, F1 scoring (S and F), PoR and PoH computation, and the nested bootstrap.</li>
+<li>Parts of that scoring path (prediction upsampling, segment scoring and keyshot summary construction) are documented in the authors' own script as replications of DSNet's <code>vsumm_helper.py</code>. DSNet is MIT licensed (copyright 2020 Jiahao Li), and its notice is reproduced in THIRD_PARTY_NOTICES.md.</li>
+<li>No derivation from CA-SUM, XAI-SUM or VASNet code has been found, but the origin of the remaining ported code is not fully confirmed. The maintainers make no claim beyond that.</li></ul>
+<h2>Upstream licences observed</h2>
+<p>These were read from the LICENSE files of local copies of each upstream repository. They state what those licences say. They do not say that OpenUVS contains or derives from that code.</p>
+<div class="tablewrap"><table><thead><tr><th>Upstream project</th><th>Licence found</th></tr></thead><tbody>
+<tr><td>DSNet</td><td>MIT, copyright 2020 Jiahao Li</td></tr>
+<tr><td>VASNet</td><td>MIT, copyright 2018 Jiri Fajtl</td></tr>
+<tr><td>CA-SUM</td><td>CERTH-ITI licence: academic, non-commercial use only; redistribution conditions include retaining the copyright notice</td></tr>
+<tr><td>XAI-SUM</td><td>CERTH-ITI licence: academic, non-commercial use only; redistribution conditions include retaining the copyright notice</td></tr>
+<tr><td>DSNet src/kts (KTS)</td><td>Separate LEAR licence; DSNet's MIT licence does not automatically apply to it. OpenUVS neither bundles nor uses it.</td></tr></tbody></table></div>
+<p>This repository bundles no code, pretrained weights or datasets from these projects. The CA-SUM and XAI-SUM terms do not permit commercial use, and nothing here implies that it is permitted. The full licence texts, required notices and open items are in <a href="https://github.com/nikhil761401/openuvs/blob/main/project/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+<p>If any ported component turns out to adapt code from a non-commercial upstream, that component could not be offered under MIT terms without the upstream holder's permission. That has not been established either way.</p>
+<h2>What this means in practice</h2>
+<dl class="defs"><div><dt>Commercial use or redistribution</dt><dd>Do not rely on the MIT licence alone. Wait until the provenance question is resolved, or take your own legal advice, before using OpenUVS commercially or redistributing it or modified copies.</dd></div>
+<div><dt>Academic research use</dt><dd>The maintainers have made no determination either way. If you need certainty for a publication or a funded project, ask your institution.</dd></div>
+<div><dt>Datasets</dt><dd>SumMe and TVSum are not bundled and this repository states no dataset licence. Obtain them from their authors (Gygli et al., ECCV 2014; Song et al., CVPR 2015) and check the terms that apply to you.</dd></div></dl>
+<h2>How to help close this</h2>
+<p>If you can identify the original source of the ported logic, with its licence, please open an <a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">issue</a> or pull request that references <a href="https://github.com/nikhil761401/openuvs/blob/main/project/THIRD_PARTY_NOTICES.md" rel="noopener">THIRD_PARTY_NOTICES.md</a>, which holds the full list of open items.</p></div></div></section></main>
+<footer class="site"><div class="wrap"><div class="top"><a href="documentation.html">Documentation</a><a href="examples.html">Examples</a><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a><a href="limitations.html">Known limitations</a><a href="licensing.html">Licensing and provenance</a></div>
+<p>OpenUVS version 1.0.0. The original code is released under the MIT licence. Some ported evaluation logic has an upstream provenance that is not fully traced; see <a href="licensing.html">Licensing and provenance</a>.</p>
+<p>SumMe and TVSum are not bundled with OpenUVS.</p></div></footer><script src="assets/app.js?v=1.0.0"></script></body></html>

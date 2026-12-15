@@ -1,0 +1,65 @@
+# Changelog
+
+All notable public-release changes to OpenUVS. This is a concise,
+user-facing history. For the detailed module-by-module development
+record (including native-verification transcripts at each stage), see
+[`IMPLEMENTATION_CHANGELOG.md`](internal_archive/stage_reports/IMPLEMENTATION_CHANGELOG.md).
+
+## [1.0.0] - 2026-12-15
+
+First complete release. The version number moves from 0.5.0 to 1.0.0; the
+evaluation logic, the metric formulas and the validated prediction schemas
+are unchanged from 0.5.0.
+
+- Expanded `THIRD_PARTY_NOTICES.md`: component-wise attribution, the full
+  upstream licence texts (DSNet, VASNet, CA-SUM, XAI-SUM, KTS notice), required
+  notices and the open provenance items. Documentation only.
+- Tidied the repository root: maintainer material moved into `project/`,
+  templates into `examples/templates/`, and `CONTRIBUTING.md` and
+  `SECURITY.md` into `.github/`. No code changed.
+- Redesigned the project website: a compact navigation, a rewritten
+  homepage, readable in-site documentation pages rendered from `docs/*.md`,
+  and dedicated Licensing and provenance and Known limitations pages.
+- Metrics Explorer now rejects values outside 0 to 1 and shows no result for
+  invalid input.
+- Clarified licence and provenance wording (README, `THIRD_PARTY_NOTICES.md`,
+  `CITATION.cff`) and removed the peer-review claim from the citation text.
+- Documentation now states that `proportion` is shown in the printed summary
+  and is not a field of the result JSON.
+- Marked `31270001` as an example seed in the documentation and example
+  command.
+
+## [0.5.0] - 2026-12-11
+
+Public-release cleanup pass:
+
+- Rewrote `README.md` to describe the current package (previously opened
+  with an outdated "4 of 7 modules implemented" status from an early
+  development stage).
+- Fixed the stale `src/openuvs/__init__.py` module docstring (previously
+  described Protocol Configuration and Sensitivity Analysis as
+  design-only, and Human-Reference/Random-Baseline as unimplemented,
+  though all four had since been implemented).
+- Regenerated `IMPLEMENTATION_MANIFEST.json` from the actual public
+  repository tree (it previously reflected an earlier, private
+  development snapshot and both omitted and included files that didn't
+  match the released tree).
+- Added `CITATION.cff`, `CONTRIBUTING.md`, `SECURITY.md`,
+  `THIRD_PARTY_NOTICES.md` (disclosure of ported evaluation logic;
+  upstream-license review still open), and this file.
+- Added a GitHub Actions CI workflow (`.github/workflows/ci.yml`):
+  install, test suite, import smoke test, CLI `--help` check, across a
+  small Python version matrix.
+- Corrected website (`docs/index.html`) wording: the evaluation protocol
+  has documented defaults plus explicit, recorded configuration
+  overrides (not an unconditionally "frozen" protocol); added a
+  validation-methodology/scope note; clarified the 225-video count
+  (25 SumMe + 50 TVSum videos, each scored once per method, 3 methods).
+- Removed a duplicate `h5py` declaration from `pyproject.toml`'s `test`
+  extra (already a runtime dependency).
+
+## [0.4.0] - development
+
+Module 4 (Metric Engine) integration and the `score` CLI command; see
+`IMPLEMENTATION_CHANGELOG.md` for the full history through this point,
+including Modules 1-3, 5, 6, and the Phase 2/Phase 4 validation work.
