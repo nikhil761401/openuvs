@@ -18,9 +18,9 @@
 <main id="main">
 <section class="hero"><div class="wrap">
 <h1 class="rv">Reproducible evaluation for video summarization.</h1>
-<p class="lead rv" style="--d:.08s">Score the predictions your model already made on SumMe and TVSum with one documented protocol, and keep a record of exactly how every number was produced.</p>
-<div class="btns rv" style="--d:.16s"><a class="btn" href="guide/getting-started.html">Get started</a><a class="more" href="examples.html">See an example result</a></div>
-<p class="fine rv" style="--d:.2s">OpenUVS 1.0 &middot; Free and open source &middot; Python 3.9 or later</p>
+<p class="lead rv" style="--d:.08s">Score the predictions your model already made on SumMe and TVSum with one documented protocol, and keep a record of exactly how every number was produced. Version 1.1 adds registries for models and protocols, whole-set evaluation and comparability reports.</p>
+<div class="btns rv" style="--d:.16s"><a class="btn" href="guide/getting-started.html">Get started</a><a class="more" href="ecosystem.html">What is new in 1.1</a></div>
+<p class="fine rv" style="--d:.2s">OpenUVS 1.1 &middot; Free and open source &middot; Python 3.9 or later</p>
 <div class="window rv" data-tabs>
 <div class="w-head"><div class="w-title">video_22<span>DSNet &middot; SumMe &middot; split 0</span></div>
 <div class="seg" role="tablist" aria-label="Result view"><button type="button" role="tab" id="hero-t1" aria-selected="true" aria-controls="hero-p1">Result</button><button type="button" role="tab" id="hero-t2" aria-selected="false" tabindex="-1" aria-controls="hero-p2">JSON</button></div></div>
@@ -66,11 +66,11 @@
 <div class="paper"><div class="big">0.52</div><p class="who">Paper B</p><dl><dt>Splits</dt><dd>a different set</dd><dt>Compared with</dt><dd>the average human summary</dd><dt>Random baseline</dt><dd>unreported seed</dd><dt>Seed</dt><dd>not reported</dd></dl></div></div>
 <p class="muted rv" style="margin-top:1.2rem;font-size:.9rem">An illustration, not a claim about two specific papers.</p></div></section>
 
-<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">How it works</span><h2 class="rv" style="margin-top:.6rem">Three steps from predictions to a record.</h2></div>
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">How it works</span><h2 class="rv" style="margin-top:.6rem">From predictions to a comparable record.</h2></div>
 <div class="grid3">
-<div class="item rv"><span class="num">1</span><h3>Bring your predictions</h3><p>Run your model as you always do. OpenUVS does not train or run models. It reads the per-video importance scores you saved.</p></div>
-<div class="item rv" style="--d:.08s"><span class="num">2</span><h3>Score one video</h3><p>One command compares your summary with the human summaries and with a random baseline. You choose a seed, so the baseline can be repeated.</p></div>
-<div class="item rv" style="--d:.16s"><span class="num">3</span><h3>Keep the record</h3><p>You get five numbers and a record of the inputs: file fingerprints, the seed, the number of trials and the convention used.</p></div></div>
+<div class="item rv"><span class="num">1</span><h3>Register and bring predictions</h3><p>Run your model as you always do. OpenUVS does not train or run models. Record the model and its adapter, then submit the per-video importance scores you saved; they are checked for structure.</p></div>
+<div class="item rv" style="--d:.08s"><span class="num">2</span><h3>Evaluate under a stated protocol</h3><p>Score one video, or every video of a submission in one command, under a versioned protocol with a seed you choose. Failures are recorded, not hidden.</p></div>
+<div class="item rv" style="--d:.16s"><span class="num">3</span><h3>Keep and compare records</h3><p>Each run becomes a hash-verified record. A comparison report shows results side by side and says whether they are fully, partially or not comparable. It never ranks methods.</p></div></div>
 <p style="margin-top:2.5rem"><a class="more" href="how-it-works.html">See the workflow in detail</a></p></div></section>
 
 <section><div class="wrap"><div class="head"><span class="eyebrow">Key capabilities</span><h2 class="rv" style="margin-top:.6rem">Built to be checked.</h2></div>
@@ -80,6 +80,15 @@
 <div class="item rv"><h3>A record with every score</h3><p>Fingerprints of the exact files, the seed and the trial count travel with each result, so a number can be traced back to its inputs.</p></div>
 <div class="item rv" style="--d:.06s"><h3>Stops on bad input</h3><p>A wrong file name, a mismatched frame count or a missing key ends with a named error instead of a quietly wrong score.</p></div></div>
 <p class="muted rv" style="margin-top:2.5rem">Validated with prediction files from DSNet, CA-SUM and VASNet (XAI-SUM), on SumMe and TVSum. <a href="methods.html">See what is supported</a></p></div></section>
+
+<section><div class="wrap"><div class="head"><span class="eyebrow">New in 1.1</span><h2 class="rv" style="margin-top:.6rem">An evaluation ecosystem, built step by step.</h2>
+<p class="lead rv" style="--d:.08s">Four parts around the unchanged scoring engine. Everything below runs locally from the command line.</p></div>
+<div class="grid2">
+<div class="item rv"><h3>Models and adapters</h3><p>Register a model's metadata and checkpoint hash. Three adapters are built in; others can be added through the Python interface.</p></div>
+<div class="item rv" style="--d:.06s"><h3>Versioned protocols</h3><p>A protocol profile fixes the dataset, split hash, aggregation, budget and baseline settings. It cannot be changed once stored, and Average and Maximum stay explicit alternatives.</p></div>
+<div class="item rv"><h3>Batch evaluation and compatibility</h3><p>Evaluate a whole submission in one command, then see whether two results are fully, partially or not comparable, with each difference listed.</p></div>
+<div class="item rv" style="--d:.06s"><h3>Reproducible records</h3><p>Experiment records carry content hashes that can be verified later, and comparison reports show them side by side without ranking.</p></div></div>
+<p class="muted rv" style="margin-top:2.5rem">Not built yet: a public catalogue, automatic model discovery and a contributor review pipeline. These are directions, not features. <a href="ecosystem.html">Read about the ecosystem</a></p></div></section>
 
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Product demonstration</span><h2 class="rv" style="margin-top:.6rem">From files to a recorded result.</h2>
 <p class="lead rv">This is a real run on one SumMe video. Choose a step to see what goes in and what comes out.</p></div>
