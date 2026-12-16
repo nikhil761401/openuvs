@@ -623,3 +623,14 @@ footer.site .fcols{gap:1.5rem}
 .dgcaps b{font-size:.76rem}
 @media(max-width:1180px){.dgsteps{grid-template-columns:repeat(3,minmax(0,1fr))}.dgcaps{grid-template-columns:repeat(4,minmax(0,1fr))}.dgsteps li:nth-child(3n)::after,.dgsteps li::after{display:none!important}}
 @media(max-width:620px){.dgsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.dgcaps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v4 */
+.wfsec{padding:0 0 clamp(1.5rem,3vw,2.5rem)}
+.wf{margin:0}
+.wfscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:18px;background:#fff}
+.wf img{display:block;width:100%;min-width:900px;height:auto}
+.hero2 .wrap{display:flex;flex-direction:column;align-items:center}
+.hero2 .pill{margin:0}.hero2 .brandline{margin:.8rem 0 .2rem}
+.hero2 h1{margin:.2rem auto .8rem}.hero2 .lead{margin:0 auto}
+.hero2 .chips2{margin:1rem 0 0}.hero2 .btns{margin:1.3rem 0 0}
+.wfsec .wrap{max-width:1320px}
