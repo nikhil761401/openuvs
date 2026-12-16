@@ -16,7 +16,7 @@
 <dl class="defs">
 <div><dt>Scope</dt><dd>OpenUVS evaluates predictions you supply. It does not train, run or load models.</dd></div>
 <div><dt>What is validated</dt><dd>Three prediction schemas (DSNet, CA-SUM, VASNet-XAI-SUM) on SumMe and TVSum. Nothing else is claimed.</dd></div>
-<div><dt>Ecosystem layer</dt><dd>Since 1.1.0 there are local registries and a batch runner; after 1.1.0 (in the main branch, targeting release 1.2.0) split manifests, data-only adapters and two record hashes were added. There is no hosted catalogue, no submission portal, no plug-in discovery and no ranking. Submission checks are structural, and comparability classes describe recorded metadata only. See <a href="ecosystem.html">Ecosystem</a>.</dd></div>
+<div><dt>Ecosystem layer</dt><dd>Version 1.0.0 has local registries, a batch runner, split manifests, data-only adapters and two record hashes per experiment. There is no hosted catalogue, no submission portal, no plug-in discovery and no ranking. Submission checks are structural, and comparability classes describe recorded metadata only. See <a href="ecosystem.html">Ecosystem</a>.</dd></div>
 <div><dt>Validation oracle</dt><dd>The validation compares the packaged tool with the authors' own earlier pipeline. It is not independent proof of correctness.</dd></div>
 <div><dt>Validation environment</dt><dd>The validation ran in a bridged Linux environment (Python 3.10.12, numpy 2.2.6, h5py 3.16.0), which is the primary validation environment. Other platforms are not claimed as validated; CI is configured for Python 3.9 to 3.12.</dd></div>
 <div><dt>The auditor</dt><dd>Dimensions 4 and 5 of <code>openuvs audit</code> are fixed to INDETERMINATE by design. A PASS is not proof that an experiment is valid.</dd></div>

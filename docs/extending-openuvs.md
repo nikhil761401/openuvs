@@ -37,10 +37,9 @@ explicit code change, not a configuration option.
 
 ## What extending does not mean
 
-Since version 1.1.0 there is an adapter registry. An adapter is a loader
+In version 1.0.0 there is an adapter registry. An adapter is a loader
 that returns one finite 1-D score array per sampled position, plus a
-file-name convention. There are two ways to add one, and in the repository
-after 1.1.0 (unreleased, proposed as 1.2.0) both are available:
+file-name convention. There are two ways to add one, and both are available:
 
 - **Declarative (data-only) adapter.** For plain array files (`npy`, `npz`,
   `json`, `csv`, `txt`), register a specification with `openuvs adapter-register`

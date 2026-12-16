@@ -266,7 +266,7 @@ html:not(.js) .bar-t i{width:var(--w)}
 .meter span em{display:block;font-style:normal}
 @media(max-width:560px){.meter span em{display:none}.meter span{font-size:.75rem}}
 
-/* Roadmap, status tags and workflow guide (added after 1.1.0) */
+/* Roadmap, status tags and workflow guide  */
 .phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin:2rem 0}
 @media(max-width:860px){.phases{grid-template-columns:1fr}}
 .pcard{--c:var(--acc);background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--r-m);padding:1.6rem 1.6rem 1.4rem;display:flex;flex-direction:column;gap:.9rem}

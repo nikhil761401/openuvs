@@ -45,10 +45,9 @@ pipeline to floating-point machine epsilon, which is a consistency check and not
 including the explicit scope and environment caveats (it ran in a
 Linux environment with Python 3.10.12, the primary validation environment; the author's earlier verification used a separate native macOS setup).
 
-## Experiment records (version 1.1.0, extended after 1.1.0)
+## Experiment records (version 1.0.0)
 
-`openuvs batch-run` stores an experiment record. After 1.1.0 (unreleased,
-proposed as 1.2.0) each record carries two different hashes. The **identity
+`openuvs batch-run` stores an experiment record. Each record carries two different hashes. The **identity
 hash** covers only the declared inputs (model, submission and per-video
 prediction hashes, adapter, protocol fingerprint, dataset, reference file hash,
 split manifest hash, trials, seed, metric); it excludes outputs, environment and
@@ -56,7 +55,7 @@ time, so the same declared experiment gets the same identity. The **record
 integrity hash** covers the whole stored record, so a later edit to any field is
 detectable. Both are tamper evidence, not tamper prevention, and a verified
 record does not show that the underlying model was trained correctly. Records
-written by 1.1.0 use the older layout and are refused with a message to re-run
+written in an older layout (from development builds) are refused with a message to re-run
 `batch-run`. Protocol profiles are immutable per identifier and version and carry
 their own fingerprint, and a sealed split manifest records which videos a run was
 expected to cover.

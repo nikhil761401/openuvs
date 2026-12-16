@@ -15,7 +15,7 @@ The repository has four phase folders:
 | 3 | `Phase 3 (Models, Protocols and Experiments)` | Implemented, with limited validation |
 | 4 | `Phase 4 (Validation and Release Evidence)` | Implemented |
 
-Released: 1.1.0 (2026-12-15). In the repository but unreleased (proposed as 1.2.0): split manifests with coverage accounting, identity and integrity hashes for experiment records, data-only declarative adapters, and comparability assessed from stored records.
+Version 1.0.0 (2026-12-15) includes: split manifests with coverage accounting, identity and integrity hashes for experiment records, data-only declarative adapters, and comparability assessed from stored records.
 
 ## Stage 1: Generalise the evaluation engine and adapters
 
@@ -31,9 +31,9 @@ Released: 1.1.0 (2026-12-15). In the repository but unreleased (proposed as 1.2.
 - **Objective:** make "same protocol, same videos" a checked statement instead of an assumption.
 - **Prerequisites:** the protocol registry (done).
 - **Deliverables:** sealed split manifests, coverage accounting, protocols that pin a manifest, comparability from stored records.
-- **Acceptance criteria:** unreleased code covered by tests and a real-data regression (met on the author's data); a release containing it; manifests for each split of the supported datasets published with their provenance; external review of the comparability rules.
+- **Acceptance criteria:** code covered by tests and a real-data regression (met on the author's data); manifests for each split of the supported datasets published with their provenance; external review of the comparability rules.
 - **Dependencies:** a release decision; people outside the project to review the rules.
-- **Status:** implemented in the repository and unreleased. The rules are author-designed and not externally validated, so this stage is not marked complete.
+- **Status:** implemented in version 1.0.0. The rules are author-designed and not externally validated, so this stage is not marked complete.
 
 ## Stage 3: Model registration and prediction submission
 

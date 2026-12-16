@@ -35,7 +35,7 @@ OpenUVS does not claim to work with arbitrary model output.
 
 ## Can I score many videos in one command?
 
-Yes, since version 1.1.0: register a model and a protocol, submit the
+Yes, in version 1.0.0: register a model and a protocol, submit the
 predictions, then run `openuvs batch-run`. It evaluates every video of the
 submission under the protocol, records any per-video failure, and stores a
 hash-verified experiment record. The single-video `openuvs score` command is

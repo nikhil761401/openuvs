@@ -612,7 +612,7 @@ only new edges were added (`cli.py` -> `video_evaluation.py`,
 files.
 
 
-## Version 1.1.0 addendum (ecosystem layer)
+## Version 1.0.0 addendum (ecosystem layer)
 
 Added without changing any earlier module (except a two-line hook in `cli.py`):
 

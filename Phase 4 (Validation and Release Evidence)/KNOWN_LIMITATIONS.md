@@ -619,7 +619,7 @@ control) would normally `.gitignore` them.
     evidence this item summarizes.
 
 
-## Version 1.1.0 additions (ecosystem layer)
+## Version 1.0.0 additions (ecosystem layer)
 
 - Submission validation is structural. A `structurally_valid` submission is not evidence of provenance, correct training or reproducibility.
 - Registered models and protocols are metadata records supplied by the user; OpenUVS does not check them against a source.
@@ -628,14 +628,14 @@ control) would normally `.gitignore` them.
 - Custom adapters were tested with a synthetic adapter only; no third-party method beyond the three released checkpoints has been integrated.
 - Experiment record hashes give tamper evidence, not tamper prevention.
 - Workspaces are local JSON files. There is no hosted catalogue, user accounts, automatic model discovery or contributor review pipeline.
-- Python adapters cannot be registered from the command line, by design: the CLI never imports or runs user code. Data-only declarative adapters can (unreleased).
+- Python adapters cannot be registered from the command line, by design: the CLI never imports or runs user code. Data-only declarative adapters can.
 - The real-data check reuses the same scoring engine, so it shows the new layer adds no differences, not that the metrics are independently validated.
 
-## After 1.1.0 (unreleased, proposed as 1.2.0)
+## Later additions to the ecosystem layer
 
 - Split manifests list the expected videos but are user-supplied. A manifest built from a method's own results proves that run covered those videos, not that the split is the one the method's authors used.
 - Without a split manifest a record is `coverage_unverified` and is never reported as complete.
-- Records written by 1.1.0 use an older layout and are refused; re-run `batch-run` to create new ones.
+- Records written in an older layout (from development builds) are refused; re-run `batch-run` to create new ones.
 - Declarative adapters read plain arrays only and cannot rescale scores (a change of scale could alter the keyshot selection). `adapter-check` shows that files load and have the right length, not that the scores are meaningful.
 - The comparability rules are author-designed and unit-tested, not externally validated, and remain statements about recorded metadata.
 - Evidence is the author's own: the batch layer matches the existing scoring path exactly on 225 video evaluations, which is consistency with the same pipeline and not independent validation.
