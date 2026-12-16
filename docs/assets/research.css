@@ -505,9 +505,76 @@ footer.site .fbrand img{height:20px;width:auto}
 a:focus-visible,button:focus-visible,[role=tab]:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 :root{--serif:var(--font)}
-main>section:not(.hero2):not(.pagehead):not(.gstep){padding-top:clamp(3rem,6vw,4.5rem);padding-bottom:clamp(3rem,6vw,4.5rem)}
 .rcv .term pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden}
 .codewrap pre{overflow-x:auto}
 .mini{color:var(--ink)}
 .codewrap pre{padding-right:4.6rem}
 @media (max-width:620px){.errt{min-width:0!important}.errt thead{display:none}.errt tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--rule)}.errt td{display:block;padding:.15rem 0;border:0}.errt td:first-child{font-weight:600}}
+
+/* ===== v2: Apple font everywhere, compact rhythm, clickable journey, OS tabs, CTA ===== */
+:root{--serif:var(--font);--sec:clamp(1.5rem,3vw,2.5rem)}
+html,body,button,input,select,textarea,h1,h2,h3,h4,.brand,.fbrand,.ledger b,.kick b,.big{font-family:var(--font)}
+h1,h2,h3{letter-spacing:-.022em}
+section{padding:var(--sec) 0}
+section.tight{padding:clamp(1.75rem,3.5vw,2.5rem) 0}
+.hero2{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(1.5rem,3vw,2.25rem)}
+.hero2 .lead{margin-bottom:1.4rem}
+.hero2 .local{margin-top:1.1rem}
+#journey{padding-top:1.25rem!important;padding-bottom:1.75rem!important}
+.pagehead{padding:clamp(2rem,4.5vw,3.25rem) 0 clamp(1.25rem,3vw,2rem)}
+.sechead{margin-bottom:1.5rem}
+.sechead h2,.pnote h2{margin-bottom:.5rem}
+.pnote{margin-bottom:1.25rem}
+.kick{margin-bottom:.6rem}
+.wrap>p+p,.wrap>h2+p{margin-top:.6rem}
+.jnote{margin-top:1.1rem}
+.futureline{margin:1.2rem 0 .6rem;font:600 1.25rem var(--font);letter-spacing:-.015em;color:var(--ink)}
+.fnote{display:inline-block;margin-top:.5rem;font:500 .8rem var(--font);color:var(--soft)}
+footer.site{padding:2.25rem 0 1.75rem}
+footer.site .fcols{gap:1.5rem}
+/* journey cards as buttons */
+.jny li{padding:0;transition:box-shadow .2s,background .2s,transform .2s}
+.jny li:hover{box-shadow:inset 0 0 0 1px var(--line2)}
+.jny li.you:hover{box-shadow:inset 0 0 0 2px var(--acc)}
+.jny li::before{position:absolute;top:1.1rem;left:1.1rem;margin:0}
+.jb{display:block;width:100%;height:100%;margin:0;padding:2.5rem 1.1rem 1.2rem;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:20px}
+.jb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.jb::after{content:"+";position:absolute;right:1rem;top:.9rem;font:500 1.1rem var(--font);color:var(--acc)}
+.jny li.you .jb::after{content:"\2212"}
+.jny .jb h3{margin:0 0 .35rem;font-size:1.05rem}
+.jny .jb p{margin:0;font-size:.9rem;color:var(--mut)}
+.jny li{min-height:0}
+.jpanels{margin-top:.9rem}
+.jp{background:var(--alt);border-radius:18px;padding:1.1rem 1.4rem}
+.jp[hidden]{display:none}
+.jp h3{margin:0 0 .45rem;font-size:1.05rem}
+.jp ul{margin:0;padding-left:1.15rem}
+.jp li{margin:.3rem 0;font-size:.98rem;color:var(--ink);line-height:1.5}
+/* cta band */
+.cta{background:var(--alt);text-align:center}
+.cta h2{margin:0 0 .6rem;color:var(--ink)}
+.cta .lead{max-width:40rem;margin:0 auto 1.25rem;color:var(--mut)}
+.cta .btns{justify-content:center}
+.cta .btn{color:#fff}.cta .btn.sec{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+/* OS tabs */
+.codewrap.oswrap{background:var(--code-bg);border-radius:16px;margin:.9rem 0;padding-top:.55rem}
+.oswrap pre{background:transparent!important;border-radius:0!important;padding:.7rem 1.2rem 1rem!important;padding-right:4.6rem!important}
+.ostabs{display:none;gap:.25rem;padding:0 .8rem}
+.js .ostabs{display:flex}
+.ostabs button{border:0;background:transparent;color:#a1a1a6;font:500 .78rem var(--font);padding:.3rem .75rem;border-radius:999px;cursor:pointer}
+.ostabs button[aria-selected=true]{background:rgba(255,255,255,.16);color:#fff}
+.ostabs button:hover{color:#fff}
+.ostabs button:focus-visible{outline:2px solid #6aa7ff;outline-offset:1px}
+.oswrap .copy{top:.5rem}
+.oswrap pre[hidden]{display:none}
+.codewrap{margin:.9rem 0}
+@media(max-width:620px){.jb{padding:2.4rem 1rem 1rem}}
+.jb{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.jny.flow9 li{padding:1.3rem 1.1rem}
+.jny.flow9 li::before{position:static;display:block;margin:0 0 .4rem}
+.jny:not(.flow9) .who{margin-top:.2rem}
+.rcvgrid{align-items:stretch}
+.jny li{margin-right:0!important}
+.pagehead{padding:clamp(1.75rem,4vw,2.75rem) 0 1.25rem}
+.sechead{margin-bottom:1.25rem}
+@media(max-width:620px){.jp{padding:1rem}}
