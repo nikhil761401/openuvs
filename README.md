@@ -6,11 +6,22 @@
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](#install)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+[![OpenUVS website: the research workflow, from predictions to comparability assessment](docs/assets/website-preview-v2.png)](https://nikhil761401.github.io/openuvs/)
+
 **Website:** https://nikhil761401.github.io/openuvs/
 
-[![OpenUVS website](docs/assets/website-preview.png)](https://nikhil761401.github.io/openuvs/)
-
 OpenUVS is an open research infrastructure for evaluating, recording, verifying and comparing experiments in unsupervised video summarization (UVS). It runs locally as a Python package and command line. It is not a hosted service, and nothing is uploaded anywhere. It does not train models and it does not rank them.
+
+## Explore the website
+
+| Page | What it covers |
+|---|---|
+| [Overview](https://nikhil761401.github.io/openuvs/) | The journey from your predictions to a verified, comparable record, and the full workflow diagram |
+| [Capabilities](https://nikhil761401.github.io/openuvs/capabilities.html) | The twelve working parts, each with its inputs and outputs |
+| [How it works](https://nikhil761401.github.io/openuvs/how-it-works.html) | The nine stages from model output to comparability |
+| [Researcher guide](https://nikhil761401.github.io/openuvs/researcher-guide.html) | A 14-stage walkthrough on a synthetic fixture, with Windows, macOS and Linux commands |
+| [Architecture](https://nikhil761401.github.io/openuvs/architecture.html) | Components, the four phases and the 17 commands |
+| [Roadmap](https://nikhil761401.github.io/openuvs/roadmap.html) | Future work, marked as such |
 
 ## The problem
 
@@ -159,7 +170,7 @@ The complete list is in [`Phase 4 (Validation and Release Evidence)/KNOWN_LIMITA
 
 ## Cite
 
-Use [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it). Cite the release or the exact commit you used.
+Use [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it). The current version is 1.0.0. Cite the release or the exact commit you used.
 
 ## License
 
