@@ -244,9 +244,9 @@ class TestRealDataCompatibility(unittest.TestCase):
     at the time this suite was written - see
     test_prediction_import.py's setUpModule for the identical,
     already-disclosed limitation). Skips with a clear, disclosed
-    reason rather than silently reporting nothing; run on the native
-    macOS/PyCharm interpreter (h5py 3.16.0 confirmed present - see
-    IMPLEMENTATION_CHANGELOG.md) to actually execute this check.
+    reason rather than silently reporting nothing; run on an
+    interpreter where h5py is installed and the research data is
+    available to actually execute this check.
 
     This compares REAL per-video H against this module's own
     recomputation from the REAL user_summary array for every test-set
@@ -268,8 +268,8 @@ class TestRealDataCompatibility(unittest.TestCase):
                 "h5py is not installed in this interpreter - real-data "
                 "compatibility checks for Module 5 require it (same "
                 "disclosed limitation as test_prediction_import.py's "
-                "setUpModule). Run on the native macOS/PyCharm "
-                "interpreter instead."
+                "setUpModule). Run on an interpreter where "
+                "h5py is installed instead."
             )
         repo_root = research_root()
         cls.repo_root = repo_root

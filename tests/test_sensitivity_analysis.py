@@ -270,8 +270,8 @@ class TestRealDataCompatibility(unittest.TestCase):
                 "h5py is not installed in this interpreter - the H-side "
                 "real-data compatibility check for Module 5 requires it "
                 "(same disclosed limitation as test_prediction_import.py's "
-                "setUpModule). Run on the native macOS/PyCharm interpreter "
-                "instead."
+                "setUpModule). Run on an interpreter where h5py is "
+                "installed instead."
             )
         import h5py
 

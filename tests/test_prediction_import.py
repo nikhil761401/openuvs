@@ -57,9 +57,9 @@ def setUpModule():
             "dependent tests cannot run here. This is a disclosed "
             "environment limitation (see this file's module docstring and "
             "STAGE2_FINAL_REPORT.md), not a silent skip: run this suite on "
-            "an interpreter where h5py is available (e.g. the project's "
-            "normal macOS/PyCharm environment, which already uses h5py for "
-            "Stage 8D)."
+            "an interpreter where h5py is available (for example the "
+            "environment used for the validation runs, which already uses h5py "
+            "for Stage 8D)."
         )
 
 

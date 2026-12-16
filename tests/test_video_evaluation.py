@@ -89,8 +89,8 @@ def _skip_without_h5py():
             "HDF5-dependent logic cannot run here. This is a disclosed "
             "environment limitation (see this file's module docstring), "
             "not a silent skip: run this suite on an interpreter where "
-            "h5py is available (e.g. the project's normal macOS/PyCharm "
-            "environment)."
+            "h5py is available (for example the "
+            "environment used for the validation runs)."
         )
 
 

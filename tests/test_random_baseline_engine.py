@@ -371,8 +371,9 @@ class TestRealDataCompatibility(unittest.TestCase):
     Requires h5py (same disclosed limitation as test_prediction_import
     .py's setUpModule / test_human_reference_aggregation.py's
     TestRealDataCompatibility). Skips with a clear, disclosed reason
-    rather than silently reporting nothing; run on the native
-    macOS/PyCharm interpreter to actually execute this check.
+    rather than silently reporting nothing; run on an
+    interpreter where h5py is installed and the research data is
+    available to actually execute this check.
 
     This is a genuine real-data equivalence check, stronger than the
     synthetic TestReferenceEquivalence check above (it uses real
@@ -394,8 +395,8 @@ class TestRealDataCompatibility(unittest.TestCase):
                 "h5py is not installed in this interpreter - real-data "
                 "compatibility checks for Module 6 require it (same "
                 "disclosed limitation as test_prediction_import.py's "
-                "setUpModule). Run on the native macOS/PyCharm "
-                "interpreter instead."
+                "setUpModule). Run on an interpreter where "
+                "h5py is installed instead."
             )
         repo_root = research_root()
         cls.repo_root = repo_root

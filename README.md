@@ -66,7 +66,7 @@ Supported prediction formats: DSNet (`.npz`), CA-SUM (`.npy`) and VASNet-XAI-SUM
 
 ## Install
 
-Requires Python 3.9 or later. The primary validation environment is Linux with Python 3.10.12, and continuous integration is configured for Python 3.9 to 3.12. Windows and macOS commands are given below, but those platforms are not claimed as validated.
+Requires Python 3.9 or later. The test suite was run on macOS (Python 3.12.0) and on Linux (Python 3.10.12), and continuous integration is configured for Python 3.9 to 3.12. Windows and macOS commands are given below; Windows is not claimed as validated.
 
 **Linux and macOS**
 
@@ -153,7 +153,7 @@ The staged technical plan, including what is future work, is in [`DEVELOPMENT_RO
 
 ## Validation
 
-The packaged `score` command was compared against this project's own earlier research outputs and reproduced all 30 tested method, dataset and split combinations (225 video evaluations) with 0 errors, and the batch layer reproduces the same numbers exactly (worst per-video difference 0.0). This is a consistency check against the same pipeline's saved outputs, not an independent re-derivation of the metrics. The test suite has 376 tests (all pass, 9 skipped when the author's real data files are absent) on Linux with Python 3.10.12. See [`Phase 4 (Validation and Release Evidence)/reports/phase4/`](Phase%204%20%28Validation%20and%20Release%20Evidence%29/reports/phase4/PHASE4_VALIDATION_REPORT.md) for the report and per-video results.
+The packaged `score` command was compared against this project's own earlier research outputs and reproduced all 30 tested method, dataset and split combinations (225 video evaluations) with 0 errors, and the batch layer reproduces the same numbers exactly (worst per-video difference 0.0). This is a consistency check against the same pipeline's saved outputs, not an independent re-derivation of the metrics. The test suite has 396 tests. On macOS with Python 3.12.0 and the author's research data present, 395 pass and 1 is skipped (the blocked Stage 8D normalized-score oracle test, for which no raw artifact exists). On Linux with Python 3.10.12, 394 pass and 2 are skipped (that test, and one oracle comparison whose stored prediction path exists only on the author's Mac). See [`Phase 4 (Validation and Release Evidence)/reports/phase4/`](Phase%204%20%28Validation%20and%20Release%20Evidence%29/reports/phase4/PHASE4_VALIDATION_REPORT.md) for the report and per-video results.
 
 ## Methodology note
 
