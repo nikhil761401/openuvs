@@ -625,7 +625,7 @@ footer.site .fcols{gap:1.5rem}
 @media(max-width:620px){.dgsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.dgcaps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* v4 */
-.wfsec{padding:0 0 clamp(1.5rem,3vw,2.5rem)}
+
 .wf{margin:0}
 .wfscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:18px;background:#fff}
 .wf img{display:block;width:100%;min-width:900px;height:auto}
@@ -633,4 +633,15 @@ footer.site .fcols{gap:1.5rem}
 .hero2 .pill{margin:0}.hero2 .brandline{margin:.8rem 0 .2rem}
 .hero2 h1{margin:.2rem auto .8rem}.hero2 .lead{margin:0 auto}
 .hero2 .chips2{margin:1rem 0 0}.hero2 .btns{margin:1.3rem 0 0}
-.wfsec .wrap{max-width:1320px}
+
+/* v5: compact page heads, larger guide stage boxes */
+.pagehead{padding:clamp(2rem,4vw,3rem) 0 1rem}
+.pagehead h1{margin:.5rem 0 .7rem}
+.pagehead .lead{margin:0 auto}
+.pagehead + *{margin-top:0}
+.pagehead + .wrap,.pagehead + section,.pagehead + div{padding-top:0}
+.pagehead + * .callout:first-child{margin-top:.8rem}
+.goverview{gap:.6rem;margin-top:1rem}
+.goverview a{padding:.85rem .9rem;font-size:1.02rem;line-height:1.3;gap:.25rem;border-radius:14px}
+.goverview b{font-size:1rem}
+@media (max-width:1100px){.goverview a{font-size:1rem}}
