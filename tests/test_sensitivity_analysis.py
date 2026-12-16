@@ -23,6 +23,8 @@ import json
 import unittest
 from pathlib import Path
 
+from tests.fixtures import research_root
+
 import numpy as np
 
 from src.openuvs.sensitivity_analysis import (
@@ -198,7 +200,7 @@ class TestRealDataCompatibility(unittest.TestCase):
             cls._h5py_available = False
         else:
             cls._h5py_available = True
-        repo_root = Path(__file__).resolve().parents[4]
+        repo_root = research_root()
         cls.repo_root = repo_root
         cls.dsnet_dir = (
             repo_root / "outputs" / "stage8e_strengthening" / "dsnet_completion"

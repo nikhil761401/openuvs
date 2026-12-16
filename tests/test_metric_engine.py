@@ -30,6 +30,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tests.fixtures import research_root
+
 from src.openuvs.metric_engine import (
     MetricInputError,
     SplitMetricResult,
@@ -450,7 +452,7 @@ class TestProvenance(unittest.TestCase):
 class TestReferenceEquivalence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        repo_root = Path(__file__).resolve().parents[4]
+        repo_root = research_root()
         stage8b_dir = repo_root / "outputs" / "stage8b_por_poh"
         por_poh_path = stage8b_dir / "por_poh.py"
         reference_impl_path = stage8b_dir / "reference_impl.py"

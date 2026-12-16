@@ -18,6 +18,8 @@ import csv
 import unittest
 from pathlib import Path
 
+from tests.fixtures import research_root
+
 from src.openuvs.protocol_configuration import (
     ProtocolConfigurationError,
     SCOPE_DISCLAIMER,
@@ -170,7 +172,7 @@ class TestRealDataCompatibility(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        repo_root = Path(__file__).resolve().parents[4]
+        repo_root = research_root()
         cls.split_registry_csv = (
             repo_root / "outputs" / "stage8d_experiment1" / "SPLIT_PROVENANCE_REGISTER.csv"
         )

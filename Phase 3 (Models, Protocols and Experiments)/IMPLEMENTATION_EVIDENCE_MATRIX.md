@@ -6,7 +6,7 @@ Status classes:
 3. Designed but not implemented
 4. Future direction
 
-"Verified" means covered by automated tests in this repository (`python -m unittest discover -s tests -t .`: 376 tests run, all pass, 9 skipped because real research data files are absent in the environment where this was last run (Linux, Python 3.10.12)) and, where noted, by the real-data check in Phase 4. The real-data check shows the ecosystem layer reproduces the existing scoring path exactly; it is not independent validation of the metrics.
+"Verified" means covered by automated tests in this repository (`python -m unittest discover -s tests -t .`: 396 tests run, all pass, 1 skipped, last run on macOS with Python 3.12.0 and the author's research data present; the one skip is the Stage 8D normalized-score oracle test, blocked because no raw normalized-scores artifact exists) and, where noted, by the real-data check in Phase 4. The real-data check shows the ecosystem layer reproduces the existing scoring path exactly; it is not independent validation of the metrics.
 
 | Capability | Class | Evidence |
 |---|---|---|

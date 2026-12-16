@@ -50,6 +50,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+from tests.fixtures import research_root
 from unittest import mock
 
 import numpy as np
@@ -581,7 +583,7 @@ class TestRealOracle(unittest.TestCase):
 
     def test_matches_stage8d_oracle_video_22(self):
         project_root = Path(__file__).resolve().parent.parent
-        review_root = project_root.parents[2]
+        review_root = research_root()
         oracle_path = (review_root / "outputs" / "stage8d_experiment1" / "metrics"
                         / "DSNet_SumMe_split0_metrics.json")
         h5_path = (review_root / "5 Dataset" / "Datasets in h5 - SumMe, TVSum"

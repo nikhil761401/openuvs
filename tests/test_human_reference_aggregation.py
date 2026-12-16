@@ -31,6 +31,8 @@ import importlib.util
 import unittest
 from pathlib import Path
 
+from tests.fixtures import research_root
+
 import numpy as np
 
 from src.openuvs.human_reference_aggregation import (
@@ -171,7 +173,7 @@ class TestNonMutation(unittest.TestCase):
 class TestReferenceEquivalence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        repo_root = Path(__file__).resolve().parents[4]
+        repo_root = research_root()
         stage8b_dir = repo_root / "outputs" / "stage8b_por_poh"
         stage8d_scripts_dir = repo_root / "outputs" / "stage8d_experiment1" / "scripts"
         random_baseline_path = stage8b_dir / "random_baseline.py"
@@ -269,7 +271,7 @@ class TestRealDataCompatibility(unittest.TestCase):
                 "setUpModule). Run on the native macOS/PyCharm "
                 "interpreter instead."
             )
-        repo_root = Path(__file__).resolve().parents[4]
+        repo_root = research_root()
         cls.repo_root = repo_root
         cls.h5_path = repo_root / "5 Dataset" / "Datasets in h5 - SumMe, TVSum" / "eccv16_dataset_summe_google_pool5.h5"
         cls.split_file = repo_root / "4 Repo" / "DSNet-master" / "splits" / "summe.yml"

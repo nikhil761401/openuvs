@@ -31,6 +31,8 @@ import unittest
 from itertools import combinations
 from pathlib import Path
 
+from tests.fixtures import research_root
+
 import numpy as np
 
 from src.openuvs.random_baseline_engine import (
@@ -293,7 +295,7 @@ class TestBudgetNeverExceeded(unittest.TestCase):
 class TestReferenceEquivalence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        repo_root = Path(__file__).resolve().parents[4]
+        repo_root = research_root()
         stage8b_dir = repo_root / "outputs" / "stage8b_por_poh"
         stage8d_scripts_dir = repo_root / "outputs" / "stage8d_experiment1" / "scripts"
         random_baseline_path = stage8b_dir / "random_baseline.py"
@@ -395,7 +397,7 @@ class TestRealDataCompatibility(unittest.TestCase):
                 "setUpModule). Run on the native macOS/PyCharm "
                 "interpreter instead."
             )
-        repo_root = Path(__file__).resolve().parents[4]
+        repo_root = research_root()
         cls.repo_root = repo_root
         cls.cache_dir = repo_root / "outputs" / "stage8d_experiment1" / "random_baseline"
         cls.split_dir = repo_root / "4 Repo" / "XAI-SUM-main" / "data" / "splits"
