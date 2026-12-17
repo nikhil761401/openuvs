@@ -11,6 +11,7 @@ First complete release. The version number moves from 0.5.0 to 1.0.0; the
 evaluation logic, the metric formulas and the validated prediction schemas
 are unchanged from 0.5.0.
 
+- Added a dedicated CA-SUM entry (academic, non-commercial licence, not MIT) to `THIRD_PARTY_NOTICES.md`, the README licence section, the licensing page and the adapter documentation. Documentation only.
 - Expanded `THIRD_PARTY_NOTICES.md`: component-wise attribution, the full
   upstream licence texts (DSNet, VASNet, CA-SUM, XAI-SUM, KTS notice), required
   notices and the open provenance items. Documentation only.

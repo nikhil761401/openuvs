@@ -3,7 +3,7 @@
 OpenUVS currently validates exactly **three** prediction schemas:
 
 - **DSNet**
-- **CA-SUM**
+- **CA-SUM** (academic, non-commercial licence of its authors; not covered by OpenUVS's MIT licence; OpenUVS only reads its prediction files)
 - **VASNet**, using the **XAI-SUM** implementation's output convention
   (schema name `VASNet-XAI-SUM`)
 

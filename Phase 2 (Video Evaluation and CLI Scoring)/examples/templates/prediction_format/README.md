@@ -21,6 +21,8 @@ np.savez("video_22_raw_pred.npz", derived_frame_importance_scores=frame_scores)
 
 ## CA-SUM / VASNet-XAI-SUM schema
 
+Note: CA-SUM is distributed by its authors under an academic, non-commercial licence, not OpenUVS's MIT licence. This template only describes the shape of a prediction file. See `THIRD_PARTY_NOTICES.md`.
+
 - **Filename:** `{video_id}_importance_scores.npy`
 - **Format:** a NumPy `.npy` file containing a 1-D array of per-frame
   importance scores, loadable with `np.load(...).astype(np.float64)`.

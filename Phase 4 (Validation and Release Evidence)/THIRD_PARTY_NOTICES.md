@@ -35,12 +35,38 @@ Checked by inspecting the repository tree, the package source and the authors' o
 
 "Not bundled" means OpenUVS consumes the output of that project and does not copy its code, weights or data. Using a tool's output file does not by itself make OpenUVS a derivative of that tool.
 
+## 2.1 CA-SUM (dedicated entry)
+
+| Item | Record |
+|---|---|
+| Component | CA-SUM |
+| Authors | Evlampios Apostolidis, Georgios Balaouras, Vasileios Mezaris and Ioannis Patras |
+| Copyright | (c) 2022, the authors / CERTH-ITI. All rights reserved. |
+| Licence | Academic, non-commercial use only (the authors' own licence, not MIT, Apache-2.0 or BSD) |
+| Original repository | https://github.com/e-apostolidis/CA-SUM |
+| Publication | ACM ICMR 2022, pages 407-415 |
+| DOI | https://doi.org/10.1145/3512527.3531404 |
+| Licence text | Reproduced verbatim in section 4 (CA-SUM) from the `LICENSE.md` of the upstream repository. It is not shortened or replaced by an MIT-style notice. |
+
+**Not covered by the OpenUVS MIT licence.** The MIT licence in this repository covers OpenUVS's own original code only. CA-SUM stays under its original academic, non-commercial licence. Nothing in this repository relicenses CA-SUM or any CA-SUM-derived material under MIT, and the CA-SUM restriction does not apply to unrelated OpenUVS components.
+
+**What OpenUVS actually does with CA-SUM (checked by inspecting the repository tree and the package source).**
+
+- No CA-SUM source file is copied or modified in this repository, and the OpenUVS package does not import or call a CA-SUM implementation.
+- No CA-SUM pretrained weights, checkpoints, features, annotations or prediction files are included in the repository or in the packaged release.
+- The CA-SUM adapter only reads the file `{video_id}_importance_scores.npy` that a user produces with their own, separately obtained CA-SUM installation. The adapter code is OpenUVS's own. A line comparison found no CA-SUM code in it (a comparison cannot prove independence, so this is stated as "none found").
+- The authors of OpenUVS used CA-SUM's released checkpoint and its prediction outputs for their own academic research. Those files are not part of this repository.
+
+**Separate assets, not assumed to share the code licence.** The upstream README says the trained models are released on Zenodo (https://doi.org/10.5281/zenodo.6562992) and asks users to cite the paper when they use its code or pretrained models. The upstream `LICENSE.md` refers to "this code" and states no separate terms for the pretrained models, the HDF5 feature files or the dataset annotations. Their terms have not been verified here and are not claimed. Treat them as non-commercial and check the original sources. For the dataset files see section 7.
+
+**Use and redistribution.** Anyone who uses or redistributes CA-SUM code must comply with its original terms, including retaining the copyright notice, the conditions and the disclaimer. Commercial use requires separate permission from the relevant rights holders (the authors / CERTH-ITI). Citing the CA-SUM paper is a scholarly courtesy that the authors request. It does not grant any commercial software right.
+
 ## 3. Required notices
 
 - **OpenUVS original code.** Keep the `LICENSE` file with any copy.
 - **DSNet.** The functions marked "Derived" in section 2 carry DSNet's copyright notice and MIT permission notice, which are reproduced in full in section 4 and must stay with any copy or substantial portion of those functions.
 - **VASNet.** If a component derived from VASNet is ever identified, it must carry its copyright notice and the MIT text in section 4.
-- **CA-SUM and XAI-SUM.** Their licence allows academic, non-commercial use only. Redistribution requires retaining the copyright notice, the conditions and the disclaimer (section 4). Commercial use would need separate permission from the authors, which has not been requested or granted. Do not copy their code or pretrained weights into this repository.
+- **CA-SUM and XAI-SUM.** Their licence allows academic, non-commercial use only. Redistribution requires retaining the copyright notice, the conditions and the disclaimer (section 4). Commercial use would need separate permission from the authors, which has not been requested or granted. Do not copy their code or pretrained weights into this repository. Citing the CA-SUM paper does not grant any commercial right. See section 2.1.
 - **KTS.** If a future version adds change-point detection, the original LEAR licence must be obtained and followed first.
 - **TVSum.** Its authors ask that the CVPR 2015 paper be cited when the dataset is used.
 
