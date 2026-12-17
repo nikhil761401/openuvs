@@ -46,5 +46,6 @@ Seed continuity follows from the prefix identity: no chunk restarted from a diff
 
 ## Closure
 
-No inconsistency was found, so no reported value changed and no rerun was made. The run itself was
-still not independently re-executed; that statement stays in the manuscript.
+No inconsistency was found, so no reported value changed and no rerun was made. This audit (stored records
+only) did not re-execute the run. The independent re-execution was done afterwards and is recorded in
+`INDEPENDENT_TRIAL_AUDIT.md` (all 750,000 stored trial values reproduced, maximum difference 3.3e-16).

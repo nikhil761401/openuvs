@@ -62,7 +62,7 @@ PoR here is the mean of the split-level PoR values. In the TVSum file all 16,894
 ## Verification status
 
 - The control (15% budget, benchmark segmentation, 100 trials) reproduced all ten stored Experiment 1 split results bit for bit before any new condition was run (`results/control_reproduction/`).
-- The 10,000-trial baseline was produced by `run_random_chunked.py` (resumable parts). Its first 100 trials equal the control in 75 of 75 videos, and statistics recomputed from the stored trial arrays matched. It was not independently re-executed.
+- The 10,000-trial baseline was produced by `run_random_chunked.py` (resumable parts). Its first 100 trials equal the control in 75 of 75 videos, and statistics recomputed from the stored trial arrays matched. A separate re-implementation (`scripts/independent_audit/`, report `reports/INDEPENDENT_TRIAL_AUDIT.md`) reproduced all 750,000 stored trial values (75 units by 10,000 trials) to within 3.3e-16. It shares only the NumPy generator, the registered seeds and the HDF5 files with the original code, and it is by the same author.
 - The Stage 9 outputs hash to `manifests/STAGE9_OUTPUT_SHA256.txt`; the 941 original Stage 8 files were unchanged (`manifests/ORIGINAL_OUTPUTS_SHA256_PRE.txt`).
 - Executed on a Linux virtual machine (aarch64, Python 3.10.12, NumPy 2.2.6, h5py 3.16.0). No native macOS reproduction is claimed.
 

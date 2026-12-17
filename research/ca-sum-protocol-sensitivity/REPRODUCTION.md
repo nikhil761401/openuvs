@@ -62,6 +62,12 @@ The trial-integrity audit needs the Stage 9 output folder that holds the stored 
 
     python3 -I scripts/verify_trial_integrity.py --stage9 "$STAGE9_DIR" --seeds configs/seeds.csv --out results/trial_integrity_audit.json
 
+The independent re-execution of the random baseline (a separate C knapsack and F1 kernel; needs gcc, NumPy and h5py) is run once per trial count:
+
+    python3 scripts/independent_audit/independent_trial_audit.py --h5-dir H5DIR --splits-dir SPLITS_DIR --seeds configs/seeds.csv --stored "$STAGE9_DIR/02_random_baseline/trials_10000/trials" --trials 10000 --out results/independent_trial_audit_10000.json
+
+The check of every number quoted in the manuscript's Section X against the stored CSVs is `python3 scripts/verify_section_x_numbers.py --results results --out results/section_x_number_check.txt` (137 checks, all pass).
+
 The dataset provenance check needs the HDF5 files and the CA-SUM repository's RAR archives, plus `unrar-cffi`:
 
     python3 -I provenance/scripts/verify_dataset_provenance.py --h5-dir H5DIR --casum-data CASUM_DATA --xai-data XAI_DATA --out provenance/results

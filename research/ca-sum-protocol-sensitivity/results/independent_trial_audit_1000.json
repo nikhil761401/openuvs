@@ -1,0 +1,611 @@
+{
+ "result": "PASS",
+ "units": 75,
+ "trials_per_unit": 1000,
+ "units_exceeding_1e-12": 0,
+ "max_abs_difference_over_all_trials": 3.3306690738754696e-16,
+ "runtime_s": 0.8,
+ "workers": 4,
+ "per_unit": [
+  {
+   "dataset": "SumMe",
+   "split": 0,
+   "video": "video_16",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.32594918206937895,
+   "mean_stored": 0.32594918206937895
+  },
+  {
+   "dataset": "SumMe",
+   "split": 0,
+   "video": "video_21",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.26005426993098896,
+   "mean_stored": 0.26005426993098896
+  },
+  {
+   "dataset": "SumMe",
+   "split": 0,
+   "video": "video_25",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.4825334514963779,
+   "mean_stored": 0.4825334514963779
+  },
+  {
+   "dataset": "SumMe",
+   "split": 0,
+   "video": "video_4",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.4260212445406985,
+   "mean_stored": 0.4260212445406985
+  },
+  {
+   "dataset": "SumMe",
+   "split": 0,
+   "video": "video_9",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.36463960366139747,
+   "mean_stored": 0.36463960366139747
+  },
+  {
+   "dataset": "SumMe",
+   "split": 1,
+   "video": "video_15",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.48015343595733534,
+   "mean_stored": 0.48015343595733534
+  },
+  {
+   "dataset": "SumMe",
+   "split": 1,
+   "video": "video_18",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.449572216883122,
+   "mean_stored": 0.44957221688312193
+  },
+  {
+   "dataset": "SumMe",
+   "split": 1,
+   "video": "video_20",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.43081315731407394,
+   "mean_stored": 0.43081315731407394
+  },
+  {
+   "dataset": "SumMe",
+   "split": 1,
+   "video": "video_4",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.42573599789512045,
+   "mean_stored": 0.42573599789512045
+  },
+  {
+   "dataset": "SumMe",
+   "split": 1,
+   "video": "video_7",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.3059745621637843,
+   "mean_stored": 0.3059745621637843
+  },
+  {
+   "dataset": "SumMe",
+   "split": 2,
+   "video": "video_10",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.2955317039891618,
+   "mean_stored": 0.2955317039891618
+  },
+  {
+   "dataset": "SumMe",
+   "split": 2,
+   "video": "video_13",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.3190232524324838,
+   "mean_stored": 0.3190232524324838
+  },
+  {
+   "dataset": "SumMe",
+   "split": 2,
+   "video": "video_19",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.46334327575578055,
+   "mean_stored": 0.46334327575578055
+  },
+  {
+   "dataset": "SumMe",
+   "split": 2,
+   "video": "video_23",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.6446307701462681,
+   "mean_stored": 0.6446307701462681
+  },
+  {
+   "dataset": "SumMe",
+   "split": 2,
+   "video": "video_9",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.3736100235324872,
+   "mean_stored": 0.3736100235324872
+  },
+  {
+   "dataset": "SumMe",
+   "split": 3,
+   "video": "video_1",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.5008389406211564,
+   "mean_stored": 0.5008389406211564
+  },
+  {
+   "dataset": "SumMe",
+   "split": 3,
+   "video": "video_13",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.3285382465112523,
+   "mean_stored": 0.3285382465112522
+  },
+  {
+   "dataset": "SumMe",
+   "split": 3,
+   "video": "video_14",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.35841328076010676,
+   "mean_stored": 0.35841328076010676
+  },
+  {
+   "dataset": "SumMe",
+   "split": 3,
+   "video": "video_18",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.4448147364887588,
+   "mean_stored": 0.4448147364887588
+  },
+  {
+   "dataset": "SumMe",
+   "split": 3,
+   "video": "video_25",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.4868541416747392,
+   "mean_stored": 0.4868541416747392
+  },
+  {
+   "dataset": "SumMe",
+   "split": 4,
+   "video": "video_11",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.514030357519412,
+   "mean_stored": 0.5140303575194121
+  },
+  {
+   "dataset": "SumMe",
+   "split": 4,
+   "video": "video_15",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.4789543030999142,
+   "mean_stored": 0.47895430309991416
+  },
+  {
+   "dataset": "SumMe",
+   "split": 4,
+   "video": "video_22",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.380595109390964,
+   "mean_stored": 0.380595109390964
+  },
+  {
+   "dataset": "SumMe",
+   "split": 4,
+   "video": "video_24",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.3370913899735847,
+   "mean_stored": 0.3370913899735847
+  },
+  {
+   "dataset": "SumMe",
+   "split": 4,
+   "video": "video_25",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_independent": 0.4885273892519947,
+   "mean_stored": 0.4885273892519947
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_14",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4266557137134494,
+   "mean_stored": 0.4266557137134494
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_22",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.47572394430569837,
+   "mean_stored": 0.4757239443056984
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_31",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.5633245224494811,
+   "mean_stored": 0.5633245224494812
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_34",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.47385926414013596,
+   "mean_stored": 0.47385926414013596
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_38",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.3714775166880163,
+   "mean_stored": 0.3714775166880163
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_43",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.513553377989226,
+   "mean_stored": 0.513553377989226
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_45",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4371619549915216,
+   "mean_stored": 0.4371619549915216
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_5",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.5281369930348708,
+   "mean_stored": 0.5281369930348708
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_6",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.47980298901137913,
+   "mean_stored": 0.47980298901137913
+  },
+  {
+   "dataset": "TVSum",
+   "split": 0,
+   "video": "video_8",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.38671656820330563,
+   "mean_stored": 0.38671656820330563
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_10",
+   "max_abs_diff": 2.7755575615628914e-16,
+   "mean_independent": 0.36743551108105243,
+   "mean_stored": 0.36743551108105243
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_11",
+   "max_abs_diff": 2.7755575615628914e-16,
+   "mean_independent": 0.4908961526340406,
+   "mean_stored": 0.4908961526340406
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_13",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.3690729804859369,
+   "mean_stored": 0.3690729804859369
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_15",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.49360300017622927,
+   "mean_stored": 0.4936030001762292
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_19",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.5108629175836648,
+   "mean_stored": 0.5108629175836648
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_24",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.41327058632516517,
+   "mean_stored": 0.41327058632516517
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_33",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.43193298556178844,
+   "mean_stored": 0.43193298556178844
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_44",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.5150117170107488,
+   "mean_stored": 0.5150117170107488
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_45",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4348804437288899,
+   "mean_stored": 0.4348804437288899
+  },
+  {
+   "dataset": "TVSum",
+   "split": 1,
+   "video": "video_47",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4059276174584741,
+   "mean_stored": 0.4059276174584741
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_16",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4614475210188565,
+   "mean_stored": 0.46144752101885644
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_19",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.5081454741073045,
+   "mean_stored": 0.5081454741073045
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_27",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.36878681897112264,
+   "mean_stored": 0.36878681897112264
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_31",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.5618500502252904,
+   "mean_stored": 0.5618500502252904
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_32",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.5122443061722288,
+   "mean_stored": 0.5122443061722288
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_4",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.4805725804283764,
+   "mean_stored": 0.4805725804283764
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_47",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.40273331739296575,
+   "mean_stored": 0.40273331739296575
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_50",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.44554238783352035,
+   "mean_stored": 0.44554238783352035
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_7",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4808498677883314,
+   "mean_stored": 0.4808498677883314
+  },
+  {
+   "dataset": "TVSum",
+   "split": 2,
+   "video": "video_9",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.46957962746692156,
+   "mean_stored": 0.46957962746692156
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_1",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.5265842991247779,
+   "mean_stored": 0.5265842991247779
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_11",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4917868981235097,
+   "mean_stored": 0.4917868981235097
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_17",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.5070503316872493,
+   "mean_stored": 0.5070503316872493
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_26",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.46855324268078075,
+   "mean_stored": 0.46855324268078075
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_30",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.41907379828285685,
+   "mean_stored": 0.41907379828285685
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_37",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.34950916298142215,
+   "mean_stored": 0.34950916298142215
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_4",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.48644132163533343,
+   "mean_stored": 0.48644132163533343
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_43",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.5188718381247263,
+   "mean_stored": 0.5188718381247263
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_45",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4481105807228212,
+   "mean_stored": 0.4481105807228212
+  },
+  {
+   "dataset": "TVSum",
+   "split": 3,
+   "video": "video_50",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.44905831350114345,
+   "mean_stored": 0.44905831350114345
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_1",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.5285944771809072,
+   "mean_stored": 0.5285944771809072
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_11",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4868215160700734,
+   "mean_stored": 0.4868215160700734
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_12",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.49941078722109206,
+   "mean_stored": 0.49941078722109206
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_15",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4938597269168236,
+   "mean_stored": 0.4938597269168236
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_16",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4588628321765641,
+   "mean_stored": 0.45886283217656415
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_36",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.4888792793114121,
+   "mean_stored": 0.4888792793114121
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_42",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.4543787681221506,
+   "mean_stored": 0.4543787681221506
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_5",
+   "max_abs_diff": 2.7755575615628914e-16,
+   "mean_independent": 0.5297980675756737,
+   "mean_stored": 0.5297980675756737
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_50",
+   "max_abs_diff": 2.220446049250313e-16,
+   "mean_independent": 0.44809486612010735,
+   "mean_stored": 0.4480948661201074
+  },
+  {
+   "dataset": "TVSum",
+   "split": 4,
+   "video": "video_6",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_independent": 0.4811627692490407,
+   "mean_stored": 0.4811627692490407
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+PASS SumMe S bench: stored 0.51071, manuscript 0.511
+PASS SumMe S fixed: stored 0.405072, manuscript 0.405
+PASS SumMe F bench: stored 0.414759, manuscript 0.415
+PASS SumMe F fixed: stored 0.347346, manuscript 0.347
+PASS SumMe PoR bench: stored 123.157, manuscript 123.2
+PASS SumMe PoR fixed: stored 117.19, manuscript 117.2
+PASS SumMe PoH bench: stored 92.9605, manuscript 93.0
+PASS SumMe PoH fixed: stored 73.3529, manuscript 73.4
+PASS TVSum S bench: stored 0.613402, manuscript 0.613
+PASS TVSum S fixed: stored 0.162137, manuscript 0.162
+PASS TVSum F bench: stored 0.463694, manuscript 0.464
+PASS TVSum F fixed: stored 0.142381, manuscript 0.142
+PASS TVSum PoR bench: stored 132.284, manuscript 132.3
+PASS TVSum PoR fixed: stored 113.942, manuscript 113.9
+PASS TVSum PoH bench: stored 111.502, manuscript 111.5
+PASS TVSum PoH fixed: stored 29.3359, manuscript 29.3
+PASS SumMe S rel decrease %: stored 20.6846, manuscript 20.7
+PASS TVSum S rel decrease %: stored 73.5676, manuscript 73.6
+PASS SumMe fixed PoR min: stored 71.8683, manuscript 71.9
+PASS SumMe fixed PoR max: stored 135.413, manuscript 135.4
+PASS TVSum fixed PoR min: stored 87.6337, manuscript 87.6
+PASS TVSum fixed PoR max: stored 160.406, manuscript 160.4
+PASS SumMe bench PoR min: stored 119.444, manuscript 119.4
+PASS SumMe bench PoR max: stored 132.694, manuscript 132.7
+PASS TVSum bench PoR min: stored 129.066, manuscript 129.1
+PASS TVSum bench PoR max: stored 134.614, manuscript 134.6
+PASS fixed splits PoR<100 (SumMe): stored 1, manuscript 1
+PASS fixed splits PoR<100 (TVSum): stored 1, manuscript 1
+PASS mean S diff SumMe: stored 0.105638, manuscript 0.106
+PASS mean S diff TVSum: stored 0.451265, manuscript 0.451
+PASS mean PoR diff SumMe: stored 5.96766, manuscript 6.0
+PASS mean PoR diff TVSum: stored 18.341, manuscript 18.3
+PASS SumMe units S>F fixed: stored 12, manuscript 12
+PASS TVSum units S>F fixed: stored 22, manuscript 22
+PASS SumMe units S>F bench: stored 20, manuscript 20
+PASS TVSum units S>F bench: stored 50, manuscript 50
+PASS TVSum S/F fixed ratio: stored 1.13875, manuscript 1.14
+PASS SumMe Jaccard bench vs fixed: stored 0.109464, manuscript 0.11
+PASS TVSum Jaccard bench vs fixed: stored 0.116243, manuscript 0.12
+PASS TVSum transitions: stored 16894, manuscript 16894
+PASS TVSum on segment start: stored 16894, manuscript 16894
+PASS TVSum annotator-segment pairs: stored 47460, manuscript 47460
+PASS TVSum mixed pairs: stored 0, manuscript 0
+PASS SumMe transitions: stored 3860, manuscript 3860
+PASS SumMe on start: stored 32, manuscript 32
+PASS SumMe expected: stored 25.1743, manuscript 25
+PASS SumMe pairs: stored 11517, manuscript 11517
+PASS SumMe mixed pairs: stored 2878, manuscript 2878
+PASS analytic chance F TVSum low: stored 0.149019, manuscript 0.149
+PASS analytic chance F TVSum model p: stored 0.145459, manuscript 0.1455
+PASS benchmark TVSum F / 0.1455 ratio (upper, text: 3.2): stored 3.1869, manuscript 3.19
+PASS benchmark TVSum F / 0.149 ratio: stored 3.11204, manuscript 3.1
+PASS S SumMe 10: stored 0.425364, manuscript 0.425
+PASS S TVSum 10: stored 0.555796, manuscript 0.556
+PASS PoR SumMe 10: stored 107.248, manuscript 107.2
+PASS PoR TVSum 10: stored 128.361, manuscript 128.4
+PASS S SumMe 15: stored 0.51071, manuscript 0.511
+PASS S TVSum 15: stored 0.613402, manuscript 0.613
+PASS PoR SumMe 15: stored 123.157, manuscript 123.2
+PASS PoR TVSum 15: stored 132.284, manuscript 132.3
+PASS S SumMe 20: stored 0.479904, manuscript 0.48
+PASS S TVSum 20: stored 0.623468, manuscript 0.623
+PASS PoR SumMe 20: stored 115.511, manuscript 115.5
+PASS PoR TVSum 20: stored 134.211, manuscript 134.2
+PASS S SumMe 30: stored 0.449463, manuscript 0.449
+PASS S TVSum 30: stored 0.575805, manuscript 0.576
+PASS PoR SumMe 30: stored 111.227, manuscript 111.2
+PASS PoR TVSum 30: stored 132.968, manuscript 133.0
+PASS PoR SD SumMe 10%: stored 15.2457, manuscript 15.2
+PASS PoR SD SumMe 15%: stored 5.4314, manuscript 5.4
+PASS splits with PoR<=100 across all budgets: stored 2, manuscript 2
+PASS lowest PoR: stored 88.8227, manuscript 88.8
+PASS second lowest PoR: stored 96.4191, manuscript 96.4
+PASS SumMe S range over budgets: stored 0.0853463, manuscript 0.085
+PASS TVSum S range over budgets: stored 0.0676717, manuscript 0.068
+PASS selected fraction SumMe 10: stored 9.51999, manuscript 9.5
+PASS selected fraction SumMe 15: stored 14.6876, manuscript 14.7
+PASS selected fraction SumMe 20: stored 19.7657, manuscript 19.8
+PASS selected fraction SumMe 30: stored 29.6898, manuscript 29.7
+PASS selected fraction TVSum 10: stored 9.87195, manuscript 9.9
+PASS selected fraction TVSum 15: stored 14.7945, manuscript 14.8
+PASS selected fraction TVSum 20: stored 19.8555, manuscript 19.9
+PASS selected fraction TVSum 30: stored 29.8381, manuscript 29.8
+PASS Jaccard SumMe budget 10 vs 15: stored 0.596588, manuscript 0.6
+PASS Jaccard SumMe budget 20 vs 15: stored 0.622664, manuscript 0.62
+PASS Jaccard SumMe budget 30 vs 15: stored 0.488207, manuscript 0.49
+PASS Jaccard TVSum budget 10 vs 15: stored 0.617235, manuscript 0.62
+PASS Jaccard TVSum budget 20 vs 15: stored 0.702602, manuscript 0.7
+PASS Jaccard TVSum budget 30 vs 15: stored 0.492053, manuscript 0.49
+PASS annotator density SumMe: stored 0.128482, manuscript 0.128
+PASS annotator density TVSum: stored 0.14805, manuscript 0.148
+PASS SumMe 100 F: stored 0.414759, manuscript 0.415
+PASS SumMe 100 PoR: stored 123.157, manuscript 123.16
+PASS SumMe 100 SD PoR: stored 5.4314, manuscript 5.43
+PASS SumMe 100 trial SD: stored 0.0956808, manuscript 0.096
+PASS SumMe 1000 F: stored 0.41465, manuscript 0.415
+PASS SumMe 1000 PoR: stored 123.127, manuscript 123.13
+PASS SumMe 1000 SD PoR: stored 3.83424, manuscript 3.83
+PASS SumMe 1000 trial SD: stored 0.0967838, manuscript 0.097
+PASS SumMe 10000 F: stored 0.415224, manuscript 0.415
+PASS SumMe 10000 PoR: stored 122.956, manuscript 122.96
+PASS SumMe 10000 SD PoR: stored 3.85281, manuscript 3.85
+PASS SumMe 10000 trial SD: stored 0.0970747, manuscript 0.097
+PASS TVSum 100 F: stored 0.463694, manuscript 0.464
+PASS TVSum 100 PoR: stored 132.284, manuscript 132.28
+PASS TVSum 100 SD PoR: stored 2.42291, manuscript 2.42
+PASS TVSum 100 trial SD: stored 0.0766775, manuscript 0.077
+PASS TVSum 1000 F: stored 0.466319, manuscript 0.466
+PASS TVSum 1000 PoR: stored 131.554, manuscript 131.55
+PASS TVSum 1000 SD PoR: stored 2.98637, manuscript 2.99
+PASS TVSum 1000 trial SD: stored 0.0757041, manuscript 0.076
+PASS TVSum 10000 F: stored 0.466561, manuscript 0.467
+PASS TVSum 10000 PoR: stored 131.484, manuscript 131.48
+PASS TVSum 10000 SD PoR: stored 2.85979, manuscript 2.86
+PASS TVSum 10000 trial SD: stored 0.0757523, manuscript 0.076
+PASS max split dF 100 vs 10000: stored 0.00945991, manuscript 0.0095
+PASS SumMe mean PoR change: stored 0.201706, manuscript 0.2
+PASS TVSum mean PoR change: stored 0.799972, manuscript 0.8
+PASS largest split-level PoR change 100 to 10,000 (SumMe split 3): stored 2.95736, manuscript 2.96
+PASS split-level PoR changes above 1 point: stored 3, manuscript 3
+PASS min PoR over all splits at 10,000 trials: stored 120.643, manuscript 120.64
+PASS SumMe PoR range at 10,000: stored 120.643, manuscript 120.64
+PASS SumMe PoR range max at 10,000: stored 129.737, manuscript 129.74
+PASS TVSum PoR range at 10,000: stored 127.178, manuscript 127.18
+PASS TVSum PoR range max at 10,000: stored 134.179, manuscript 134.18
+PASS SD of S SumMe: stored 0.0377556, manuscript 0.038
+PASS SD of S TVSum: stored 0.0231192, manuscript 0.023
+PASS SD of PoR SumMe: stored 5.4314, manuscript 5.4
+PASS SD of PoR TVSum: stored 2.42291, manuscript 2.4
+PASS SumMe pairs: stored 8, manuscript 8
+PASS SumMe mean Jaccard: stored 0.761006, manuscript 0.76
+PASS SumMe min Jaccard: stored 0.396422, manuscript 0.4
+PASS SumMe pairs equal 1: stored 3, manuscript 3
+PASS TVSum pairs: stored 19, manuscript 19
+PASS TVSum mean Jaccard: stored 0.81782, manuscript 0.82
+PASS TVSum min Jaccard: stored 0.513204, manuscript 0.51
+PASS TVSum pairs equal 1: stored 6, manuscript 6
+INFO disjointness SumMe: units 25 distinct 18 repeated 6
+INFO disjointness TVSum: units 50 distinct 34 repeated 13
+FAILED: none

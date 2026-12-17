@@ -26,6 +26,7 @@ number changed.
   audit of the 10,000-trial run found no inconsistency. No reported value changed.
 - Added a research-artifacts page to the website and updated the licensing page
   and THIRD_PARTY_NOTICES.md. No restricted asset is in the repository.
+- Added `scripts/independent_audit/` (independent re-implementation of the random baseline), `results/independent_trial_audit_{100,1000,10000}.json`, `reports/INDEPENDENT_TRIAL_AUDIT.md`, `scripts/verify_section_x_numbers.py` and `results/section_x_number_check.txt`. All 750,000 stored trial values of the 10,000-trial run were reproduced (max difference 3.3e-16). One manuscript range was corrected (analytic chance F lower bound 0.143 to 0.145).
 
 ## [1.0.0] - 2026-12-15
 
