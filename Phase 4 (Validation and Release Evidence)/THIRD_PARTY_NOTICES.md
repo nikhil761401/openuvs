@@ -234,9 +234,15 @@ Kaggle's licence field reads Unknown for both pages. This file records exactly t
 ### 7.7 Remaining uncertainties
 
 - The Kaggle licence is Unknown for both pages, and whether the uploaders were entitled to redistribute the data is not established.
-- The official SumMe terms are unconfirmed, and no licence is stated for the TVSum annotations.
-- It has not been verified that the HDF5 files are byte-identical to the files distributed by the original projects. The hashes in 7.1 are recorded so that a comparison can be made later.
+- The official SumMe terms are unconfirmed, and no licence is stated for the TVSum annotations. No permission has been requested or obtained; drafts are in `research/ca-sum-protocol-sensitivity/provenance/PERMISSION_REQUEST_DRAFTS.md` (not sent).
+- The LEAR licence text for KTS could not be located. OpenUVS does not contain or run KTS.
+- The XAI-SUM checkpoints are covered by the XAI-SUM `LICENSE.md` (academic, non-commercial use only), and the CA-SUM models on Zenodo carry the same statement. They are not redistributed here.
+- Resolved in N2: the HDF5 files are byte-identical to the files packed in the CA-SUM and XAI-SUM repositories (SHA-256 in `research/ca-sum-protocol-sensitivity/provenance/DATASET_PROVENANCE.md`). The SumMe reference summaries have not been compared with the original ETH ground truth.
 - The origin of the annotation spreadsheet in the SumMe video folder is not recorded.
+
+### 7.8 Repository scan
+
+A scan of the 274 tracked files found no dataset, video, feature, weight, archive or annotation file and no KTS source. The asset-by-asset record is `research/ca-sum-protocol-sensitivity/provenance/LICENSING_RECORD.md`.
 
 ## How to help close this
 

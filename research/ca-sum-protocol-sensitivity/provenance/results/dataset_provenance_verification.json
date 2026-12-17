@@ -1,0 +1,63 @@
+{
+  "files": {
+    "SumMe": {
+      "used_file": "eccv16_dataset_summe_google_pool5.h5",
+      "bytes": 37099544,
+      "sha256_used": "db3816d2504f322c1107fd5e4d8d612380b1f3ca9cb1e5ce06a113f6515ab278",
+      "casum_repo": {
+        "rar_sha256": "567f758f4c2ac4dfc13cdeaad929c8b9bef6322ae7a3e1d463adfd82199dcf43",
+        "rar_bytes": 22375477,
+        "member_sha256": "db3816d2504f322c1107fd5e4d8d612380b1f3ca9cb1e5ce06a113f6515ab278",
+        "member_bytes": 37099544,
+        "identical_to_used_file": true
+      },
+      "xaisum_repo": {
+        "rar_sha256": "567f758f4c2ac4dfc13cdeaad929c8b9bef6322ae7a3e1d463adfd82199dcf43",
+        "rar_bytes": 22375477,
+        "member_sha256": "db3816d2504f322c1107fd5e4d8d612380b1f3ca9cb1e5ce06a113f6515ab278",
+        "member_bytes": 37099544,
+        "identical_to_used_file": true
+      }
+    },
+    "TVSum": {
+      "used_file": "eccv16_dataset_tvsum_google_pool5.h5",
+      "bytes": 125126256,
+      "sha256_used": "ec9cbcc715887d30ba2ad46764cb810f07eb6d6241e96c0eac5fca51d398228b",
+      "casum_repo": {
+        "rar_sha256": "e1d5e7ade0404e2b83d77229be75c57639ca9324eaf3cca8630df5a3ec636c75",
+        "rar_bytes": 73784009,
+        "member_sha256": "ec9cbcc715887d30ba2ad46764cb810f07eb6d6241e96c0eac5fca51d398228b",
+        "member_bytes": 125126256,
+        "identical_to_used_file": true
+      },
+      "xaisum_repo": {
+        "rar_sha256": "e1d5e7ade0404e2b83d77229be75c57639ca9324eaf3cca8630df5a3ec636c75",
+        "rar_bytes": 73784009,
+        "member_sha256": "ec9cbcc715887d30ba2ad46764cb810f07eb6d6241e96c0eac5fca51d398228b",
+        "member_bytes": 125126256,
+        "identical_to_used_file": true
+      }
+    },
+    "TVSum_annotations": {
+      "name": "ydata-anno.tsv",
+      "rar_sha256": "fbbdc950bdb0484535b79cbffa1f14416d79a3cdfb7156ed9b635fa28eb57dd1",
+      "tsv_sha256": "13972d16f2f05016dcbb4a62563cc74db98e829facbd8151cd0276cf47b4bd98",
+      "tsv_bytes": 14109120
+    }
+  },
+  "checks": {
+    "SumMe_structure": {
+      "videos": 25,
+      "failed": []
+    },
+    "TVSum_structure": {
+      "videos": 50,
+      "failed": []
+    },
+    "tvsum_user_summary_reconstruction": {
+      "reproduced_exactly": 1000,
+      "total": 1000,
+      "method": "per-annotator frame scores -> mean per change_points segment -> 0/1 knapsack at int(0.15*n_frames) -> binary frame mask"
+    }
+  }
+}

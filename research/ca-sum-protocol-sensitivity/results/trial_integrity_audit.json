@@ -1,0 +1,98 @@
+{
+  "result": "PASS",
+  "failed": [],
+  "checks": {
+    "A_units_100": {
+      "pass": true,
+      "detail": "75 stored arrays"
+    },
+    "A_trial_length_100": {
+      "pass": true,
+      "detail": "every array has 100 trials"
+    },
+    "B_valid_100": {
+      "pass": true,
+      "detail": "finite, within [0,1]"
+    },
+    "A_units_1000": {
+      "pass": true,
+      "detail": "75 stored arrays"
+    },
+    "A_trial_length_1000": {
+      "pass": true,
+      "detail": "every array has 1000 trials"
+    },
+    "B_valid_1000": {
+      "pass": true,
+      "detail": "finite, within [0,1]"
+    },
+    "A_units_10000": {
+      "pass": true,
+      "detail": "75 stored arrays"
+    },
+    "A_trial_length_10000": {
+      "pass": true,
+      "detail": "every array has 10000 trials"
+    },
+    "B_valid_10000": {
+      "pass": true,
+      "detail": "finite, within [0,1]"
+    },
+    "A_chunk_files_10000": {
+      "pass": true,
+      "detail": "10 chunk files, 75 rows"
+    },
+    "A_same_units_all_runs": {
+      "pass": true,
+      "detail": "identical (dataset, split, video) keys in all three runs"
+    },
+    "C_prefix_100": {
+      "pass": true,
+      "detail": "first 100 of 10,000 == stored 100-trial arrays (75 of 75)"
+    },
+    "C_prefix_1000": {
+      "pass": true,
+      "detail": "first 1,000 of 10,000 == stored 1,000-trial arrays (75 of 75)"
+    },
+    "C_prefix_100_vs_1000": {
+      "pass": true,
+      "detail": "first 100 of 1,000 == stored 100-trial arrays"
+    },
+    "C_logged_prefix_flags": {
+      "pass": true,
+      "detail": "prefix_check.csv: 75 of 75 True"
+    },
+    "D_per_video_statistics": {
+      "pass": true,
+      "detail": "max |stored - recomputed| = 0.000e+00 over 75 videos x 4 statistics"
+    },
+    "E_per_split_F_and_PoR": {
+      "pass": true,
+      "detail": "max deviation 2.842e-14 over 10 splits"
+    },
+    "F_seed_registry": {
+      "pass": true,
+      "detail": "seed column matches configs/seeds.csv for all 75 rows (10 registered split seeds)"
+    },
+    "G_environment_consistent": {
+      "pass": true,
+      "detail": "Python/NumPy/h5py/platform identical in 10 chunk files; 3 chunk invocations (argv and timestamps excluded by design)"
+    }
+  },
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "h5py": "3.16.0",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+    "machine": "aarch64",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "run_random_chunked.py",
+      "--trials",
+      "10000",
+      "--parts",
+      "SumMe:0,SumMe:1,SumMe:2"
+    ],
+    "time_local": "2026-12-17 11:33:36 +0000"
+  }
+}

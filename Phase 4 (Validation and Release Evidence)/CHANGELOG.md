@@ -18,6 +18,14 @@ number changed.
   artifacts, not OpenUVS functionality.
 - Added a pointer to that folder in the README repository layout and a short
   README section. CA-SUM licensing wording is unchanged.
+- Added `provenance/` (dataset provenance verification, licence record, unsent
+  permission-request drafts), `reports/TRIAL_INTEGRITY_AUDIT.md` and
+  `scripts/verify_trial_integrity.py`. The two HDF5 files used are byte-identical to
+  the copies in the CA-SUM and XAI-SUM repositories, and all 1,000 TVSum
+  annotator summaries were reproduced from the original annotation file. The
+  audit of the 10,000-trial run found no inconsistency. No reported value changed.
+- Added a research-artifacts page to the website and updated the licensing page
+  and THIRD_PARTY_NOTICES.md. No restricted asset is in the repository.
 
 ## [1.0.0] - 2026-12-15
 

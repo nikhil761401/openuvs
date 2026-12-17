@@ -150,7 +150,7 @@ There are 17 commands. Run `openuvs <command> --help` for the options of each.
 
 ## Research artifacts
 
-The folder [`research/ca-sum-protocol-sensitivity/`](research/ca-sum-protocol-sensitivity/README.md) holds the scripts, configurations, results and checksums behind three additional protocol-sensitivity experiments on one released CA-SUM checkpoint family (segmentation, summary budget, random-baseline trial count). They are research reproduction artifacts, not OpenUVS functionality: they were run with this project's frozen research scoring code and not through the `openuvs` command line. CA-SUM remains under its authors' academic, non-commercial licence.
+The folder [`research/ca-sum-protocol-sensitivity/`](research/ca-sum-protocol-sensitivity/README.md) holds the scripts, configurations, results and checksums behind three additional protocol-sensitivity experiments on one released CA-SUM checkpoint family (segmentation, summary budget, random-baseline trial count). They are research reproduction artifacts, not OpenUVS functionality: they were run with this project's frozen research scoring code and not through the `openuvs` command line. CA-SUM remains under its authors' academic, non-commercial licence. Dataset provenance, the licence record and a trial-integrity audit are in the same folder under `provenance/` and `reports/`; see also the [research artifacts page](https://nikhil761401.github.io/openuvs/research-artifacts.html).
 
 ## Roadmap
 

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research artifacts | OpenUVS</title><meta name="description" content="Research artifacts behind the manuscript: where to find the scripts, results, checksums, dataset provenance and licence record.">
+<meta name="theme-color" content="#0b1623"><link rel="canonical" href="https://nikhil761401.github.io/openuvs/research-artifacts.html">
+<link rel="icon" href="favicon-v3.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/icon-v3-32.png"><link rel="icon" type="image/png" sizes="16x16" href="assets/icon-v3-16.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon-v3.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Research artifacts | OpenUVS"><meta property="og:description" content="Research artifacts behind the manuscript: where to find the scripts, results, checksums, dataset provenance and licence record."><meta property="og:url" content="https://nikhil761401.github.io/openuvs/research-artifacts.html"><meta property="og:image" content="https://nikhil761401.github.io/openuvs/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="assets/style.css?v=20261216f"><link rel="stylesheet" href="assets/research.css?v=20261216f"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="bar"><a class="brand" href="index.html"><img src="assets/logo-nav.png" width="44" height="22" alt="">OpenUVS</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span></button>
+<ul class="links" id="links"><li><a href="index.html">Overview</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="researcher-guide.html">Researcher Guide</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a class="gh" href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li></ul></div></header>
+<main id="main"><div class="wrap phead"><h1>Research artifacts</h1><p class="lead">Scripts, results, checksums, dataset provenance and the licence record behind the manuscript's protocol-sensitivity experiments.</p></div>
+<section class="tight"><div class="wrap"><div class="read prose">
+<div class="note"><p><strong>Separate from the package.</strong> These files are research reproduction artifacts. They are not OpenUVS functionality, and no package code, scoring behaviour or version number changed. OpenUVS 1.0.0 is unchanged.</p></div>
+<h2>What is there</h2>
+<ul><li><a href="https://github.com/nikhil761401/openuvs/blob/main/research/ca-sum-protocol-sensitivity/README.md" rel="noopener">Research folder overview</a>: scripts as executed, configurations, per-video and per-split results, figures with their data, execution logs.</li>
+<li><a href="https://github.com/nikhil761401/openuvs/blob/main/research/ca-sum-protocol-sensitivity/REPRODUCTION.md" rel="noopener">Reproduction steps</a>, including how to verify the SHA-256 manifests.</li>
+<li><a href="https://github.com/nikhil761401/openuvs/blob/main/research/ca-sum-protocol-sensitivity/manifests/RESEARCH_SHA256.txt" rel="noopener">SHA-256 manifest</a> of the research files.</li>
+<li><a href="https://github.com/nikhil761401/openuvs/blob/main/research/ca-sum-protocol-sensitivity/provenance/DATASET_PROVENANCE.md" rel="noopener">Dataset provenance</a>: the two HDF5 files are byte-identical to the copies packed in the CA-SUM and XAI-SUM repositories, and all 1,000 TVSum annotator summaries were reproduced from the original annotation file. The SumMe references could not be compared with the original ground truth.</li>
+<li><a href="https://github.com/nikhil761401/openuvs/blob/main/research/ca-sum-protocol-sensitivity/provenance/LICENSING_RECORD.md" rel="noopener">Licence record</a>: asset by asset, with open items.</li>
+<li><a href="https://github.com/nikhil761401/openuvs/blob/main/research/ca-sum-protocol-sensitivity/reports/TRIAL_INTEGRITY_AUDIT.md" rel="noopener">Trial-integrity audit</a> of the 100, 1,000 and 10,000-trial random baselines: 19 of 19 checks pass, no value changed.</li></ul>
+<h2>Commits</h2>
+<p>The OpenUVS software is version 1.0.0 at commit 7db97e04436edae0a1f5557cee4403992cf48e81. The research artifacts were added in commit 39ec7d584248eb999f731249d8c92bdaad2251cd (after ea9e917640ac18c42df45dbb93213e3902a891bc). These are cited separately.</p>
+<h2>Limits</h2>
+<p>The experiments cover one released CA-SUM checkpoint family and two datasets, were executed on a Linux virtual machine, and were not independently re-executed. They are not preregistered. The dataset checks do not constitute legal clearance. See <a href="licensing.html">Licensing and provenance</a>.</p>
+</div></div></section></main>
+<footer class="site"><div class="wrap"><div class="fcols">
+<div><div class="fbrand">OpenUVS</div><p>An open research infrastructure for evaluating, recording, verifying and comparing experiments in unsupervised video summarization. It runs locally and is not a hosted service.</p></div>
+<div><h4>Understand</h4><ul><li><a href="capabilities.html">Capabilities</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="why.html">Why scores differ</a></li></ul></div>
+<div><h4>Use</h4><ul><li><a href="researcher-guide.html">Researcher guide</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="examples.html">Examples</a></li><li><a href="metrics.html">Metrics explorer</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="roadmap.html">Roadmap</a></li><li><a href="limitations.html">Known limitations</a></li><li><a href="research-artifacts.html">Research artifacts</a></li><li><a href="licensing.html">Licensing and provenance</a></li><li><a href="https://github.com/nikhil761401/openuvs" rel="noopener">GitHub</a></li><li><a href="https://github.com/nikhil761401/openuvs/issues" rel="noopener">Issues</a></li><li><a href="https://github.com/nikhil761401/openuvs/blob/main/CITATION.cff" rel="noopener">Cite OpenUVS</a></li></ul></div></div>
+</div></footer><script src="assets/app.js?v=20261216f"></script></body></html>

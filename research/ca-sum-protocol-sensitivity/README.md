@@ -69,3 +69,10 @@ PoR here is the mean of the split-level PoR values. In the TVSum file all 16,894
 ## Known limitations
 
 One checkpoint family, two datasets, five dependent splits; one variation at a time from a single control; one fixed-length construct and one budget grid; the origin of the reference summaries in the HDF5 files was not traced; `configuration_manifest.json` and `experiment_plan.md` record the Gate 1 state and are kept unedited (the later scripts `run_segmentation.py`, `run_random_chunked.py` and `make_final_tables.py` are covered by `STAGE9_OUTPUT_SHA256.txt`).
+
+## Provenance, licence record and integrity audit (N2)
+
+- `provenance/DATASET_PROVENANCE.md`: origin of the two HDF5 files, with SHA-256 hashes; scripts in `provenance/scripts/`, outputs in `provenance/results/`.
+- `provenance/LICENSING_RECORD.md`: licence and redistribution status of every asset, and the open items.
+- `provenance/PERMISSION_REQUEST_DRAFTS.md`: drafts for review. Nothing was sent.
+- `reports/TRIAL_INTEGRITY_AUDIT.md`: audit of the 100, 1,000 and 10,000-trial records.

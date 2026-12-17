@@ -1,0 +1,256 @@
+{
+ "TVSum": {
+  "video_1": {
+   "n_frames": 10597
+  },
+  "video_2": {
+   "n_frames": 4688
+  },
+  "video_3": {
+   "n_frames": 14019
+  },
+  "video_4": {
+   "n_frames": 7210
+  },
+  "video_5": {
+   "n_frames": 3327
+  },
+  "video_6": {
+   "n_frames": 9671
+  },
+  "video_7": {
+   "n_frames": 4468
+  },
+  "video_8": {
+   "n_frames": 9870
+  },
+  "video_9": {
+   "n_frames": 7010
+  },
+  "video_10": {
+   "n_frames": 3995
+  },
+  "video_11": {
+   "n_frames": 4700
+  },
+  "video_12": {
+   "n_frames": 13511
+  },
+  "video_13": {
+   "n_frames": 3532
+  },
+  "video_14": {
+   "n_frames": 4853
+  },
+  "video_15": {
+   "n_frames": 4324
+  },
+  "video_16": {
+   "n_frames": 9534
+  },
+  "video_17": {
+   "n_frames": 5846
+  },
+  "video_18": {
+   "n_frames": 9731
+  },
+  "video_19": {
+   "n_frames": 5742
+  },
+  "video_20": {
+   "n_frames": 6241
+  },
+  "video_21": {
+   "n_frames": 19406
+  },
+  "video_22": {
+   "n_frames": 5661
+  },
+  "video_23": {
+   "n_frames": 5631
+  },
+  "video_24": {
+   "n_frames": 4356
+  },
+  "video_25": {
+   "n_frames": 6580
+  },
+  "video_26": {
+   "n_frames": 3312
+  },
+  "video_27": {
+   "n_frames": 10917
+  },
+  "video_28": {
+   "n_frames": 8281
+  },
+  "video_29": {
+   "n_frames": 17527
+  },
+  "video_30": {
+   "n_frames": 4005
+  },
+  "video_31": {
+   "n_frames": 5412
+  },
+  "video_32": {
+   "n_frames": 3802
+  },
+  "video_33": {
+   "n_frames": 13365
+  },
+  "video_34": {
+   "n_frames": 3705
+  },
+  "video_35": {
+   "n_frames": 4463
+  },
+  "video_36": {
+   "n_frames": 7959
+  },
+  "video_37": {
+   "n_frames": 4009
+  },
+  "video_38": {
+   "n_frames": 2941
+  },
+  "video_39": {
+   "n_frames": 4165
+  },
+  "video_40": {
+   "n_frames": 11414
+  },
+  "video_41": {
+   "n_frames": 8073
+  },
+  "video_42": {
+   "n_frames": 5939
+  },
+  "video_43": {
+   "n_frames": 4931
+  },
+  "video_44": {
+   "n_frames": 4304
+  },
+  "video_45": {
+   "n_frames": 2500
+  },
+  "video_46": {
+   "n_frames": 15307
+  },
+  "video_47": {
+   "n_frames": 4740
+  },
+  "video_48": {
+   "n_frames": 3896
+  },
+  "video_49": {
+   "n_frames": 5971
+  },
+  "video_50": {
+   "n_frames": 6912
+  }
+ },
+ "SumMe": {
+  "video_1": {
+   "n_frames": 4494,
+   "video_name": "Air_Force_One"
+  },
+  "video_2": {
+   "n_frames": 4729,
+   "video_name": "Base jumping"
+  },
+  "video_3": {
+   "n_frames": 3341,
+   "video_name": "Bearpark_climbing"
+  },
+  "video_4": {
+   "n_frames": 3064,
+   "video_name": "Bike Polo"
+  },
+  "video_5": {
+   "n_frames": 5131,
+   "video_name": "Bus_in_Rock_Tunnel"
+  },
+  "video_6": {
+   "n_frames": 5075,
+   "video_name": "Car_railcrossing"
+  },
+  "video_7": {
+   "n_frames": 9046,
+   "video_name": "Cockpit_Landing"
+  },
+  "video_8": {
+   "n_frames": 1286,
+   "video_name": "Cooking"
+  },
+  "video_9": {
+   "n_frames": 4971,
+   "video_name": "Eiffel Tower"
+  },
+  "video_10": {
+   "n_frames": 9721,
+   "video_name": "Excavators river crossing"
+  },
+  "video_11": {
+   "n_frames": 1612,
+   "video_name": "Fire Domino"
+  },
+  "video_12": {
+   "n_frames": 950,
+   "video_name": "Jumps"
+  },
+  "video_13": {
+   "n_frames": 3187,
+   "video_name": "Kids_playing_in_leaves"
+  },
+  "video_14": {
+   "n_frames": 4608,
+   "video_name": "Notre_Dame"
+  },
+  "video_15": {
+   "n_frames": 6096,
+   "video_name": "Paintball"
+  },
+  "video_16": {
+   "n_frames": 3065,
+   "video_name": "Playing_on_water_slide"
+  },
+  "video_17": {
+   "n_frames": 6683,
+   "video_name": "Saving dolphines"
+  },
+  "video_18": {
+   "n_frames": 2221,
+   "video_name": "Scuba"
+  },
+  "video_19": {
+   "n_frames": 1751,
+   "video_name": "St Maarten Landing"
+  },
+  "video_20": {
+   "n_frames": 3863,
+   "video_name": "Statue of Liberty"
+  },
+  "video_21": {
+   "n_frames": 9672,
+   "video_name": "Uncut_Evening_Flight"
+  },
+  "video_22": {
+   "n_frames": 5178,
+   "video_name": "Valparaiso_Downhill"
+  },
+  "video_23": {
+   "n_frames": 4382,
+   "video_name": "car_over_camera"
+  },
+  "video_24": {
+   "n_frames": 2574,
+   "video_name": "paluma_jump"
+  },
+  "video_25": {
+   "n_frames": 3120,
+   "video_name": "playing_ball"
+  }
+ }
+}

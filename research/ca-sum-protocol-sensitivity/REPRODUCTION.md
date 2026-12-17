@@ -55,3 +55,13 @@ python verify_integrity.py                                 # 941 original files 
 ```
 
 The grouping of the chunked parts above is an example; the logs in `manifests/logs/` show the grouping that was used, and any grouping gives the same parts. Results should match the stored CSVs bit for bit on the same platform; differences on other platforms are possible and, if found, should be reported.
+
+## Optional audits (read-only)
+
+The trial-integrity audit needs the Stage 9 output folder that holds the stored arrays and is not part of a fresh clone:
+
+    python3 -I scripts/verify_trial_integrity.py --stage9 "$STAGE9_DIR" --seeds configs/seeds.csv --out results/trial_integrity_audit.json
+
+The dataset provenance check needs the HDF5 files and the CA-SUM repository's RAR archives, plus `unrar-cffi`:
+
+    python3 -I provenance/scripts/verify_dataset_provenance.py --h5-dir H5DIR --casum-data CASUM_DATA --xai-data XAI_DATA --out provenance/results
