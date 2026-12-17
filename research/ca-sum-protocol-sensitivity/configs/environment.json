@@ -1,0 +1,15 @@
+{
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "h5py": "3.16.0",
+  "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+  "machine": "aarch64",
+  "executable": "/usr/bin/python3",
+  "argv": [
+    "run_budget.py",
+    "--budget",
+    "0.15"
+  ],
+  "time_local": "2026-12-17 11:28:58 +0000",
+  "note": "execution environment of the Stage 9 runs (Linux virtual machine); no native macOS reproduction is claimed"
+}

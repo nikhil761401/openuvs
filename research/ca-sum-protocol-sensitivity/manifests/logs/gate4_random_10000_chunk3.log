@@ -1,0 +1,4 @@
+TVSum split2: F=0.469844 sd=0.021382 min=0.399219 max=0.552275 PoR=127.17810688881255 prefix_ok=True t=50.4s
+TVSum split3: F=0.464428 sd=0.027450 min=0.357507 max=0.559998 PoR=130.25390644555867 prefix_ok=True t=40.8s
+TVSum split4: F=0.487647 sd=0.022126 min=0.410215 max=0.567425 PoR=133.72970263924037 prefix_ok=True t=53.1s
+ASSEMBLED. prefix_all_identical = True

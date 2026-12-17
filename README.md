@@ -145,7 +145,12 @@ There are 17 commands. Run `openuvs <command> --help` for the options of each.
 | `Phase 2 (Video Evaluation and CLI Scoring)/` | Scoring examples and verification script |
 | `Phase 3 (Models, Protocols and Experiments)/` | Ecosystem documentation and evidence matrix |
 | `Phase 4 (Validation and Release Evidence)/` | Validation reports, limitations, changelog, notices |
+| `research/ca-sum-protocol-sensitivity/` | Research reproduction artifacts for the manuscript's segmentation, budget and trial-count experiments (not part of the package) |
 | `.github/` | CI, [contributing](.github/CONTRIBUTING.md), [security](.github/SECURITY.md) |
+
+## Research artifacts
+
+The folder [`research/ca-sum-protocol-sensitivity/`](research/ca-sum-protocol-sensitivity/README.md) holds the scripts, configurations, results and checksums behind three additional protocol-sensitivity experiments on one released CA-SUM checkpoint family (segmentation, summary budget, random-baseline trial count). They are research reproduction artifacts, not OpenUVS functionality: they were run with this project's frozen research scoring code and not through the `openuvs` command line. CA-SUM remains under its authors' academic, non-commercial licence.
 
 ## Roadmap
 

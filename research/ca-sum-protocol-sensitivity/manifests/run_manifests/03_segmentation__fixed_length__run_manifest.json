@@ -1,0 +1,18 @@
+{
+  "option": "A",
+  "control_gate": true,
+  "runtime_s": 7.7914438789994165,
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "h5py": "3.16.0",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+    "machine": "aarch64",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "run_segmentation.py"
+    ],
+    "time_local": "2026-12-17 11:30:20 +0000"
+  },
+  "script_sha256": "8996889cba0765c158fabf830ae80173040364bd6c450b752ce0df61bf514738"
+}

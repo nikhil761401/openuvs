@@ -1,0 +1,8 @@
+{
+  "n_trials": 10000,
+  "control_gate": true,
+  "all_prefix_identical": true,
+  "sd_definition": "sample SD (ddof=1) across trials; split-level uses the per-trial mean over the split's videos",
+  "chunked": true,
+  "script_sha256": "18b7144c137260413db02210b747230735054e1ee176bb719e8c87c38960c27f"
+}

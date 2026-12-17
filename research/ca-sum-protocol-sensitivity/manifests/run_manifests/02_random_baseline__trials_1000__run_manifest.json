@@ -1,0 +1,22 @@
+{
+  "n_trials": 1000,
+  "control_gate": true,
+  "all_prefix_identical": true,
+  "sd_definition": "sample SD (ddof=1) across trials; split-level uses the per-trial mean over the split's videos",
+  "runtime_s": 33.24360747500032,
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "h5py": "3.16.0",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+    "machine": "aarch64",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "run_random.py",
+      "--trials",
+      "1000"
+    ],
+    "time_local": "2026-12-17 11:29:52 +0000"
+  },
+  "script_sha256": "8dfb65f214878fec4f23af79e913bc784b8fee5dab65672cc8615c9d1145fb1c"
+}

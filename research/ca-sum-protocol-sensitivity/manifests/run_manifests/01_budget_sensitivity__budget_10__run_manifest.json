@@ -1,0 +1,22 @@
+{
+  "budget": 0.1,
+  "n_trials": 100,
+  "control_gate": true,
+  "n_warnings": 0,
+  "runtime_s": 3.533193127001141,
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "h5py": "3.16.0",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+    "machine": "aarch64",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "run_budget.py",
+      "--budget",
+      "0.10"
+    ],
+    "time_local": "2026-12-17 11:29:02 +0000"
+  },
+  "script_sha256": "dd47d82d2bf4ddf688bb80a3995d116db7801d028e475f7dd6ce933a7567d53d"
+}

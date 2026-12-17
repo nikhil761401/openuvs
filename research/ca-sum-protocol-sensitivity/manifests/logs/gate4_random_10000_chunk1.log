@@ -1,0 +1,3 @@
+SumMe split0: F=0.372683 sd=0.044550 min=0.219839 max=0.524996 PoR=120.9929477636605 prefix_ok=True t=15.4s
+SumMe split1: F=0.419258 sd=0.042929 min=0.269353 max=0.578768 PoR=120.64262018463981 prefix_ok=True t=16.1s
+SumMe split2: F=0.419077 sd=0.044008 min=0.266734 max=0.587002 PoR=122.43039799435762 prefix_ok=True t=15.7s

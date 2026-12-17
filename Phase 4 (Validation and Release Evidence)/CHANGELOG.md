@@ -5,6 +5,20 @@ user-facing history. For the detailed module-by-module development
 record (including native-verification transcripts at each stage), see
 [`IMPLEMENTATION_CHANGELOG.md`](../Phase%201%20%28Core%20Toolkit%20and%20Packaging%29/internal_archive/stage_reports/IMPLEMENTATION_CHANGELOG.md).
 
+## [Unreleased]
+
+Research artifacts only. No package code, scoring behaviour, test or version
+number changed.
+
+- Added `research/ca-sum-protocol-sensitivity/`: scripts as executed,
+  configurations, per-video and per-split results, figures with their source
+  data, SHA-256 manifests, execution logs and audit reports for the
+  segmentation, summary-budget and random-baseline trial-count experiments on
+  one released CA-SUM checkpoint family. These are research reproduction
+  artifacts, not OpenUVS functionality.
+- Added a pointer to that folder in the README repository layout and a short
+  README section. CA-SUM licensing wording is unchanged.
+
 ## [1.0.0] - 2026-12-15
 
 First complete release. The version number moves from 0.5.0 to 1.0.0; the

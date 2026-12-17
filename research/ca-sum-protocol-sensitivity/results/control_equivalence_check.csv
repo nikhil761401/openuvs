@@ -1,0 +1,4 @@
+condition,n_splits,bit_identical_to_gate2_control
+budget/budget_15,10,True
+random_trials/trials_100,10,True
+segmentation/benchmark,10,True

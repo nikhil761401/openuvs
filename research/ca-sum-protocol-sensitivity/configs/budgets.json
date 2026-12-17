@@ -1,0 +1,15 @@
+{
+  "experiment": "summary-budget sensitivity",
+  "budgets": [
+    0.1,
+    0.15,
+    0.2,
+    0.3
+  ],
+  "control_budget": 0.15,
+  "capacity_rule": "int(n_frames * budget)",
+  "aggregation": "native (SumMe max, TVSum avg)",
+  "segmentation": "benchmark change points",
+  "random_trials": 100,
+  "seeds": "configs/seeds.csv"
+}

@@ -1,0 +1,13 @@
+{
+  "experiment": "random-baseline trial count",
+  "trial_counts": [
+    100,
+    1000,
+    10000
+  ],
+  "budget": 0.15,
+  "script_for_100_and_1000": "run_random.py",
+  "script_for_10000": "run_random_chunked.py (resumable parts)",
+  "seeds": "configs/seeds.csv",
+  "note": "the generator is created from the registered seed for each video, so longer runs contain the shorter runs as their first trials"
+}

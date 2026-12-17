@@ -1,0 +1,559 @@
+{
+  "stage": "stage9_casum_protocol_sensitivity",
+  "created": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "h5py": "3.16.0",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+    "machine": "aarch64",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "make_manifests.py"
+    ],
+    "time_local": "2026-12-17 11:12:13 +0000"
+  },
+  "primary_executions_in_stage8d": 30,
+  "casum_executions": 10,
+  "experiments": {
+    "budget": [
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "control_budget": 0.15,
+    "random_trials": [
+      100,
+      1000,
+      10000
+    ],
+    "control_trials": 100,
+    "seeds": "only the 10 registered CA-SUM seeds (partition family XAI-SUM_CA-SUM)",
+    "tolerance_abs": 1e-12,
+    "fixed_length_segmentation": "NOT IMPLEMENTED: awaiting human approval of the specification"
+  },
+  "frozen_code_sha256": {
+    "stage8d_experiment1/scripts/score_experiment1.py": "88e84762c83574513b9cde93c9516d78318d801370c59c41a831036c57b10e1d",
+    "stage8d_experiment1/scripts/real_data_scoring.py": "4bde00ec0775e6ccd79bc0a0b65ef6246943cb70d34e9c9599bbd9a6fab7a2b5",
+    "stage8d_experiment1/scripts/seed_registry.py": "e6f4767f4146d4fea84ea0bb015a83917cc0e02dc9de3e37645b5c0e795972f7",
+    "stage8b_por_poh/random_baseline.py": "781de30dd49de23d6223111d0b8e90371a4f681a9a27472c75596346b1a324c0",
+    "stage8b_por_poh/por_poh.py": "8582827d387e11a2b2fc282f31c8a8a6b5f97f6303ea835c758f4965c687d400"
+  },
+  "inputs": {
+    "h5": {
+      "SumMe": {
+        "path": "5 Dataset/Datasets in h5 - SumMe, TVSum/eccv16_dataset_summe_google_pool5.h5",
+        "sha256": "db3816d2504f322c1107fd5e4d8d612380b1f3ca9cb1e5ce06a113f6515ab278"
+      },
+      "TVSum": {
+        "path": "5 Dataset/Datasets in h5 - SumMe, TVSum/eccv16_dataset_tvsum_google_pool5.h5",
+        "sha256": "ec9cbcc715887d30ba2ad46764cb810f07eb6d6241e96c0eac5fca51d398228b"
+      }
+    },
+    "split_files": {
+      "SumMe": {
+        "path": "4 Repo/XAI-SUM-main/data/splits/summe_splits.json",
+        "sha256": "8fb470a0f966627527cd22f01a16ce4011da1d66eca66a8592af9d3fa3857786"
+      },
+      "TVSum": {
+        "path": "4 Repo/XAI-SUM-main/data/splits/tvsum_splits.json",
+        "sha256": "81a865c25e8213d19988c972a14769585c65a97039ad5e4f1dbfbac1ee5454ff"
+      }
+    },
+    "seed_registry": {
+      "path": "outputs/stage8b1_statistical_amendment/SEED_REGISTRY.csv",
+      "sha256": "1ee6440a7e3cdfd795b12ba4b88af1a05067a417917681d3007f7262a128b762"
+    },
+    "splits": {
+      "SumMe_split0": {
+        "test_keys": [
+          "video_16",
+          "video_21",
+          "video_25",
+          "video_4",
+          "video_9"
+        ],
+        "seed": 31280001,
+        "predictions": {
+          "video_16": {
+            "sha256": "dc515d8c100644bfa81c8911b86b4d425f4b7fdf4ab82bdee68140aab28ec11e",
+            "matches_stage8d_manifest": true
+          },
+          "video_21": {
+            "sha256": "83bf09927f16f8e7fa914d8c4f87af1fc8cf9fda7eaebdfc1c1eadb1a33a4041",
+            "matches_stage8d_manifest": true
+          },
+          "video_25": {
+            "sha256": "55034257fd37ffddb8ea88055c9cd60c425f9ca539b7390eaed9c0d8a0f74105",
+            "matches_stage8d_manifest": true
+          },
+          "video_4": {
+            "sha256": "335248e4dc5b5caaf539a665d1f01eb1f92570fbf055eda0b71e8f31cf5ffd19",
+            "matches_stage8d_manifest": true
+          },
+          "video_9": {
+            "sha256": "493e7aaaf713c9bbe77123e9c61169add45d70118141c6e1bd17825775665c6d",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/SumMe/split0/reg0.9_epoch-299.pt",
+        "checkpoint_sha256_recorded": "ed93755224583677fb9d5fab60d0626d813233f5da4fa5e713507b51387fffa7",
+        "checkpoint_sha256_now": "ed93755224583677fb9d5fab60d0626d813233f5da4fa5e713507b51387fffa7"
+      },
+      "SumMe_split1": {
+        "test_keys": [
+          "video_15",
+          "video_18",
+          "video_20",
+          "video_4",
+          "video_7"
+        ],
+        "seed": 31281001,
+        "predictions": {
+          "video_15": {
+            "sha256": "54b9b7b1b2508f328435702b00dba5945583db090737306d9625c10abc76f713",
+            "matches_stage8d_manifest": true
+          },
+          "video_18": {
+            "sha256": "296efb6bfb408eeb11039be8cc812fcb68ff577ccc2bd320d04fcd4e15dc6b73",
+            "matches_stage8d_manifest": true
+          },
+          "video_20": {
+            "sha256": "86aa5bdbc6a4b67cf1252c4c3551511f4435737a385cb26b533862b4652c535c",
+            "matches_stage8d_manifest": true
+          },
+          "video_4": {
+            "sha256": "d2a50e238347f076a2332220ec13b7d15252b892657e9e825538906cb5ea2320",
+            "matches_stage8d_manifest": true
+          },
+          "video_7": {
+            "sha256": "5ede7d1cfefaa53ca485c75a929e91045811a25dea427eefdca3e3b8fc5af367",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/SumMe/split1/reg0.7_epoch-374.pt",
+        "checkpoint_sha256_recorded": "58c4c8b90360e71def4599db6f76c943a0dbdde58b2131157632332b0e9a5af4",
+        "checkpoint_sha256_now": "58c4c8b90360e71def4599db6f76c943a0dbdde58b2131157632332b0e9a5af4"
+      },
+      "SumMe_split2": {
+        "test_keys": [
+          "video_10",
+          "video_13",
+          "video_19",
+          "video_23",
+          "video_9"
+        ],
+        "seed": 31282001,
+        "predictions": {
+          "video_10": {
+            "sha256": "baa5c0aac5188687f4007a9f55b73638f65ac73dc86cbb3b8627e0d14b51b503",
+            "matches_stage8d_manifest": true
+          },
+          "video_13": {
+            "sha256": "c0cbe205150950a2f45f4cd9bfe9ea59b95e9e23a2e0871b8d3482e178739c42",
+            "matches_stage8d_manifest": true
+          },
+          "video_19": {
+            "sha256": "2f79d757f01c4cde485ab9571878e022f7e12a52706e8dcc767cb480daf995e0",
+            "matches_stage8d_manifest": true
+          },
+          "video_23": {
+            "sha256": "765a8de50329bd58d5c5e85eb7433b06eef355de04d2b764a59bcf35e5b9ef4d",
+            "matches_stage8d_manifest": true
+          },
+          "video_9": {
+            "sha256": "4688d0e5ba01d40d07e1b1472cb2e6bd493bdd79dc4a0eb071e0d8a639ead13f",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/SumMe/split2/reg0.8_epoch-291.pt",
+        "checkpoint_sha256_recorded": "4c45b2c2d79dd43ceeda30ad690b6bdfdd36800b863c98883795e25f1ead0cb3",
+        "checkpoint_sha256_now": "4c45b2c2d79dd43ceeda30ad690b6bdfdd36800b863c98883795e25f1ead0cb3"
+      },
+      "SumMe_split3": {
+        "test_keys": [
+          "video_1",
+          "video_13",
+          "video_14",
+          "video_18",
+          "video_25"
+        ],
+        "seed": 31283001,
+        "predictions": {
+          "video_1": {
+            "sha256": "ce94dabce0725d00299d8fbac12c951bb3813e97297ed9fbd8a8d164ab33226f",
+            "matches_stage8d_manifest": true
+          },
+          "video_13": {
+            "sha256": "e9e1bcf91f4a5efdc899ca4841af52f0124e566ed2d0d57e8c63abf0bdf80e3c",
+            "matches_stage8d_manifest": true
+          },
+          "video_14": {
+            "sha256": "c897cbd0d03a7ff65c408a1d2ff708b1cc06c3a7d72c93b1f4a4bfca5fdf060c",
+            "matches_stage8d_manifest": true
+          },
+          "video_18": {
+            "sha256": "67d41605bb529844acd4f7c1b0b2d1e31da4f8625478d74afb455366c72a950f",
+            "matches_stage8d_manifest": true
+          },
+          "video_25": {
+            "sha256": "6a5c45baf82406e36aecc677f526d01ae4578ffa3f201a8869424bc2ab6d7de7",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/SumMe/split3/reg0.8_epoch-382.pt",
+        "checkpoint_sha256_recorded": "c3971cdfd48cf2c9f01ab37c0637c5ff61a098fd0199b3cbb06f0886c2ed99fa",
+        "checkpoint_sha256_now": "c3971cdfd48cf2c9f01ab37c0637c5ff61a098fd0199b3cbb06f0886c2ed99fa"
+      },
+      "SumMe_split4": {
+        "test_keys": [
+          "video_11",
+          "video_15",
+          "video_22",
+          "video_24",
+          "video_25"
+        ],
+        "seed": 31284001,
+        "predictions": {
+          "video_11": {
+            "sha256": "f6c9489b1bfd110feb73b218a3cd339aa8b59fe1c9af8d7ef6ad458fa66c7b34",
+            "matches_stage8d_manifest": true
+          },
+          "video_15": {
+            "sha256": "e701ad9dfcaff762f311c23e5b8ccf626f1fdbe5e8cce28dc76c4b22d5177a8d",
+            "matches_stage8d_manifest": true
+          },
+          "video_22": {
+            "sha256": "4f66eee2caca7788563160a2c6baf74d44223eef84bd209e1a3121a24e479295",
+            "matches_stage8d_manifest": true
+          },
+          "video_24": {
+            "sha256": "0c278c1f41a8d79fc3ac198304365588764f805029612e46b7a204ca04a6ad74",
+            "matches_stage8d_manifest": true
+          },
+          "video_25": {
+            "sha256": "7a273be5e0ecc8084236842f238513931a187e5aac9233552ae8bffb485c82b8",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/SumMe/split4/reg0.8_epoch-366.pt",
+        "checkpoint_sha256_recorded": "78a60e544c083a94ca2505c6b999395a92891db6e192a78a03f8b6d6d74feaa2",
+        "checkpoint_sha256_now": "78a60e544c083a94ca2505c6b999395a92891db6e192a78a03f8b6d6d74feaa2"
+      },
+      "TVSum_split0": {
+        "test_keys": [
+          "video_14",
+          "video_22",
+          "video_31",
+          "video_34",
+          "video_38",
+          "video_43",
+          "video_45",
+          "video_5",
+          "video_6",
+          "video_8"
+        ],
+        "seed": 32280001,
+        "predictions": {
+          "video_14": {
+            "sha256": "d157d717fd85ee6974845f7be776323a37fcdc882a5344de7153040d4b1f3bf5",
+            "matches_stage8d_manifest": true
+          },
+          "video_22": {
+            "sha256": "692dd839f49f23c17b9f19c789c3482885758c521458c17df92c2ec54592aabf",
+            "matches_stage8d_manifest": true
+          },
+          "video_31": {
+            "sha256": "069a0adb86288afc0ab0ca4fd6a7c93e9058ce8f3f11bef0f96def23d465ff55",
+            "matches_stage8d_manifest": true
+          },
+          "video_34": {
+            "sha256": "86702464372a63602af5dc6d0e712b271e934c35c988e2e2f07458e55735ef75",
+            "matches_stage8d_manifest": true
+          },
+          "video_38": {
+            "sha256": "fc542f7f4c235cfadf06834cfb04d8d3e9960c4bb07415421a4b160503ded266",
+            "matches_stage8d_manifest": true
+          },
+          "video_43": {
+            "sha256": "2a9dcf847a250fd210ad0756a523fdba39099f5592ef84f1472cad60c0378032",
+            "matches_stage8d_manifest": true
+          },
+          "video_45": {
+            "sha256": "d2580046bba9bbf2d6deb90c58e79df135ccec550980ebcf510a164cc5b04bb9",
+            "matches_stage8d_manifest": true
+          },
+          "video_5": {
+            "sha256": "ab4ef9c221c5001809918c892fb6f07a98912738d323f89a2879c3befdee6cea",
+            "matches_stage8d_manifest": true
+          },
+          "video_6": {
+            "sha256": "31f731aaea7c53fb0e2a89de781ae98204fe84fe0681b29aaef162c245c0cc76",
+            "matches_stage8d_manifest": true
+          },
+          "video_8": {
+            "sha256": "9dd49d7cc6581e80cee0effba3d0e66445f004f36bf662ce62849ba6a2d259e3",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/TVSum/split0/reg0.5_epoch-385.pt",
+        "checkpoint_sha256_recorded": "5c1f05cb4bcfc84fbad6aac6abe6ee12c1927e6cc149e05fbade3956c31f96df",
+        "checkpoint_sha256_now": "5c1f05cb4bcfc84fbad6aac6abe6ee12c1927e6cc149e05fbade3956c31f96df"
+      },
+      "TVSum_split1": {
+        "test_keys": [
+          "video_10",
+          "video_11",
+          "video_13",
+          "video_15",
+          "video_19",
+          "video_24",
+          "video_33",
+          "video_44",
+          "video_45",
+          "video_47"
+        ],
+        "seed": 32281001,
+        "predictions": {
+          "video_10": {
+            "sha256": "f7e1f2410ab5509c1f6fde3d0b269b75e4644efefe3c821638924d0fdec2bf7c",
+            "matches_stage8d_manifest": true
+          },
+          "video_11": {
+            "sha256": "c061cf5f6b2f7a00f25a794af7630a7334aafdcde78d8fbf2079991e51bfccf2",
+            "matches_stage8d_manifest": true
+          },
+          "video_13": {
+            "sha256": "36eee57852176e27d0d8939a5a4ad4431e89825c954b86d2ebf430c8d80ad96d",
+            "matches_stage8d_manifest": true
+          },
+          "video_15": {
+            "sha256": "d7ba594b38d8281c4f5de4534bc12769a6b0fe201b49674d9cbcd3b4eaea3713",
+            "matches_stage8d_manifest": true
+          },
+          "video_19": {
+            "sha256": "bd7d984521477dc27616b93ffd7ff7f0cc0b7fe16a4a6f2dbf605d7dc455a354",
+            "matches_stage8d_manifest": true
+          },
+          "video_24": {
+            "sha256": "89c0b7847cc11991f363738dafa7662559b61989a1663a06b09ca5eee4c7bd88",
+            "matches_stage8d_manifest": true
+          },
+          "video_33": {
+            "sha256": "2f8190783dcb15c29a74fc20025a9079adb75e03c290482f6f560c192542227a",
+            "matches_stage8d_manifest": true
+          },
+          "video_44": {
+            "sha256": "42bd2ea1ddc9aaa9895aa3cc0d583bb0f6edef86ef33362b81bd74ce196ea9a8",
+            "matches_stage8d_manifest": true
+          },
+          "video_45": {
+            "sha256": "b053ff9611be9c3a87b234e29f84d0aac9e2e9178f31579f1c3b6ae5a6853a08",
+            "matches_stage8d_manifest": true
+          },
+          "video_47": {
+            "sha256": "b6f8ed6abf38e85b648c42dd3e08b0d006051c611a0eff626ad4a5b39f7d0ce5",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/TVSum/split1/reg0.6_epoch-379.pt",
+        "checkpoint_sha256_recorded": "ebf8f9243cf132d4d716748817ff6ef90db8e57e6611f497acdbb2cff14cb229",
+        "checkpoint_sha256_now": "ebf8f9243cf132d4d716748817ff6ef90db8e57e6611f497acdbb2cff14cb229"
+      },
+      "TVSum_split2": {
+        "test_keys": [
+          "video_16",
+          "video_19",
+          "video_27",
+          "video_31",
+          "video_32",
+          "video_4",
+          "video_47",
+          "video_50",
+          "video_7",
+          "video_9"
+        ],
+        "seed": 32282001,
+        "predictions": {
+          "video_16": {
+            "sha256": "3c4b734a14cac5bd6fcd2d30b3c0352cac8526924cd173622b461af99a05bc7c",
+            "matches_stage8d_manifest": true
+          },
+          "video_19": {
+            "sha256": "4c3246edcb89f7e686738e9453d6c7b9792ef7046171553be38a34895c36e76a",
+            "matches_stage8d_manifest": true
+          },
+          "video_27": {
+            "sha256": "25a18ce5e2d3276f73fe4ab4696135320dde617f02a5ddb9471e1d34ccf13d86",
+            "matches_stage8d_manifest": true
+          },
+          "video_31": {
+            "sha256": "c779afc0691455e031352dd68985b3d4769b5839c821486f7534786184bdefcf",
+            "matches_stage8d_manifest": true
+          },
+          "video_32": {
+            "sha256": "c75898506b05d2560f42c2ad63c2735c65b4c31c6f7606a8a71f7407e600f92e",
+            "matches_stage8d_manifest": true
+          },
+          "video_4": {
+            "sha256": "ccf79c3444422a1550dd07a5c0c8becfa620c0bef3d919afbc1506804e7d7219",
+            "matches_stage8d_manifest": true
+          },
+          "video_47": {
+            "sha256": "5247067c792bd2c8fbb4db595e9ea7d4d8da3ed2c6eb298127e67edc7a95d27f",
+            "matches_stage8d_manifest": true
+          },
+          "video_50": {
+            "sha256": "a23b3430f304f335ffe9ad60362c28a726e55d8b7ab7fbeaf1bfee5e7922f48c",
+            "matches_stage8d_manifest": true
+          },
+          "video_7": {
+            "sha256": "073cc0350dda44835d610e0a4c95459a1754406afba519a634f8289543509da7",
+            "matches_stage8d_manifest": true
+          },
+          "video_9": {
+            "sha256": "3b602902026c74f1f8c1ce9c9a6303d18e39ff684772a4c8455a1a455d025211",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/TVSum/split2/reg0.5_epoch-318.pt",
+        "checkpoint_sha256_recorded": "1b0f898dda32b1c9637646d7881001e39502e325117290502b8a724c8d07f3cc",
+        "checkpoint_sha256_now": "1b0f898dda32b1c9637646d7881001e39502e325117290502b8a724c8d07f3cc"
+      },
+      "TVSum_split3": {
+        "test_keys": [
+          "video_1",
+          "video_11",
+          "video_17",
+          "video_26",
+          "video_30",
+          "video_37",
+          "video_4",
+          "video_43",
+          "video_45",
+          "video_50"
+        ],
+        "seed": 32283001,
+        "predictions": {
+          "video_1": {
+            "sha256": "a4fa9633077a6af45e18141ef9fafd8cbd7711a45a65428044dbecaac68aec7c",
+            "matches_stage8d_manifest": true
+          },
+          "video_11": {
+            "sha256": "98b14ecb668dcf82a09c52a80915fcf469057d8f1829b81b7177f0b996949551",
+            "matches_stage8d_manifest": true
+          },
+          "video_17": {
+            "sha256": "29db2c64a6c9d103a7303d8e1b181101c37002e944f0eb738351ec1ab7f99505",
+            "matches_stage8d_manifest": true
+          },
+          "video_26": {
+            "sha256": "3ffcdfc182a53e1fef264026f1b25e551a6bfd91c5520069b2de09a0bc353801",
+            "matches_stage8d_manifest": true
+          },
+          "video_30": {
+            "sha256": "8ed865f14f124fb802b9ba48014760c16276ebf7038d2eef87a0298ed58e0914",
+            "matches_stage8d_manifest": true
+          },
+          "video_37": {
+            "sha256": "99342fb972b3bd85aedc8402848423e22f686a8a92ce50549c3a65f3f0bc9c32",
+            "matches_stage8d_manifest": true
+          },
+          "video_4": {
+            "sha256": "5cbf17d828fb840685e1cc9b1aea99766231d5c652ffc3f3d8cff55d87248ca0",
+            "matches_stage8d_manifest": true
+          },
+          "video_43": {
+            "sha256": "c56fc19dd6d7d8f5a2b7065cac6a21b961c4c31b64c2ab69fdf5233a737fd8a7",
+            "matches_stage8d_manifest": true
+          },
+          "video_45": {
+            "sha256": "4798110e5c2a9360e009f49c43f5ec1c313e22506bb5926ceb6e3b1e2238b9ad",
+            "matches_stage8d_manifest": true
+          },
+          "video_50": {
+            "sha256": "baabc851dc9af024a8a133e4fd5358744221993963ec09d44b9de4bdfda07b14",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/TVSum/split3/reg0.7_epoch-387.pt",
+        "checkpoint_sha256_recorded": "0a5196da17fabc00d7b5dd5cd31673609e20871fba339da6ae03ff5a14c12d02",
+        "checkpoint_sha256_now": "0a5196da17fabc00d7b5dd5cd31673609e20871fba339da6ae03ff5a14c12d02"
+      },
+      "TVSum_split4": {
+        "test_keys": [
+          "video_1",
+          "video_11",
+          "video_12",
+          "video_15",
+          "video_16",
+          "video_36",
+          "video_42",
+          "video_5",
+          "video_50",
+          "video_6"
+        ],
+        "seed": 32284001,
+        "predictions": {
+          "video_1": {
+            "sha256": "376e823d7e62e0c0e7c0d51134b7fa0ff20a0b51f47b5d2c372b9feb9381decd",
+            "matches_stage8d_manifest": true
+          },
+          "video_11": {
+            "sha256": "61bc72bb907d0a0783e8b7046c0ee606a742e686773973f09fe64bde13650ca0",
+            "matches_stage8d_manifest": true
+          },
+          "video_12": {
+            "sha256": "8ecb4643e0090d4596fdf278815e5e9a25d712885c74cf28c1eff111bb2673bd",
+            "matches_stage8d_manifest": true
+          },
+          "video_15": {
+            "sha256": "39df4b131975b7b2ff72bb6ad635ac90144d9691631775618ecbeb9b1a652019",
+            "matches_stage8d_manifest": true
+          },
+          "video_16": {
+            "sha256": "e03346764888326908808b958601fb769e3cf6776a6aef45af9a3d506c6c8f38",
+            "matches_stage8d_manifest": true
+          },
+          "video_36": {
+            "sha256": "eab9dad54edf88a072ebdab35401bd77e1ddcf4d4706fa50ffb85f5ccc13dedc",
+            "matches_stage8d_manifest": true
+          },
+          "video_42": {
+            "sha256": "c911beb39b5326fdbbeb7fa042044b7e54d9099178012418c86960d37586b819",
+            "matches_stage8d_manifest": true
+          },
+          "video_5": {
+            "sha256": "1c5489a2cb388f5f42d33c90487fb2a0172aa5a1b575f2dbc0ce4ee3258c1d71",
+            "matches_stage8d_manifest": true
+          },
+          "video_50": {
+            "sha256": "ebf62b80b7f73c934933aed76d714bab482696847d69e4a31071d93b45063e85",
+            "matches_stage8d_manifest": true
+          },
+          "video_6": {
+            "sha256": "8f98b5463c0bb41a8d2c3c3888eb91bf32f4bb3b13d316172d26fbd5e56ccc99",
+            "matches_stage8d_manifest": true
+          }
+        },
+        "checkpoint_path": "4 Repo/XAI-SUM-main/pretrained_models/CA_SUM/TVSum/split4/reg0.7_epoch-362.pt",
+        "checkpoint_sha256_recorded": "f44ac1c74e81db564a95e196bfdc52c52a57ba93abcabaa59e59def4982aaa68",
+        "checkpoint_sha256_now": "f44ac1c74e81db564a95e196bfdc52c52a57ba93abcabaa59e59def4982aaa68"
+      }
+    }
+  },
+  "stage9_scripts_sha256": {
+    "make_manifests.py": "f9942b3f86ac52a02a63425eed4baf4f1988fea048e14538809eb7a0efaa2ff3",
+    "run_budget.py": "dd47d82d2bf4ddf688bb80a3995d116db7801d028e475f7dd6ce933a7567d53d",
+    "run_random.py": "8dfb65f214878fec4f23af79e913bc784b8fee5dab65672cc8615c9d1145fb1c",
+    "s9_common.py": "c0ad6bd3ba7111d3001467955d65f87f23b1c3fe7e783effb1d7e684d3eec460",
+    "split_consistency.py": "1ec599b5cd1a0e20fb6ae54851c551a813d1c3b64bf59fb9a719b12b6ed9cc48",
+    "verify_controls.py": "4809a63d9ce970eeb047147543803ec7373e6c3289829fbedb18b3b6a782d97a",
+    "verify_integrity.py": "7040ba38d711d91872d6f700f8b826be798f2a929b641f7a0fa2c49e95ed9b29"
+  },
+  "originals_manifest": {
+    "file": "00_protocol/ORIGINAL_OUTPUTS_SHA256_PRE.txt",
+    "n_files": 941,
+    "sha256_of_manifest": "175e39aaf6e1b9569191b43f66c38555a41c195f9a56de9564db98eabc9b40d6"
+  }
+}

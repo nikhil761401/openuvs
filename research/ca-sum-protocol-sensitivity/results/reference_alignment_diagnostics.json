@@ -1,0 +1,40 @@
+{
+  "transitions_SumMe": {
+    "transitions": 3860,
+    "on_segment_start": 32,
+    "fraction": 0.008290155440414507,
+    "expected_if_unrelated": 25.17432776380297,
+    "shifted_counts": {
+      "-1": 35,
+      "1": 25,
+      "2": 20,
+      "5": 36
+    },
+    "annotator_segment_pairs": 11517,
+    "pairs_not_constant": 2878
+  },
+  "transitions_TVSum": {
+    "transitions": 16894,
+    "on_segment_start": 16894,
+    "fraction": 1.0,
+    "expected_if_unrelated": 111.39727826319667,
+    "shifted_counts": {
+      "-1": 0,
+      "1": 0,
+      "2": 0,
+      "5": 0
+    },
+    "annotator_segment_pairs": 47460,
+    "pairs_not_constant": 0
+  },
+  "independent_chance_F_SumMe": {
+    "p_equals_capacity_0.15": 0.15020149773703612,
+    "p_equals_model_selected_fraction": 0.1409395846188267,
+    "mean_annotator_density": 0.12848228216171265
+  },
+  "independent_chance_F_TVSum": {
+    "p_equals_capacity_0.15": 0.14900699263541897,
+    "p_equals_model_selected_fraction": 0.14295639925535292,
+    "mean_annotator_density": 0.14804990589618683
+  }
+}

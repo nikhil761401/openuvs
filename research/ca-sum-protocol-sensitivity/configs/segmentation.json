@@ -1,0 +1,14 @@
+{
+  "experiment": "segmentation sensitivity",
+  "option": "A (approved)",
+  "unit": "original video frames",
+  "N": "benchmark change-point segment count of the video",
+  "L": "ceil(n_frames / N)",
+  "segments": "inclusive [i*L, min((i+1)*L, n_frames) - 1]",
+  "last_partial_segment": "kept",
+  "budget": 0.15,
+  "random_trials": 100,
+  "random_baseline": "Algorithm 1 on the same fixed-length segments",
+  "score_upsampling": "frozen Stage 8D procedure",
+  "option_B_120_frames": "not implemented"
+}
