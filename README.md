@@ -5,6 +5,8 @@
 [![Website](https://img.shields.io/badge/Website-OpenUVS-blue?style=flat&logo=githubpages)](https://nikhil761401.github.io/openuvs/)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](#install)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/nikhil761401/openuvs/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhil761401/openuvs/actions/workflows/ci.yml)
+[![Quickstart](https://github.com/nikhil761401/openuvs/actions/workflows/quickstart.yml/badge.svg)](https://github.com/nikhil761401/openuvs/actions/workflows/quickstart.yml)
 
 [![OpenUVS website: the research workflow, from predictions to comparability assessment](docs/assets/website-preview-v2.png)](https://nikhil761401.github.io/openuvs/)
 

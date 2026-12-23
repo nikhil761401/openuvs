@@ -1,0 +1,43 @@
+name: Quickstart (clean-machine check)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  quickstart:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install as the README describes (fresh virtual environment)
+        shell: bash
+        run: |
+          python -m venv .venv
+          if [ -f .venv/bin/activate ]; then source .venv/bin/activate; else source .venv/Scripts/activate; fi
+          pip install .
+          openuvs --help
+          python -c "import openuvs; print('openuvs', openuvs.__version__)"
+
+      - name: Build the synthetic example fixture
+        shell: bash
+        run: |
+          if [ -f .venv/bin/activate ]; then source .venv/bin/activate; else source .venv/Scripts/activate; fi
+          python scripts/make_example_fixture.py example_fixture
+          ls example_fixture
+
+      - name: List adapters and commands
+        shell: bash
+        run: |
+          if [ -f .venv/bin/activate ]; then source .venv/bin/activate; else source .venv/Scripts/activate; fi
+          openuvs adapters
