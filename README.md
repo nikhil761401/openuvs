@@ -68,7 +68,7 @@ Supported prediction formats: DSNet (`.npz`), CA-SUM (`.npy`) and VASNet-XAI-SUM
 
 ## Install
 
-Requires Python 3.9 or later. The test suite was run on macOS (Python 3.12.0) and on Linux (Python 3.10.12), and continuous integration is configured for Python 3.9 to 3.12. Windows and macOS commands are given below; Windows is not claimed as validated.
+Requires Python 3.9 or later. The test suite was run on macOS (Python 3.12.0) and on Linux (Python 3.10.12), and continuous integration is configured for Python 3.9 to 3.12. Windows and macOS commands are given below. An install and example-fixture check runs in continuous integration on Ubuntu and Windows (not macOS); the full test suite runs in continuous integration on Ubuntu only.
 
 **Linux and macOS**
 
